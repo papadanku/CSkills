@@ -77,11 +77,30 @@ Load only the specific slice needed for the current task:
 
 Supplementary domain, debugging, grammar, and token guides:
 
-- `guides/grammar/` (`guides/grammar/file-roles-and-lifecycle.md`, `guides/grammar/syntax-and-scoping.md`, `guides/grammar/crd-and-template-context.md`)
-- `guides/objects/` (`guides/objects/archives-overview.md`, `guides/objects/static-and-destructibles.md`, `guides/objects/terrain-and-level-scripts.md`, `guides/objects/vehicles.md`, `guides/objects/props-deployables-and-spawners.md`, `guides/objects/soldiers-and-kits.md`, `guides/objects/hud-menus-and-materials.md`)
-- `guides/ai-and-coop/` (`guides/ai-and-coop/weapon-and-unit-ai.md`, `guides/ai-and-coop/strategic-ai-and-aidll.md`, `guides/ai-and-coop/coop-navmesh-and-vehicles.md`)
-- `guides/debugging-and-auditing/` (`guides/debugging-and-auditing/pr-debugger-and-logs.md`, `guides/debugging-and-auditing/ctd-troubleshooting.md`, `guides/debugging-and-auditing/pre-commit-audit-checklist.md`)
-- `guides/properties/` (`guides/properties/namespaces-internal-and-undocumented.md`, `guides/properties/tokens-objects-and-enums.md`, `guides/properties/tokens-ai-behaviors-and-types.md`)
+- `guides/grammar/`
+    - [File Roles and Lifecycle](guides/grammar/file-roles-and-lifecycle.md)
+    - [Syntax and Scoping](guides/grammar/syntax-and-scoping.md)
+    - [CRD and Template Context](guides/grammar/crd-and-template-context.md)
+- `guides/objects/`
+    - [Archives Overview](guides/objects/archives-overview.md)
+    - [Static and Destructibles](guides/objects/static-and-destructibles.md)
+    - [Terrain and Level Scripts](guides/objects/terrain-and-level-scripts.md)
+    - [Vehicles](guides/objects/vehicles.md)
+    - [Props, Deployables, and Spawners](guides/objects/props-deployables-and-spawners.md)
+    - [Soldiers and Kits](guides/objects/soldiers-and-kits.md)
+    - [HUD, Menus, and Materials](guides/objects/hud-menus-and-materials.md)
+- `guides/ai-and-coop/`
+    - [Weapon and Unit AI](guides/ai-and-coop/weapon-and-unit-ai.md)
+    - [Strategic AI and AIDLL](guides/ai-and-coop/strategic-ai-and-aidll.md)
+    - [Co-op Navmesh and Vehicles](guides/ai-and-coop/coop-navmesh-and-vehicles.md)
+- `guides/debugging-and-auditing/`
+    - [PR Debugger and Logs](guides/debugging-and-auditing/pr-debugger-and-logs.md)
+    - [CTD Troubleshooting](guides/debugging-and-auditing/ctd-troubleshooting.md)
+    - [Pre-Commit Audit Checklist](guides/debugging-and-auditing/pre-commit-audit-checklist.md)
+- `guides/properties/`
+    - [Internal and Undocumented Namespaces](guides/properties/namespaces-internal-and-undocumented.md)
+    - [Object and Enum Tokens](guides/properties/tokens-objects-and-enums.md)
+    - [AI Behavior and Type Tokens](guides/properties/tokens-ai-behaviors-and-types.md)
 
 ## Core Workflows
 
@@ -110,26 +129,26 @@ Supplementary domain, debugging, grammar, and token guides:
 ### 4. Debugging (CTDs and Runtime Failures)
 
 1. Reproduce using the PR Debugger in windowed mode and inspect `mods/pr/logs/`, scanning earlier `Error`/`Assert` lines rather than only the final line.
-2. Walk through `guides/debugging-and-auditing/ctd-troubleshooting.md` for context mismatches, `include` vs `run` scope bugs, `CRD_EXPONENTIAL` zero-mean traps, broken `_bf2` paths, lightmap/material errors, HUD `GuiIndex` mismatches, or missing `aiTemplate` links.
+2. Walk through the [CTD Troubleshooting Guide](guides/debugging-and-auditing/ctd-troubleshooting.md) for context mismatches, `include` vs `run` scope bugs, `CRD_EXPONENTIAL` zero-mean traps, broken `_bf2` paths, lightmap/material errors, HUD `GuiIndex` mismatches, or missing `aiTemplate` links.
 
 ## Bundled Assets (`assets/`)
 
-- `assets/static-destructible.con.txt`, `assets/static-destructible.tweak.txt` - Static building and destructible `Armor` templates.
-- `assets/vehicle-pco.con.txt`, `assets/vehicle-pco.tweak.txt` - Vehicle `PlayerControlObject` templates.
-- `assets/hud-and-material.con.txt` - `hudBuilder.*`, `Sound`, and `materialManager.*` templates.
-- `assets/weapon-template.con.txt`, `assets/weapon-template.tweak.txt`, `assets/animationsystem1p.inc.txt`, `assets/weapon-and-vehicle.ai.txt` - Weapon, 1P animation, and AI templates.
+- [Static & Destructible `.con` Template](assets/static-destructible.con.txt), [Static & Destructible `.tweak` Template](assets/static-destructible.tweak.txt) - Static building and destructible `Armor` templates.
+- [Vehicle PCO `.con` Template](assets/vehicle-pco.con.txt), [Vehicle PCO `.tweak` Template](assets/vehicle-pco.tweak.txt) - Vehicle `PlayerControlObject` templates.
+- [HUD & Material `.con` Template](assets/hud-and-material.con.txt) - `hudBuilder.*`, `Sound`, and `materialManager.*` templates.
+- [Weapon `.con` Template](assets/weapon-template.con.txt), [Weapon `.tweak` Template](assets/weapon-template.tweak.txt), [1P Animation System `.inc` Template](assets/animationsystem1p.inc.txt), [Weapon & Vehicle `.ai` Template](assets/weapon-and-vehicle.ai.txt) - Weapon, 1P animation, and AI templates.
 
 ## Bundled Scripts (`scripts/`)
 
 All utilities follow PEP-8 (4-space indentation, descriptive variables, no code-golfing) and support `--help` and `--json` where applicable:
 
-- `scripts/audit_scripts.py` - Pre-commit linter and static auditor for `.con`, `.tweak`, `.inc`, and `.ai` files.
-- `scripts/trace_templates.py` - Traces `ObjectTemplate` hierarchy, components, and `include`/`run` execution chains.
-- `scripts/convert_nondest.py` - Converts destroyable `.con`/`.tweak` objects into `_nondest` `SimpleObject` variants.
-- `scripts/convert_coop_bf2.py` - Generates `_bf2` one-man co-op vehicle `.con`/`.tweak` variants.
-- `scripts/scaffold_template.py` - Scaffolds new `.con`/`.tweak`/`.inc`/`.ai` files from `assets/`.
-- `scripts/parse_pr_log.py` - Parses PR Debugger logs (`mods/pr/logs/`) and maps errors to CTD hints.
-- `scripts/lookup_property.py` - Searches `references/` and `guides/properties/` for command signatures and notes.
+- [audit_scripts.py](scripts/audit_scripts.py) - Pre-commit linter and static auditor for `.con`, `.tweak`, `.inc`, and `.ai` files.
+- [trace_templates.py](scripts/trace_templates.py) - Traces `ObjectTemplate` hierarchy, components, and `include`/`run` execution chains.
+- [convert_nondest.py](scripts/convert_nondest.py) - Converts destroyable `.con`/`.tweak` objects into `_nondest` `SimpleObject` variants.
+- [convert_coop_bf2.py](scripts/convert_coop_bf2.py) - Generates `_bf2` one-man co-op vehicle `.con`/`.tweak` variants.
+- [scaffold_template.py](scripts/scaffold_template.py) - Scaffolds new `.con`/`.tweak`/`.inc`/`.ai` files from `assets/`.
+- [parse_pr_log.py](scripts/parse_pr_log.py) - Parses PR Debugger logs (`mods/pr/logs/`) and maps errors to CTD hints.
+- [lookup_property.py](scripts/lookup_property.py) - Searches `references/` and `guides/properties/` for command signatures and notes.
 
 ## Gotchas
 

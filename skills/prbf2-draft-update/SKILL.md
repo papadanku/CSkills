@@ -17,9 +17,8 @@ Draft technical, behind-the-scenes Developer Blogs for Project Reality: Battlefi
 
 1. **Gather Inputs**: Identify the topic, target audience (players vs. modders), author handle/role, whether it is part of a multi-part series, and any media placeholders (YouTube embeds, screenshots, diagrams). Ask the user only for missing core technical details or design rationale.
 2. **Load References & Template**:
-    - Read `references/style-and-structure.md` for tone, technical depth, and PR branding rules.
-    - Read `references/bbcode-syntax-reference.md` for valid BBCode tag syntax.
-    - Read `assets/dev-blog-template.md` for the BBCode post structure.
+    - Read the [BBCode Syntax Reference](references/bbcode-syntax-reference.md) for valid BBCode tag syntax.
+    - Read the [Dev Blog Template](assets/dev-blog-template.md) for the BBCode post structure.
 3. **Draft the Post in BBCode**:
     - Open with a friendly greeting (`Hello, everyone!` or `Hey everyone,`) and brief context on the feature or series.
     - State the core problem or motivation clearly before diving into the solution.
@@ -29,7 +28,7 @@ Draft technical, behind-the-scenes Developer Blogs for Project Reality: Battlefi
     - Close with a brief thank-you and personal or team sign-off (`- <Author>` or `- The Project Reality Team`).
 4. **Output Format**:
     - Present the entire drafted post inside a **single fenced code block** (```` ```bbcode ````) so developers can copy and paste it directly into the RealityMod forum without extra editing.
-    - Verify all tags against `references/bbcode-syntax-reference.md` and tone against `references/style-and-structure.md`.
+    - Verify all tags against the [BBCode Syntax Reference](references/bbcode-syntax-reference.md).
 
 ## Gotchas
 

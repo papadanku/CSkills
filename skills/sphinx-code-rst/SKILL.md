@@ -64,7 +64,26 @@ You are an expert in reStructuredText (RST) and the Sphinx documentation framewo
 
 If you are working within this repository, refer to the following for specific examples and deep dives:
 
-- `assets/rst-examples/` for practical RST usage.
-- `assets/sphinx-config-examples/` for Sphinx configuration patterns.
-- `references/rst-directives/` for detailed directive information.
-- `references/sphinx-domains/` for domain-specific details.
+- `assets/`
+  - `assets/rst-examples/` (practical RST usage)
+    - [Admonitions](assets/rst-examples/admonitions.rst)
+    - [Blocks](assets/rst-examples/blocks.rst)
+    - [Generic](assets/rst-examples/generic.rst)
+    - [Images](assets/rst-examples/images.rst)
+    - [Lists](assets/rst-examples/lists.rst)
+    - [Structure](assets/rst-examples/structure.rst)
+    - [Tables](assets/rst-examples/tables.rst)
+    - [Typography](assets/rst-examples/typography.rst)
+  - `assets/sphinx-config-examples/` (Sphinx configuration patterns)
+    - [All-in-One reStructuredText Config](assets/sphinx-config-examples/all-in-one-restructuredtext.py)
+    - [API Example](assets/sphinx-config-examples/api.rst)
+- `references/`
+  - `references/rst_directives/` (detailed directive information)
+    - [Directives Index](references/rst_directives/index.rst)
+    - [Kitchen Sink Index](references/rst_directives/kitchen-sink-index.rst)
+  - `references/sphinx_domains/` (domain-specific details)
+    - [C Domain](references/sphinx_domains/c-domain.rst)
+    - [C++ Domain](references/sphinx_domains/cpp-domain.rst)
+    - [JavaScript Domain](references/sphinx_domains/javascript-domain.rst)
+    - [Python Domain](references/sphinx_domains/python-domain.rst)
+    - [reStructuredText Domain](references/sphinx_domains/restructuredtext-domain.rst)

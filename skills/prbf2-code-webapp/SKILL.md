@@ -17,10 +17,10 @@ Build clean, dependency-conservative modern HTML and CSS (with vanilla JavaScrip
 
 Read these bundled reference files before writing code:
 
-- `references/project-reality-branding-spec.md` - Official typography, surface hierarchy, brand colors (`#171717`, `#FFFFFF`, `#3DA0EC`), action blues (`#2A90C3` to `#206694`, `#2D789F`), and team role color tokens.
-- `references/general-guide.md` - Google HTML/CSS general rules (HTTPS, 2-space indentation, lowercase code, UTF-8 without BOM, no trailing whitespace).
-- `references/html-guide.md` - Google HTML rules (`<!doctype html>`, semantic elements, separation of concerns, no unnecessary `id` attributes, double quotes for attributes, no `type` attributes on CSS/JS, no entity references).
-- `references/css-guide.md` - Google CSS rules (valid CSS, hyphenated semantic class names, avoid ID selectors and `!important`, shorthand properties, `0` without units, leading `0`s, 3-char hex where possible, single quotes in CSS, alphabetized declarations).
+- [Project Reality Branding Specification](references/project-reality-branding-spec.md) - Official typography, surface hierarchy, brand colors (`#171717`, `#FFFFFF`, `#3DA0EC`), action blues (`#2A90C3` to `#206694`, `#2D789F`), and team role color tokens.
+- [Google HTML/CSS General Style Guide](references/general-guide.md) - Google HTML/CSS general rules (HTTPS, 2-space indentation, lowercase code, UTF-8 without BOM, no trailing whitespace).
+- [Google HTML Style Guide](references/html-guide.md) - Google HTML rules (`<!doctype html>`, semantic elements, separation of concerns, no unnecessary `id` attributes, double quotes for attributes, no `type` attributes on CSS/JS, no entity references).
+- [Google CSS Style Guide](references/css-guide.md) - Google CSS rules (valid CSS, hyphenated semantic class names, avoid ID selectors and `!important`, shorthand properties, `0` without units, leading `0`s, 3-char hex where possible, single quotes in CSS, alphabetized declarations).
 
 ## Core Principles
 
@@ -33,7 +33,7 @@ Read these bundled reference files before writing code:
 
 ### 2. Google HTML/CSS Style Guide Compliance
 
-Follow `references/general-guide.md`, `references/html-guide.md`, and `references/css-guide.md` in every generated file:
+Follow the [Google HTML/CSS General Style Guide](references/general-guide.md), [Google HTML Style Guide](references/html-guide.md), and [Google CSS Style Guide](references/css-guide.md) in every generated file:
 
 - **HTML Structure:** Start with `<!doctype html>` and `<meta charset="utf-8">`. Keep all element names, attributes, and CSS selectors/properties/values lowercase.
 - **Indentation and Whitespace:** Indent by 2 spaces (never tabs) and strip all trailing whitespace.
@@ -44,7 +44,7 @@ Follow `references/general-guide.md`, `references/html-guide.md`, and `reference
 
 ### 3. Project Reality Branding Integration
 
-Apply `references/project-reality-branding-spec.md`:
+Apply the [Project Reality Branding Specification](references/project-reality-branding-spec.md):
 
 - **Surfaces:** Use `#171717` (or `#111113` with `#1e1f24` top nav for dense technical tools) for web canvases, or `#111` / `#222` / `#333` with `1px solid #555` borders for utility dialog layouts.
 - **Text and Accents:** Use `#fff` primary text, `#b3b3b3` muted labels, `#3da0ec` brand accents/links, `#2a90c3` to `#206694` primary action buttons, and `#102746` for inline code pills.
