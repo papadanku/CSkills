@@ -1,6 +1,6 @@
 ---
 name: prbf2-code-scripts
-description: Comprehensive Project Reality (BF2 engine) modding reference and script engineering suite. Combines the full RealityDocs reference catalog (AI code, CON script grammar, command-line options, console commands, ObjectTemplate properties, Vars.set variables, and asset guidelines) with workflows and tools for authoring, editing, auditing, converting, and debugging .con, .tweak, .inc, and .ai scripts. Use whenever working with BF2 or PR:BF2 ObjectTemplate configs, static buildings, destructibles, terrain, vehicles, command posts, deployables, soldiers, kits, weapons, HUD/menus, materials, console commands, or AI/co-op bots.
+description: Comprehensive Project Reality (BF2) modding reference and script engineering suite. Combines the full RealityDocs reference catalog (AI code, CON script grammar, command-line options, console commands, ObjectTemplate properties, Vars.set variables, and asset guidelines) with workflows and tools for authoring, editing, auditing, converting, and debugging .con, .tweak, .inc, and .ai scripts. Use whenever working with BF2 or PR ObjectTemplate configs, static buildings, destructibles, terrain, vehicles, command posts, deployables, soldiers, kits, weapons, HUD/menus, materials, console commands, or AI/co-op bots.
 ---
 
 # prbf2-code-scripts
