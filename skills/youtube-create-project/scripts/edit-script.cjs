@@ -5,7 +5,7 @@ const projectName = process.argv[2];
 const newScriptContent = process.argv[3]; // The new script content as a string
 
 if (!projectName || !newScriptContent) {
-  console.error('Usage: node edit_script.cjs <project-name> "<new-script-content>"');
+  console.error('Usage: node edit-script.cjs <project-name> "<new-script-content>"');
   process.exit(1);
 }
 

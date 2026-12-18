@@ -5,7 +5,7 @@ const newProjectName = process.argv[2];
 const uploadTemplateName = process.argv[3] || 'upload-generic.md'; // Default to generic
 
 if (!newProjectName) {
-  console.error('Usage: node create_project.cjs <new-project-name> [upload-template-name.md]');
+  console.error('Usage: node create-project.cjs <new-project-name> [upload-template-name.md]');
   process.exit(1);
 }
 

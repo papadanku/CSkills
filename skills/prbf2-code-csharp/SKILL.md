@@ -3,44 +3,45 @@ name: prbf2-code-csharp
 description: Expert assistant for CS-Script (.csx) in Project Reality BF2 build scripts. Use when debugging, drafting, documenting, consulting, refactoring, or writing C# scripts for build automation, asset validation, map generation, and data processing in the Project Reality workspace.
 ---
 
-# CS-Script Expert Assistant (`prbf2-code-csharp`)
+# prbf2-code-csharp
 
-This skill provides comprehensive, expert-level assistance for developing, debugging, drafting, documenting, and consulting on Project Reality BF2's CS-Script (`.csx`) build and automation scripts. It combines the established patterns of the Project Reality build repository with Microsoft's official C# coding style and identifier naming conventions.
+Develop, debug, document, and refactor Project Reality BF2 CS-Script (`.csx`) build and automation scripts using repository patterns and Microsoft C# coding conventions.
 
-## Core Capabilities
+## When to Use
 
-- **Debugging & Bug Hunting**:
-    - Identifies thread-safety violations in parallel loops (`Parallel.ForEach`, `AsParallel()`).
-    - Detects missing `#load` directives, incorrect relative/absolute paths, and unhandled exception propagation.
-    - Fixes unhandled null references when parsing `.con`, `.tweak`, and asset files.
-- **Code Drafting & Generation**:
-    - Generates robust script boilerplates with mandatory `#category`, `#name`, `#desc`, and `#load` directives.
-    - Integrates seamlessly with `ScriptUI`, `ScriptProgress`, and `ScriptResult`.
-- **Documentation & Architecture Analysis**:
-    - Authors detailed XML doc comments and header block comments (`/* ... */`) explaining script logic, input/output contracts, and performance characteristics.
-- **Consulting & Optimization**:
-    - Recommends optimal parallelism configurations (`Build.GetParallelism()`).
-    - Advises on efficient file enumeration using `Common/Files.csx` and specialized parsers like `ConFileParser.csx`.
+- Debugging thread-safety issues, missing `#load` directives, path bugs, or null references in `.csx` scripts.
+- Drafting new build automation, asset validation, or map generation scripts with `ScriptUI`, `ScriptProgress`, and `ScriptResult`.
+- Refactoring existing `.csx` scripts or documenting contracts with XML doc comments and header block comments.
 
-## Code Style & Readability Rules
+## Directory
 
-- **No Code Golfing**: Never compress logic into cryptic one-liners, deeply nested ternaries, or dense inline lambdas to save lines. Write clear, readable, step-by-step code.
-- **Indentation & Layout**: Always use **4 spaces per indentation level** (no tabs), one statement per line, one declaration per line, and Allman-style braces (`{` and `}` on their own lines) for every type, method, and control-flow block—including single-statement `if`/`for`/`foreach` blocks.
-- **Detailed Variable Names**: Always use descriptive, unambiguous variable and parameter names (e.g., `soundFilePath`, `missingSoundCount`, `templateFilePaths`). Avoid single-letter variables (except simple loop indices like `i` when appropriate) and cryptic abbreviations.
-- **Follow Microsoft's C# Coding Style**: Adhere to the bundled [Microsoft C# Coding Style Guide](references/microsoft-csharp-style-guide.md) and [Coding Conventions & Identifier Naming Rules](references/coding-conventions.md).
+- [The Microsoft C# style guide](references/microsoft-csharp-style-guide.md): Load before writing or reviewing C# formatting, layout, and language idioms.
+- [The coding conventions guide](references/coding-conventions.md): Load for identifier naming rules and PR build repository conventions.
+- [The code patterns and boilerplates guide](references/patterns.md): Load when drafting new `.csx` scripts or refactoring parallel loops and parsers.
+- [The common utilities and API reference](references/api-reference.md): Load when calling `Reality.BF2`, `Reality.Utils`, `Common/*.csx`, or UI/progress helpers.
 
-## Key Patterns & Architecture
+## Core Rules
 
-- **Namespaces & Utilities**: `Reality.BF2`, `Reality.BF2.Build`, `Reality.BF2.Console`, `Reality.Utils`, and `Common/*.csx`.
-- **Path Resolution**: Always use `Directories.CurrentModDirectory` or `Directories.CurrentModLevelsDirectory` combined with `Path.Combine`.
-- **Parallelism**: Use `Build.GetParallelism()` with `ParallelOptions`, guarding shared state via `Interlocked` operations and locks.
-- **Result Contracts**: Scripts must return a `ScriptResult` object (`Success`, `Header`, `Message`).
+- **No code golfing**: Write clear, step-by-step logic instead of dense one-liners, nested ternaries, or cryptic inline lambdas.
+- **Indentation and layout**: Use 4 spaces per indentation level (no tabs), one statement and declaration per line, and Allman-style braces (`{` and `}` on their own lines) for every block -- including single-statement `if`, `for`, and `foreach` blocks.
+- **Descriptive naming**: Use unambiguous variable and parameter names (for example, `soundFilePath`, `missingSoundCount`, `templateFilePaths`). Avoid single-letter names outside simple loop indices (`i`) and cryptic abbreviations.
+- **Script metadata**: Include mandatory `#category`, `#name`, `#desc`, and `#load` directives in new `.csx` scripts.
 
-## Reference Guides
+## Architecture Defaults
 
-All reference material is stored locally within this skill:
+- **Namespaces and utilities**: Prefer `Reality.BF2`, `Reality.BF2.Build`, `Reality.BF2.Console`, `Reality.Utils`, `Common/Files.csx`, and `ConFileParser.csx`.
+- **Path resolution**: Always combine `Directories.CurrentModDirectory` or `Directories.CurrentModLevelsDirectory` with `Path.Combine`.
+- **Parallelism**: Use `Build.GetParallelism()` with `ParallelOptions`; guard shared state with `Interlocked` operations or locks.
+- **Result contracts**: Return a `ScriptResult` object with `Success`, `Header`, and `Message`.
 
-- [Microsoft C# Coding Style Guide](references/microsoft-csharp-style-guide.md)
-- [Coding Conventions & Identifier Naming Rules](references/coding-conventions.md)
-- [Code Patterns & Boilerplates](references/patterns.md)
-- [Common Utilities & API Reference](references/api-reference.md)
+## Validation
+
+1. Confirm every referenced helper file has a matching `#load` directive.
+2. Check parallel loops (`Parallel.ForEach`, `AsParallel()`) for unsynchronized writes to shared collections or counters.
+3. Verify null handling when parsing `.con`, `.tweak`, and asset files.
+4. Confirm 4-space indentation, Allman braces, and descriptive naming against [the Microsoft C# style guide](references/microsoft-csharp-style-guide.md) and [the coding conventions guide](references/coding-conventions.md).
+
+## Gotchas
+
+- Relative paths break when scripts run from different build working directories; resolve through `Directories.CurrentModDirectory` or `Directories.CurrentModLevelsDirectory`.
+- Missing `#load` directives cause compile-time errors only inside the CS-Script runner, not always in standalone editor views.

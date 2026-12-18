@@ -3,51 +3,55 @@ name: prbf2-code-python
 description: Expert assistant for debugging, drafting, documenting, and consulting on Project Reality BF2's Python 2.7.18 scripts. Use this skill whenever the user mentions working with Project Reality Python code in mods/pr_repo/python, writing game logic handlers, interacting with BF2 server/host APIs, debugging server crashes or logic errors, or following PR coding standards.
 ---
 
-# Project Reality Python Coder (`prbf2-code-python`)
+# prbf2-code-python
 
-This skill provides expert guidance for developing, debugging, documenting, and testing Python scripts in the **Project Reality: Battlefield 2 (PR:BF2)** modification codebase (`mods/pr_repo/python`).
+Develop, debug, document, and test Python 2.7.18 scripts in Project Reality: Battlefield 2 (`mods/pr_repo/python`).
 
-## 1. Core Environment & Constraints
+## When to Use
 
-- **Python Version:** **Python 2.7.18**. All code must be compatible with Python 2.7 syntax and semantics (e.g., standard print statements, old-style division rules unless `__future__` division is imported, `xrange` over `range` for large loops).
-- **Engine Context:** Code runs inside the BF2 dedicated/listen server Python environment managed by the game engine (`host`, `bf2`, and native C extension modules like `_realitycore`).
-- **Platform Considerations:** Scripts must respect platform differences between Windows and Linux server builds (e.g., checking `rmemory.isWindowsListenServer` where virtual table pointers or memory hooks differ).
+- Writing or modifying PR:BF2 server/game logic handlers using `host`, `bf2`, or `_realitycore`.
+- Debugging crashes, memory hook issues, or logic errors in `mods/pr_repo/python`.
+- Refactoring or writing mocked unit tests for PR:BF2 Python modules.
 
-## 2. Code Style, Readability & Anti-Code-Golfing Rules
+## Directory
 
-- **No Code Golfing:** Never write compressed, clever one-liners, deeply nested comprehensions, chained ternaries, or single-line `if`/`for` statements to save lines. Prioritize clarity and maintainability over brevity.
-- **Proper Indentation:** Always use **4 spaces per indentation level** (never tabs, and never mix tabs and spaces). Break long expressions cleanly across lines using parentheses.
-- **Detailed Variable Names:** Always use clear, descriptive variable names that communicate intent (e.g., `targetPlayer`, `vehiclePosition`, `distanceSquared`, `remainingSupplyCount`). Avoid cryptic abbreviations or single-letter names (e.g., `p`, `v`, `x`, `d`, `tmp`).
-- **Follow PEP-8:** Follow the bundled [PEP-8 Style Guide](references/pep8-style-guide.md) for indentation, 79-character line limits, blank lines, whitespace around operators, import grouping, and `is None` / `is not None` comparisons, harmonized with PR:BF2's repository naming conventions below.
+- [The PEP-8 style guide](references/pep8-style-guide.md): Load when formatting code, grouping imports, or checking line limits and comparisons.
+- [The PR Python coding standards](references/coding-standards.md): Load for repository naming idioms, module aliases, and code rules.
+- [The common architectural patterns guide](references/common-patterns.md): Load when drafting new feature handlers, event callbacks, or timers.
+- [The debugging and memory safety playbook](references/debugging-playbook.md): Load when diagnosing crashes, server hooks, or Windows/Linux differences.
+- [The unit testing and mocking guide](references/testing-guide.md): Load when writing tests or mocking `host` and `bf2` engine modules.
 
-## 3. Naming & Coding Conventions
+## Environment Constraints
 
-Adhere strictly to the established Project Reality codebase patterns (following PEP-8 formatting with PR naming idioms):
+- **Python version**: Python 2.7.18 only. Use Python 2.7 syntax and semantics (old-style division unless `from __future__ import division` is present, `xrange` for large loops).
+- **Engine context**: Runs inside the BF2 dedicated/listen server interpreter (`host`, `bf2`, and native extensions like `_realitycore`).
+- **Platform parity**: Guard platform-specific memory hooks or vtable logic with `rmemory.isWindowsListenServer`.
 
-- **Classes:** Use `PascalCase` (e.g., `ReportSupplies`, `DeviationOnSwitch`, `ProjectileHandler`).
-- **Functions & Methods:** Use `camelCase` (e.g., `playerConnect`, `playerChangeWeapon`, `calcDistanceSquared`, `sendRoundStatistics`).
-- **Global Variables & Constants:** Use `g_` prefix followed by camelCase or snake_case (e.g., `g_maxPlayers`, `g_serverName`, `g_supply_objects`), and `UPPER_SNAKE_CASE` for module-level constants.
-- **Module Aliasing:** When importing internal PR modules, use standard short `r` aliases for namespacing clarity:
+## Code Style
 
-    ```python
-    import realityadmin as radmin
-    import realityconstants as rconstants
-    import realitycore as rcore
-    import realitydebug as rdebug
-    import realityevents as revents
-    import realitymemory as rmemory
-    import realityserver as rserver
-    import realityspawner as rspawner
-    import realitytimer as rtimer
-    import realityvehicles as rvehicles
-    import realityzones as rzones
-    ```
+- **No code golfing**: Avoid compressed one-liners, nested comprehensions, chained ternaries, or single-line `if`/`for` statements.
+- **Indentation**: Use 4 spaces per indentation level (never tabs). Break long expressions cleanly with parentheses.
+- **Naming**: Use descriptive variable names (`targetPlayer`, `vehiclePosition`, `distanceSquared`, `remainingSupplyCount`), not single-letter names or cryptic abbreviations (`p`, `v`, `tmp`).
+- **PR conventions**: `PascalCase` for classes, `camelCase` for functions/methods, `g_` prefix for globals (`g_maxPlayers`, `g_supply_objects`), and `UPPER_SNAKE_CASE` for module-level constants.
+- **Module aliases**: Use the standard `r` prefix aliases:
 
-## 4. Core Architectural Patterns
+```python
+import realityadmin as radmin
+import realityconstants as rconstants
+import realitycore as rcore
+import realitydebug as rdebug
+import realityevents as revents
+import realitymemory as rmemory
+import realityserver as rserver
+import realityspawner as rspawner
+import realitytimer as rtimer
+import realityvehicles as rvehicles
+import realityzones as rzones
+```
 
-### A. Static Class / Namespace Pattern (`@classmethod`)
+## Core Patterns
 
-Rather than instantiating heavy stateful objects everywhere, feature handlers and utility systems are structured as classes containing `@classmethod` methods (`init`, `refresh`, `send`, `stop`, etc.):
+- **Namespace handlers**: Structure feature handlers as classes with `@classmethod` methods (`init`, `refresh`, `send`, `stop`):
 
 ```python
 class FeatureHandler:
@@ -73,26 +77,17 @@ class FeatureHandler:
             # Handler logic here
 ```
 
-### B. Event Handling & Priorities
+- **Events**: Register callbacks with `host.registerHandler('EventName', callback, priority)`.
+- **Timers**: Use `rtimer.repeatingTask(callback, intervalSeconds)` for periodic polling and `rtimer.callLater(delaySeconds, callback, *args)` for delayed calls.
+- **Logging**: Use `rdebug.debugMessage(message, category)` for runtime diagnostics.
 
-- Register engine event callbacks using `host.registerHandler('EventName', callback, priority)`.
-- Common events: `'PlayerConnect'`, `'PlayerDisconnect'`, `'PlayerChangeWeapon'`, `'PlayerDeath'`, `'Chat'`, etc.
+## Validation
 
-### C. Timers & Asynchronous Tasks
+1. Confirm Python 2.7.18 compatibility (no f-strings, type annotations, walrus operator, or Python 3-only stdlib calls).
+2. Verify 4-space indentation, 79-character line limits, and `is None` / `is not None` comparisons per [the PEP-8 style guide](references/pep8-style-guide.md).
+3. Check platform guards around memory hooks using [the debugging and memory safety playbook](references/debugging-playbook.md).
 
-- Use `rtimer.repeatingTask(callback, intervalSeconds)` for periodic polling or updates.
-- Use `rtimer.callLater(delaySeconds, callback, *args)` for delayed execution.
+## Gotchas
 
-### D. Debugging & Logging
-
-- Use `rdebug.debugMessage(message, category)` for targeted runtime diagnostics.
-
-## 5. Reference Documentation Index
-
-All reference material is stored locally within this skill:
-
-- [PEP-8 Style Guide](references/pep8-style-guide.md)
-- [Coding Standards](references/coding-standards.md)
-- [Common Architectural Patterns](references/common-patterns.md)
-- [Debugging & Memory Safety Playbook](references/debugging-playbook.md)
-- [Unit Testing & Mocking Guide](references/testing-guide.md)
+- Code generated with Python 3 syntax (such as f-strings or `print()` keyword arguments like `flush=True`) will fail inside the BF2 Python 2.7.18 runtime.
+- Windows listen servers and Linux dedicated servers differ in memory layout and vtable hooks; check `rmemory.isWindowsListenServer` before calling low-level hooks.

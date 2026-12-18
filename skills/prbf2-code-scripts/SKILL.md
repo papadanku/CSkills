@@ -5,150 +5,142 @@ description: Comprehensive Project Reality (BF2) modding reference and script en
 
 # prbf2-code-scripts
 
-Unified reference documentation and script engineering workflow for modding Project Reality (Refractor 2 / BF2 engine), combining the complete RealityDocs reference catalog under `references/` with domain guides (`guides/`), starter templates (`assets/`), and PEP-8 Python utilities (`scripts/`).
-
-## System Requirements
-
-These are general guidelines for the minimum requirements for a server.
-
-### Linux & Windows
-
-- **CPU**: 3Ghz Processor (PR uses a lot of CPU, so get the fastest one you can afford).
-- **RAM**: 2GB (at least 1GB per server instance plus 1GB for overhead).
-- **Disk**: 40GB (about 15GB for server files and installation, plus space for battlerecorder files).
+Author, edit, audit, convert, and debug Project Reality (Refractor 2 / BF2 engine) `.con`, `.tweak`, `.inc`, and `.ai` scripts using the bundled references, domain guides, templates, and Python utilities.
 
 ## When to Use
 
-Use this skill when the user asks to:
+- Looking up PR/BF2 console commands, `ObjectTemplate.*` properties, `Vars.set` variables, `ai*` commands, command-line flags, or polycount/LOD guidelines.
+- Creating, editing, or refactoring `.con`, `.tweak`, `.inc`, or `.ai` files for static buildings, destructibles, terrain/overgrowth, vehicles (`PlayerControlObject`), deployables, soldiers/kits, weapons, HUD/menus (`hudBuilder.*`, `swiffHost.*`), or materials.
+- Tracing `ObjectTemplate` inheritance, `include`/`run` execution chains, or active template context.
+- Auditing scripts for multiplayer/co-op parity, LOD/lightmap/collision issues, dead code, or broken paths.
+- Debugging PR:BF2 crashes (CTDs), broken objects/vehicles/HUDs, or bot/co-op AI behavior.
 
-- Look up Project Reality / BF2 console commands, `ObjectTemplate.*` properties, `Vars.set` engine variables, `ai*` commands, command-line flags, or polycount/LOD guidelines.
-- Create, edit, or refactor `.con`, `.tweak`, `.inc`, or `.ai` files for static buildings, destructibles, terrain/overgrowth, vehicles (`PlayerControlObject`), deployables, soldiers/kits, weapons, HUD/menus (`hudBuilder.*`, `swiffHost.*`), or materials.
-- Trace `ObjectTemplate` inheritance, `include` / `run` execution chains, or active template context.
-- Audit scripts for multiplayer/co-op parity, LOD/lightmap/collision issues, dead code, or path errors.
-- Debug PR:BF2 crashes (CTDs), broken objects/vehicles/HUDs, or bot/co-op AI behavior.
+## Directory
 
-## References (`references/`)
+Load only the specific file needed for the current task.
 
-Load only the specific slice needed for the current task:
+### References (`references/`)
 
-- [AI Code: Bots, Strategy, and Pathfinding](references/ai-bots-strategy-and-pathfinding.md): AI bot manager, strategic areas, landing zones, and pathfinding commands.
-- [AI Code: Scripts, Debug, and Templates](references/ai-scripts-and-templates.md): AI debug, radio, script hooks, `aitemplate`, `aitemplateplugin`, and `weaponTemplate` AI properties.
-- [AI Code: Types, Flags, and Settings](references/ai-types-and-settings.md): AI `IT` target flags, core `ai.*` commands, and `aisettings.*` configuration.
-- [Assets: Polycounts, LOD Guidelines, and Destroyables](references/assets-polycounts-lod-and-destroyables.md): 3D asset polygon budgets, LOD distance guidelines, and converting destroyable objects.
-- [Command Line Options](references/command-line-options.md): Project Reality launcher and engine command-line flags and parameters.
-- [CON Script Grammar](references/con-script-grammar.md): Syntax, tokens, variables, and structure rules for `.con` and `.tweak` script files.
-- [Console: Animation System](references/console-animation-system.md): Animation system console commands, states, and blending parameters.
-- [Console: Audio, Sound, and Sample Rates](references/console-audio-and-samplerates.md): Audio engine console commands, sound playback, and sample rate settings.
-- [Console Gameplay: Combat Area, Ingame, Spawn Manager, and Physics](references/console-gameplay-combatarea-spawn-physics.md): Console commands for combat areas, ingame HUD/actions, spawn manager, and physics.
-- [Console Gameplay: Game Commands](references/console-gameplay-game.md): Core `game.*` console commands for match rules, tickets, teams, and server gameplay.
-- [Console Gameplay: Player, Squad, Commander, and Radio](references/console-gameplay-player-squad-commander.md): Console commands for commander assets, player state, squads, and radio messages.
-- [Console Graphics: Lighting, Shadows, Shaders, and Environment Maps](references/console-graphics-lighting-shadows-shaders.md): Console commands for lightmanager, shadowmanager, shadermanager, envmaps, and hemimaps.
-- [Console Graphics: Collision, Mesh Renderer, Decals, and Textures](references/console-graphics-meshes-collisions-decals.md): Console commands for collision meshes, mesh renderer, decals, and texture manager.
-- [Console Graphics: Renderer](references/console-graphics-renderer.md): `renderer.*` console commands for rendering pipeline, post-processing, and draw flags.
-- [Console Graphics: Skydome, Weather, Particles, and Effects](references/console-graphics-sky-weather-effects.md): Console commands for skydome, weather, particle systems, and effect tweaking.
-- [Console Graphics: Terrain, Heightmap, Overgrowth, and Undergrowth](references/console-graphics-terrain-and-vegetation.md): Console commands for terrain rendering, heightmaps, overgrowth, and undergrowth.
-- [Console Matchmaking: Local, Maplist, Profile, and Scoring](references/console-matchmaking-and-scoring.md): Console commands for local server, maplist rotation, player profiles, and scoring.
-- [Console Menu: HUD Builder](references/console-menu-hud-builder.md): `hudBuilder.*` console commands for constructing HUD nodes, bars, buttons, and minimaps.
-- [Console Menu: Interface, HUD Items, and HUD Manager](references/console-menu-interface-and-hud-items.md): `hudItems.*`, `hudManager.*`, and `menu.*` console commands.
-- [Console Objects: Object, Networkables, and Ragdolls](references/console-objects-and-ragdolls.md): `object.*`, `networkableInfo`, and `ragdoll.*` console commands.
-- [Console Objects: Geometry Templates and Materials](references/console-objects-geometry-and-materials.md): `geometryTemplate.*` and `material.*` console commands.
-- [Console ObjectTemplate (3dMapIcon to animationSystem1P)](references/console-objecttemplate-part-01.md): `objectTemplate.*` properties: (3dMapIcon to animationSystem1P).
-- [Console ObjectTemplate (animationSystem3P to cockpitSubGeom)](references/console-objecttemplate-part-02.md): `objectTemplate.*` properties: (animationSystem3P to cockpitSubGeom).
-- [Console ObjectTemplate (cockpitSubGeom to detonation.flashbangAdditiveGlowMaxHoldTime)](references/console-objecttemplate-part-03.md): `objectTemplate.*` properties: (cockpitSubGeom to detonation.flashbangAdditiveGlowMaxHoldTime).
-- [Console ObjectTemplate (detonation.flashbangAdditiveGlowMaxRampTime to engineName)](references/console-objecttemplate-part-04.md): `objectTemplate.*` properties: (detonation.flashbangAdditiveGlowMaxRampTime to engineName).
-- [Console ObjectTemplate (engineType to healSpeed)](references/console-objecttemplate-part-05.md): `objectTemplate.*` properties: (engineType to healSpeed).
-- [Console ObjectTemplate (healStorageSize to maxNrOfObjectSpawned)](references/console-objecttemplate-part-06.md): `objectTemplate.*` properties: (healStorageSize to maxNrOfObjectSpawned).
-- [Console ObjectTemplate (maxResetSpeed to QualityLevel)](references/console-objecttemplate-part-07.md): `objectTemplate.*` properties: (maxResetSpeed to QualityLevel).
-- [Console ObjectTemplate (radialDirection to setSkeletonCollisionBone)](references/console-objecttemplate-part-08.md): `objectTemplate.*` properties: (radialDirection to setSkeletonCollisionBone).
-- [Console ObjectTemplate (setSoldierExitLocation to templateHasBeenUsed)](references/console-objecttemplate-part-09.md): `objectTemplate.*` properties: (setSoldierExitLocation to templateHasBeenUsed).
-- [Console ObjectTemplate (textureName to weaponHud.deviationFactor)](references/console-objecttemplate-part-10.md): `objectTemplate.*` properties: (textureName to weaponHud.deviationFactor).
-- [Console ObjectTemplate (weaponHud.disableOnSprint to zRotationSnap)](references/console-objecttemplate-part-11.md): `objectTemplate.*` properties: (weaponHud.disableOnSprint to zRotationSnap).
-- [Console Other: Editor, Console, Demo, and Runtime Hosts](references/console-other-editor-and-runtime.md): BF2 editor, console, demo playback, filemanager, swiffhost, pythonhost, and portal commands.
-- [Console Other: Server Commands (sv)](references/console-other-server-commands.md): `sv.*` server configuration and administration console commands.
-- [Console Settings: Controls, Video, General, and Manager](references/console-settings-controls-video-general.md): Console commands for control maps, general/global settings, settings manager, and video settings.
-- [Console Haptic Settings (Part 1: hapticSettings.addWeaponClassMap to hapticSettings.setPhysicsSEASmoothTimeZHigh)](references/console-settings-haptic-part-1.md): `hapticSettings.*` commands: (Part 1).
-- [Console Haptic Settings (Part 2: hapticSettings.setPhysicsSEASmoothTimeZLow to hapticSettings.setTurnSensitivitySOLDIER)](references/console-settings-haptic-part-2.md): `hapticSettings.*` commands: (Part 2).
-- [Console Vars.set (Vars.set to demo-fspeed)](references/console-vars-part-01.md): `Vars.set` engine variables: (Vars.set to demo-fspeed).
-- [Console Vars.set (demo-slomo-cam to phy-fri-wheel2)](references/console-vars-part-02.md): `Vars.set` engine variables: (demo-slomo-cam to phy-fri-wheel2).
-- [Console Vars.set (phy-gas to ragdoll_legForwardAngle)](references/console-vars-part-03.md): `Vars.set` engine variables: (phy-gas to ragdoll_legForwardAngle).
-- [Console Vars.set (ragdoll_legForwardFactor to zipline-soldier-height)](references/console-vars-part-04.md): `Vars.set` engine variables: (ragdoll_legForwardFactor to zipline-soldier-height).
+- [The AI bots, strategy, and pathfinding reference](references/ai-bots-strategy-and-pathfinding.md): Load for bot manager, strategic areas, landing zones, and pathfinding commands.
+- [The AI scripts, debug, and templates reference](references/ai-scripts-and-templates.md): Load for AI debug, radio, script hooks, `aitemplate`, `aitemplateplugin`, and `weaponTemplate` AI properties.
+- [The AI types, flags, and settings reference](references/ai-types-and-settings.md): Load for AI `IT` target flags, core `ai.*` commands, and `aisettings.*` configuration.
+- [The assets polycounts, LOD, and destroyables reference](references/assets-polycounts-lod-and-destroyables.md): Load for 3D polygon budgets, LOD distances, and converting destroyable objects.
+- [The command-line options reference](references/command-line-options.md): Load for launcher and engine command-line flags.
+- [The CON script grammar reference](references/con-script-grammar.md): Load for `.con` and `.tweak` syntax, tokens, variables, and structure rules.
+- [The animation system console reference](references/console-animation-system.md): Load for animation states and blending commands.
+- [The audio and sample rates console reference](references/console-audio-and-samplerates.md): Load for sound playback and sample rate commands.
+- [The combat area, spawn, and physics console reference](references/console-gameplay-combatarea-spawn-physics.md): Load for combat areas, ingame HUD/actions, spawn manager, and physics commands.
+- [The game console commands reference](references/console-gameplay-game.md): Load for `game.*` match rules, tickets, teams, and gameplay commands.
+- [The player, squad, commander, and radio console reference](references/console-gameplay-player-squad-commander.md): Load for commander assets, player state, squads, and radio commands.
+- [The lighting, shadows, and shaders console reference](references/console-graphics-lighting-shadows-shaders.md): Load for lightmanager, shadowmanager, shadermanager, envmaps, and hemimaps.
+- [The meshes, collisions, decals, and textures console reference](references/console-graphics-meshes-collisions-decals.md): Load for collision meshes, mesh renderer, decals, and texture manager commands.
+- [The renderer console reference](references/console-graphics-renderer.md): Load for `renderer.*` pipeline, post-processing, and draw flags.
+- [The sky, weather, particles, and effects console reference](references/console-graphics-sky-weather-effects.md): Load for skydome, weather, particle systems, and effects commands.
+- [The terrain, heightmap, and vegetation console reference](references/console-graphics-terrain-and-vegetation.md): Load for terrain rendering, heightmaps, overgrowth, and undergrowth commands.
+- [The matchmaking and scoring console reference](references/console-matchmaking-and-scoring.md): Load for local server, maplist rotation, profiles, and scoring commands.
+- [The HUD builder console reference](references/console-menu-hud-builder.md): Load for `hudBuilder.*` node, bar, button, and minimap commands.
+- [The interface and HUD items console reference](references/console-menu-interface-and-hud-items.md): Load for `hudItems.*`, `hudManager.*`, and `menu.*` commands.
+- [The objects and ragdolls console reference](references/console-objects-and-ragdolls.md): Load for `object.*`, `networkableInfo`, and `ragdoll.*` commands.
+- [The geometry and materials console reference](references/console-objects-geometry-and-materials.md): Load for `geometryTemplate.*` and `material.*` commands.
+- [The ObjectTemplate reference part 01](references/console-objecttemplate-part-01.md): Load for `objectTemplate.*` (`3dMapIcon` to `animationSystem1P`).
+- [The ObjectTemplate reference part 02](references/console-objecttemplate-part-02.md): Load for `objectTemplate.*` (`animationSystem3P` to `cockpitSubGeom`).
+- [The ObjectTemplate reference part 03](references/console-objecttemplate-part-03.md): Load for `objectTemplate.*` (`cockpitSubGeom` to `detonation.flashbangAdditiveGlowMaxHoldTime`).
+- [The ObjectTemplate reference part 04](references/console-objecttemplate-part-04.md): Load for `objectTemplate.*` (`detonation.flashbangAdditiveGlowMaxRampTime` to `engineName`).
+- [The ObjectTemplate reference part 05](references/console-objecttemplate-part-05.md): Load for `objectTemplate.*` (`engineType` to `healSpeed`).
+- [The ObjectTemplate reference part 06](references/console-objecttemplate-part-06.md): Load for `objectTemplate.*` (`healStorageSize` to `maxNrOfObjectSpawned`).
+- [The ObjectTemplate reference part 07](references/console-objecttemplate-part-07.md): Load for `objectTemplate.*` (`maxResetSpeed` to `QualityLevel`).
+- [The ObjectTemplate reference part 08](references/console-objecttemplate-part-08.md): Load for `objectTemplate.*` (`radialDirection` to `setSkeletonCollisionBone`).
+- [The ObjectTemplate reference part 09](references/console-objecttemplate-part-09.md): Load for `objectTemplate.*` (`setSoldierExitLocation` to `templateHasBeenUsed`).
+- [The ObjectTemplate reference part 10](references/console-objecttemplate-part-10.md): Load for `objectTemplate.*` (`textureName` to `weaponHud.deviationFactor`).
+- [The ObjectTemplate reference part 11](references/console-objecttemplate-part-11.md): Load for `objectTemplate.*` (`weaponHud.disableOnSprint` to `zRotationSnap`).
+- [The editor, console, demo, and runtime hosts reference](references/console-other-editor-and-runtime.md): Load for editor, console, demo playback, filemanager, swiffhost, pythonhost, and portal commands.
+- [The server commands reference](references/console-other-server-commands.md): Load for `sv.*` server configuration and administration commands.
+- [The controls, video, general, and manager settings reference](references/console-settings-controls-video-general.md): Load for control maps, general settings, settings manager, and video settings.
+- [The haptic settings reference part 1](references/console-settings-haptic-part-1.md): Load for `hapticSettings.addWeaponClassMap` to `hapticSettings.setPhysicsSEASmoothTimeZHigh`.
+- [The haptic settings reference part 2](references/console-settings-haptic-part-2.md): Load for `hapticSettings.setPhysicsSEASmoothTimeZLow` to `hapticSettings.setTurnSensitivitySOLDIER`.
+- [The Vars.set reference part 01](references/console-vars-part-01.md): Load for `Vars.set` to `demo-fspeed`.
+- [The Vars.set reference part 02](references/console-vars-part-02.md): Load for `demo-slomo-cam` to `phy-fri-wheel2`.
+- [The Vars.set reference part 03](references/console-vars-part-03.md): Load for `phy-gas` to `ragdoll_legForwardAngle`.
+- [The Vars.set reference part 04](references/console-vars-part-04.md): Load for `ragdoll_legForwardFactor` to `zipline-soldier-height`.
 
-## Workflow & Domain Guides (`guides/`)
+### Guides (`guides/`)
 
-Supplementary domain, debugging, grammar, and token guides:
+- Grammar:
+    - [The file roles and lifecycle guide](guides/grammar/file-roles-and-lifecycle.md): Load to understand `.con`, `.tweak`, `.inc`, and `.ai` execution roles.
+    - [The syntax and scoping guide](guides/grammar/syntax-and-scoping.md): Load for `include` vs `run` scoping and script syntax details.
+    - [The CRD and template context guide](guides/grammar/crd-and-template-context.md): Load for `CRD_*` distributions and active template tracking.
+- Objects:
+    - [The archives overview guide](guides/objects/archives-overview.md): Load for mod archive layout and loading order.
+    - [The static and destructibles guide](guides/objects/static-and-destructibles.md): Load when authoring static buildings or destructible `Armor` objects.
+    - [The terrain and level scripts guide](guides/objects/terrain-and-level-scripts.md): Load when editing terrain, heightmap, or level scripts.
+    - [The vehicles guide](guides/objects/vehicles.md): Load when editing `PlayerControlObject` vehicles.
+    - [The props, deployables, and spawners guide](guides/objects/props-deployables-and-spawners.md): Load for deployables, props, and spawner templates.
+    - [The soldiers and kits guide](guides/objects/soldiers-and-kits.md): Load for soldier and kit configurations.
+    - [The HUD, menus, and materials guide](guides/objects/hud-menus-and-materials.md): Load for `hudBuilder.*`, menus, and material definitions.
+- AI and co-op:
+    - [The weapon and unit AI guide](guides/ai-and-coop/weapon-and-unit-ai.md): Load when editing `Weapons.ai` or unit AI templates.
+    - [The strategic AI and AIDLL guide](guides/ai-and-coop/strategic-ai-and-aidll.md): Load for BF2 `AIDLL.dll` behavior and strategic AI rules.
+    - [The co-op navmesh and vehicles guide](guides/ai-and-coop/coop-navmesh-and-vehicles.md): Load for `col3` navmeshing and `_bf2` co-op vehicles.
+- Debugging and auditing:
+    - [The PR debugger and logs guide](guides/debugging-and-auditing/pr-debugger-and-logs.md): Load when reading `mods/pr/logs/` output.
+    - [The CTD troubleshooting guide](guides/debugging-and-auditing/ctd-troubleshooting.md): Load when diagnosing crashes to desktop.
+    - [The pre-commit audit checklist](guides/debugging-and-auditing/pre-commit-audit-checklist.md): Load before finalizing script edits.
+- Properties:
+    - [The internal and undocumented namespaces guide](guides/properties/namespaces-internal-and-undocumented.md): Load for undocumented engine namespaces.
+    - [The object and enum tokens guide](guides/properties/tokens-objects-and-enums.md): Load for object class and enum tokens.
+    - [The AI behavior and type tokens guide](guides/properties/tokens-ai-behaviors-and-types.md): Load for AI behavior and type tokens.
 
-- `guides/grammar/`
-    - [File Roles and Lifecycle](guides/grammar/file-roles-and-lifecycle.md)
-    - [Syntax and Scoping](guides/grammar/syntax-and-scoping.md)
-    - [CRD and Template Context](guides/grammar/crd-and-template-context.md)
-- `guides/objects/`
-    - [Archives Overview](guides/objects/archives-overview.md)
-    - [Static and Destructibles](guides/objects/static-and-destructibles.md)
-    - [Terrain and Level Scripts](guides/objects/terrain-and-level-scripts.md)
-    - [Vehicles](guides/objects/vehicles.md)
-    - [Props, Deployables, and Spawners](guides/objects/props-deployables-and-spawners.md)
-    - [Soldiers and Kits](guides/objects/soldiers-and-kits.md)
-    - [HUD, Menus, and Materials](guides/objects/hud-menus-and-materials.md)
-- `guides/ai-and-coop/`
-    - [Weapon and Unit AI](guides/ai-and-coop/weapon-and-unit-ai.md)
-    - [Strategic AI and AIDLL](guides/ai-and-coop/strategic-ai-and-aidll.md)
-    - [Co-op Navmesh and Vehicles](guides/ai-and-coop/coop-navmesh-and-vehicles.md)
-- `guides/debugging-and-auditing/`
-    - [PR Debugger and Logs](guides/debugging-and-auditing/pr-debugger-and-logs.md)
-    - [CTD Troubleshooting](guides/debugging-and-auditing/ctd-troubleshooting.md)
-    - [Pre-Commit Audit Checklist](guides/debugging-and-auditing/pre-commit-audit-checklist.md)
-- `guides/properties/`
-    - [Internal and Undocumented Namespaces](guides/properties/namespaces-internal-and-undocumented.md)
-    - [Object and Enum Tokens](guides/properties/tokens-objects-and-enums.md)
-    - [AI Behavior and Type Tokens](guides/properties/tokens-ai-behaviors-and-types.md)
+### Assets (`assets/`)
+
+- [The static and destructible .con template](assets/static-destructible.con.txt): Structural baseline for static/destructible `.con` files.
+- [The static and destructible .tweak template](assets/static-destructible.tweak.txt): Structural baseline for static/destructible `.tweak` files.
+- [The vehicle PCO .con template](assets/vehicle-pco.con.txt): Structural baseline for vehicle `PlayerControlObject` `.con` files.
+- [The vehicle PCO .tweak template](assets/vehicle-pco.tweak.txt): Structural baseline for vehicle `PlayerControlObject` `.tweak` files.
+- [The HUD and material .con template](assets/hud-and-material.con.txt): Structural baseline for `hudBuilder.*`, `Sound`, and `materialManager.*` files.
+- [The weapon .con template](assets/weapon-template.con.txt): Structural baseline for weapon `.con` files.
+- [The weapon .tweak template](assets/weapon-template.tweak.txt): Structural baseline for weapon `.tweak` files.
+- [The 1P animation system .inc template](assets/animationsystem1p.inc.txt): Structural baseline for 1P animation `.inc` files.
+- [The weapon and vehicle .ai template](assets/weapon-and-vehicle.ai.txt): Structural baseline for `.ai` files.
+
+### Scripts (`scripts/`)
+
+All scripts support `--help` and `--json` where applicable:
+
+- [audit_scripts.py](scripts/audit_scripts.py): Pre-commit linter and static auditor for `.con`, `.tweak`, `.inc`, and `.ai` files.
+- [Trace_templates.py](scripts/trace_templates.py): Traces `ObjectTemplate` hierarchy, components, and `include`/`run` execution chains.
+- [convert_nondest.py](scripts/convert_nondest.py): Converts destroyable `.con`/`.tweak` objects into `_nondest` `SimpleObject` variants.
+- [convert_coop_bf2.py](scripts/convert_coop_bf2.py): Generates `_bf2` one-man co-op vehicle `.con`/`.tweak` variants.
+- [scaffold_template.py](scripts/scaffold_template.py): Scaffolds new `.con`, `.tweak`, `.inc`, or `.ai` files from `assets/`.
+- [parse_pr_log.py](scripts/parse_pr_log.py): Parses `mods/pr/logs/` and maps errors to CTD hints.
+- [lookup_property.py](scripts/lookup_property.py): Searches `references/` and `guides/properties/` for command signatures and notes.
 
 ## Core Workflows
 
-### 1. Processing (Parsing and Tracing)
+### 1. Tracing and Parsing
 
 1. Start from the entry `.con` file and record every `GeometryTemplate.create`, `CollisionManager.createTemplate`, and `ObjectTemplate.create`.
-2. Follow `include` (shared `v_*`/`c_*` scope, no args) and `run` (isolated scope, `v_arg1..N`) directives in execution order.
-3. Track the active `ObjectTemplate` cursor across every `create`, `activeSafe`, `active`, and `addTemplate` call so each property is attributed to the right parent or child sub-template.
-4. Consult `references/` and `guides/` for exact command namespaces, `CRD_*` distributions, and component types.
+2. Follow `include` (shared `v_*`/`c_*` scope, no args) and `run` (isolated scope, `v_arg1..N`) in execution order.
+3. Track the active `ObjectTemplate` cursor across every `create`, `activeSafe`, `active`, and `addTemplate` call so each property maps to the right parent or child sub-template.
+4. Run [trace_templates.py](scripts/trace_templates.py) for complex hierarchies or look up commands with [lookup_property.py](scripts/lookup_property.py).
 
-### 2. Editing (Safe, Targeted Modifications)
+### 2. Editing
 
-1. Preserve original casing, `rem` / `beginRem ... endRem` comments, and `rem ---BeginComp:<Comp> ---` / `rem ---EndComp ---` folding markers.
-2. Verify `ObjectTemplate.activeSafe <Class> <Name>` precedes any property edits in `.tweak` files, especially before child sub-templates.
-3. Keep multiplayer and co-op parity in sync: check `setNetworkableInfo`, `_bf2` one-man co-op vehicle variants, and linked `.ai` (`Weapons.ai` / `Objects.ai`) files.
+1. Preserve original casing, `rem` / `beginRem ... endRem` comments, and `rem ---BeginComp:<Comp> ---` / `rem ---EndComp ---` markers.
+2. Ensure `ObjectTemplate.activeSafe <Class> <Name>` precedes property edits in `.tweak` files, especially before child sub-templates.
+3. Keep multiplayer and co-op parity in sync: verify `setNetworkableInfo`, `_bf2` one-man co-op vehicle variants, and linked `.ai` (`Weapons.ai` / `Objects.ai`) files.
 4. Do not hand-edit `material/materialmanagerdefine.con` out of sync with PRMaterials.
-5. Use `assets/` templates as structural baselines when creating new files.
+5. Start new files from `assets/` templates or run [scaffold_template.py](scripts/scaffold_template.py).
 
-### 3. Analyzing (Auditing and Optimization)
+### 3. Auditing and Validation
 
-1. Check active template context on every `ObjectTemplate.*` block and verify all `addTemplate` targets exist.
-2. Validate asset paths for meshes, `.collisionmesh`, `.ssc`/`.ogg` sounds, `.ske`/`.baf` animations, and HUD `.tga`/`.dds` icons.
-3. Audit `GeometryTemplate` LOD/lightmap settings, `col3` presence for AI navmeshing, `NetworkableInfo` on synced parts, and dead or duplicate property lines.
-4. Verify HUD `GuiIndex` links and absence of broken legacy BF1942 SAI conditionals in `.ai` files.
+1. Run [audit_scripts.py](scripts/audit_scripts.py) on modified files and fix any reported issues before proceeding.
+2. Check active template context, `addTemplate` targets, asset paths (meshes, `.collisionmesh`, `.ssc`/`.ogg`, `.ske`/`.baf`, `.tga`/`.dds`), `col3` presence, `NetworkableInfo`, and HUD `GuiIndex` links.
+3. Re-run [audit_scripts.py](scripts/audit_scripts.py) until clean.
 
-### 4. Debugging (CTDs and Runtime Failures)
+### 4. Debugging CTDs
 
-1. Reproduce using the PR Debugger in windowed mode and inspect `mods/pr/logs/`, scanning earlier `Error`/`Assert` lines rather than only the final line.
-2. Walk through the [CTD Troubleshooting Guide](guides/debugging-and-auditing/ctd-troubleshooting.md) for context mismatches, `include` vs `run` scope bugs, `CRD_EXPONENTIAL` zero-mean traps, broken `_bf2` paths, lightmap/material errors, HUD `GuiIndex` mismatches, or missing `aiTemplate` links.
-
-## Bundled Assets (`assets/`)
-
-- [Static & Destructible `.con` Template](assets/static-destructible.con.txt), [Static & Destructible `.tweak` Template](assets/static-destructible.tweak.txt) - Static building and destructible `Armor` templates.
-- [Vehicle PCO `.con` Template](assets/vehicle-pco.con.txt), [Vehicle PCO `.tweak` Template](assets/vehicle-pco.tweak.txt) - Vehicle `PlayerControlObject` templates.
-- [HUD & Material `.con` Template](assets/hud-and-material.con.txt) - `hudBuilder.*`, `Sound`, and `materialManager.*` templates.
-- [Weapon `.con` Template](assets/weapon-template.con.txt), [Weapon `.tweak` Template](assets/weapon-template.tweak.txt), [1P Animation System `.inc` Template](assets/animationsystem1p.inc.txt), [Weapon & Vehicle `.ai` Template](assets/weapon-and-vehicle.ai.txt) - Weapon, 1P animation, and AI templates.
-
-## Bundled Scripts (`scripts/`)
-
-All utilities follow PEP-8 (4-space indentation, descriptive variables, no code-golfing) and support `--help` and `--json` where applicable:
-
-- [audit_scripts.py](scripts/audit_scripts.py) - Pre-commit linter and static auditor for `.con`, `.tweak`, `.inc`, and `.ai` files.
-- [trace_templates.py](scripts/trace_templates.py) - Traces `ObjectTemplate` hierarchy, components, and `include`/`run` execution chains.
-- [convert_nondest.py](scripts/convert_nondest.py) - Converts destroyable `.con`/`.tweak` objects into `_nondest` `SimpleObject` variants.
-- [convert_coop_bf2.py](scripts/convert_coop_bf2.py) - Generates `_bf2` one-man co-op vehicle `.con`/`.tweak` variants.
-- [scaffold_template.py](scripts/scaffold_template.py) - Scaffolds new `.con`/`.tweak`/`.inc`/`.ai` files from `assets/`.
-- [parse_pr_log.py](scripts/parse_pr_log.py) - Parses PR Debugger logs (`mods/pr/logs/`) and maps errors to CTD hints.
-- [lookup_property.py](scripts/lookup_property.py) - Searches `references/` and `guides/properties/` for command signatures and notes.
+1. Reproduce with the PR Debugger in windowed mode and inspect `mods/pr/logs/`, scanning earlier `Error`/`Assert` lines rather than only the last line.
+2. Run [parse_pr_log.py](scripts/parse_pr_log.py) and walk through [the CTD troubleshooting guide](guides/debugging-and-auditing/ctd-troubleshooting.md).
 
 ## Gotchas
 

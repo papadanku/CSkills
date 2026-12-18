@@ -3,35 +3,36 @@ name: prbf2-draft-update
 description: Draft Project Reality BF2 Developer Blogs and technical development updates in BBCode for the RealityMod Development Blogs forum. Use when the user asks to write a dev blog, development update, feature deep-dive, multi-part technical showcase, or behind-the-scenes post for PR:BF2.
 ---
 
-# PR:BF2 Developer Blog Drafter
+# prbf2-draft-update
 
-Draft technical, behind-the-scenes Developer Blogs for Project Reality: Battlefield 2 (PR:BF2) formatted in phpBB BBCode for the RealityMod Development Blogs forum.
+Draft technical Developer Blogs for Project Reality: Battlefield 2 (PR:BF2) in phpBB BBCode for the RealityMod Development Blogs forum.
 
 ## When to Use
 
-- Writing a new Developer Blog post (single-part or multi-part series such as "Part 1/3").
-- Turning developer notes, PRs, design docs, or technical experiments into a community-facing dev blog.
-- Drafting a showcase for new mechanics, shaders, animations, maps, vehicles, or open-source tooling.
+- Writing a single-part or multi-part Developer Blog post (such as "Part 1/3").
+- Turning developer notes, PRs, design docs, or experiments into a community-facing dev blog.
+- Showcasing new mechanics, shaders, animations, maps, vehicles, or open-source tooling.
+
+## Directory
+
+- [The BBCode syntax reference](references/bbcode-syntax-reference.md): Load before drafting to verify valid phpBB BBCode tags.
+- [The dev blog template](assets/dev-blog-template.md): Load for the BBCode post structure.
 
 ## Workflow
 
-1. **Gather Inputs**: Identify the topic, target audience (players vs. modders), author handle/role, whether it is part of a multi-part series, and any media placeholders (YouTube embeds, screenshots, diagrams). Ask the user only for missing core technical details or design rationale.
-2. **Load References & Template**:
-    - Read the [BBCode Syntax Reference](references/bbcode-syntax-reference.md) for valid BBCode tag syntax.
-    - Read the [Dev Blog Template](assets/dev-blog-template.md) for the BBCode post structure.
-3. **Draft the Post in BBCode**:
-    - Open with a friendly greeting (`Hello, everyone!` or `Hey everyone,`) and brief context on the feature or series.
-    - State the core problem or motivation clearly before diving into the solution.
-    - Include an upfront `[b]Acknowledgements[/b]` or `[b]Scope & Caveats[/b]` section if there are known limitations, temporary behaviors, or deferred changes.
-    - Break the technical explanation into scannable `[b]` or `[size=...][b]` sections that connect implementation details directly to gameplay impact, using `[list]` and `[*]` for bullet points.
-    - Use `[img]<URL_OR_PLACEHOLDER>[/img]` and `[youtube]<VIDEO_ID>[/youtube]` tags where screenshots, comparisons, or clips belong.
-    - Close with a brief thank-you and personal or team sign-off (`- <Author>` or `- The Project Reality Team`).
-4. **Output Format**:
-    - Present the entire drafted post inside a **single fenced code block** (```` ```bbcode ````) so developers can copy and paste it directly into the RealityMod forum without extra editing.
-    - Verify all tags against the [BBCode Syntax Reference](references/bbcode-syntax-reference.md).
+1. Gather inputs: topic, audience (players vs. modders), author handle/role, series info, and media placeholders (YouTube embeds, screenshots, diagrams). Ask only for missing core technical details or design rationale.
+2. Load [the BBCode syntax reference](references/bbcode-syntax-reference.md) and [the dev blog template](assets/dev-blog-template.md).
+3. Draft the post in BBCode:
+    - Open with a friendly greeting (`Hello, everyone!` or `Hey everyone,`) and brief context.
+    - State the problem or motivation before diving into the implementation.
+    - Add an upfront `[b]Acknowledgements[/b]` or `[b]Scope & Caveats[/b]` section when limitations or deferred work exist.
+    - Organize technical details into scannable `[b]` or `[size=...][b]` sections connected to gameplay impact, using `[list]` and `[*]`.
+    - Place `[img]<URL_OR_PLACEHOLDER>[/img]` and `[youtube]<VIDEO_ID>[/youtube]` tags where media belongs.
+    - Close with a brief thank-you and sign-off (`- <Author>` or `- The Project Reality Team`).
+4. Verify all tags against [the BBCode syntax reference](references/bbcode-syntax-reference.md) and output the entire post inside a single fenced code block (triple backticks with `bbcode`).
 
 ## Gotchas
 
-- Never output raw Markdown formatting (such as `#` headings, `**bold**`, or `[text](url)`) inside the BBCode snippet; use `[b]`, `[i]`, `[size]`, `[url=...]`, `[img]`, and `[list]` instead.
-- Avoid vague marketing hype; PR:BF2 readers expect concrete mechanical explanations, trade-offs, and honest caveats.
-- Keep media placeholders descriptive so colleagues know which screenshots or clips to capture.
+- Never use raw Markdown (`#`, `**bold**`, `[text](url)`) inside the BBCode block; use `[b]`, `[i]`, `[size]`, `[url=...]`, `[img]`, and `[list]`.
+- Avoid vague marketing hype; PR:BF2 readers expect concrete mechanics, trade-offs, and honest caveats.
+- Write descriptive media placeholders so contributors know which screenshots or clips to capture.
