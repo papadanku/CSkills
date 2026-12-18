@@ -3,25 +3,11 @@
 
 CSkills is a repository of specialized skills designed to extend the capabilities of various AI development tools that support agent skills.
 
-- **Who is CSkills for?**
-
-    CSkills was created and is maintained for developers and AI tool users looking to extend their CLI and desktop agent capabilities with domain-specific expertise.
-
-- **What is CSkills?**
-
-    CSkills is a collection of specialized skills designed to help AI agents perform specific tasks, generate content, or interact with various systems more effectively.
-
-- **Where was CSkills created?**
-
-    CSkills originated in the developer workspace.
-
-- **When was CSkills created?**
-
-    CSkills was developed to address evolving needs in multi-agent and CLI-based development tooling.
-
-- **Why CSkills?**
-
-    CSkills aims to provide a **free, open-source framework** to help create **streamlined, efficient, specialized AI agent workflows** accessible to all developers.
+- **Who is CSkills for?**: CSkills was created and is maintained for developers and AI tool users looking to extend their CLI and desktop agent capabilities with domain-specific expertise.
+- **What is CSkills?**: CSkills is a collection of specialized skills designed to help AI agents perform specific tasks, generate content, or interact with various systems more effectively.
+- **Where was CSkills created?**: CSkills originated in the developer workspace.
+- **When was CSkills created?**: CSkills was developed to address evolving needs in multi-agent and CLI-based development tooling.
+- **Why CSkills?**: CSkills aims to provide a **free, open-source framework** to help create **streamlined, efficient, specialized AI agent workflows** accessible to all developers.
 
 ## Features
 
