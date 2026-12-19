@@ -1,69 +1,54 @@
 ---
 name: youtube-create-project
-description: Skill for creating and managing YouTube video projects. Use this skill to duplicate a YouTube video template, initiate a new video project, and edit the script within the template.
-metadata:
-    content-source: https://github.com/sphinx-themes/sphinx-themes.org
-    content-source-license: BSD-2-Clause (https://opensource.org/licenses/BSD-2-Clause)
+description: Drafts boilerplate YouTube video scripts and upload metadata (title, playlist, tags, category, game, description, timestamps, source credits, and hashtags) from user prompts using channel templates. Use when drafting a YouTube script, description, tags, or upload details for generic videos, Project Reality (devblogs, gameplay, media), or ReShade devlogs.
 ---
 
-# youtube-create-project
+# YouTube Script & Upload Details Drafter
 
-Create YouTube video project folders from the bundled template and update project `script.md` files using the bundled Node.js scripts.
+Draft ready-to-edit YouTube boilerplate scripts and upload metadata directly in chat (or as Markdown when requested) using the matching template from `assets/`.
 
 ## When to Use
 
-- Initializing a new YouTube video project directory from `assets/youtube-template/`.
-- Selecting an upload metadata template (`upload-generic.md`, PR devblogs/gameplay/media, or ReShade devlogs).
-- Replacing the contents of an existing project's `script.md`.
+- Drafting a boilerplate YouTube video script with timed sections (Introduction, Problem, Solution, Conclusion).
+- Drafting YouTube upload details (title, playlist, tags, category, game, description, chapters, credits, tools, notes, and hashtags).
+- Generating metadata for a generic video, Project Reality devlog/gameplay/media video, or ReShade devlog.
 
 ## Directory
 
-### Assets (`assets/`)
+Load only the template(s) needed for the user's request:
 
-- Project template (`assets/youtube-template/`):
-    - [The script template](assets/youtube-template/script.md): Load when inspecting or drafting the project script format.
-    - [The thumbnail template](assets/youtube-template/thumbnail.xcf): GIMP source template copied into new projects.
-- Asset folder READMEs (`assets/youtube-template/assets/`):
-    - [The audio folder README](assets/youtube-template/assets/audio/README.md): Audio asset placement conventions.
-    - [The images folder README](assets/youtube-template/assets/images/README.md): Image asset placement conventions.
-    - [The other assets README](assets/youtube-template/assets/other/README.md): Miscellaneous asset placement conventions.
-    - [The video folder README](assets/youtube-template/assets/video/README.md): Video asset placement conventions.
-- Upload detail templates (`assets/youtube-template/upload-details/`):
-    - [The generic upload template](assets/youtube-template/upload-details/upload-generic.md): Default upload metadata template.
-    - [The Project Reality devblogs upload template](assets/youtube-template/upload-details/upload-project-reality-devblogs.md): Load for PR devblog videos.
-    - [The Project Reality gameplay upload template](assets/youtube-template/upload-details/upload-project-reality-gameplay.md): Load for PR gameplay videos.
-    - [The Project Reality media upload template](assets/youtube-template/upload-details/upload-project-reality-media.md): Load for PR media/trailer videos.
-    - [The ReShade devlogs upload template](assets/youtube-template/upload-details/upload-reshade-devlogs.md): Load for ReShade devlog videos.
-
-### Scripts (`scripts/`)
-
-- [create-project.cjs](scripts/create-project.cjs): Copies `assets/youtube-template/` to a new project directory and sets `upload.md`.
-- [edit-script.cjs](scripts/edit-script.cjs): Replaces `script.md` inside an existing project directory.
+- [The boilerplate script template](assets/script-template.md) -- load when drafting a video script outline or timed script boilerplate.
+- [The generic upload template](assets/upload-generic.md) -- default upload metadata template when no series is specified.
+- [The Project Reality devblogs upload template](assets/upload-project-reality-devblogs.md) -- load for Project Reality devlog videos.
+- [The Project Reality gameplay upload template](assets/upload-project-reality-gameplay.md) -- load for Project Reality gameplay videos (includes Session Information fields).
+- [The Project Reality media upload template](assets/upload-project-reality-media.md) -- load for Project Reality media or showcase videos.
+- [The ReShade devlogs upload template](assets/upload-reshade-devlogs.md) -- load for ReShade / CShade shader devlog videos.
 
 ## Workflow
 
-### 1. Create a New Video Project
+1. Determine which deliverable(s) the user requested: script, upload details, or both.
+2. Select the matching upload template from `## Directory` (default to [the generic upload template](assets/upload-generic.md) if the series is unspecified).
+3. Draft the boilerplate by replacing placeholder text (such as `Lorem ipsum...`, `Video Name`, `Event 1`, `Link 1 Name`, and `Tool 1`) with facts from the user's prompt.
+4. Keep unused optional sections clearly marked or omit them cleanly if the user says they do not apply (for example, omit `Products in This Video` or empty source lists when not needed).
+5. Run the validation checklist before presenting the draft.
 
-Run [create-project.cjs](scripts/create-project.cjs) with the target directory name and optional upload template filename (defaults to `upload-generic.md`):
+## Rules
 
-```bash
-node scripts/create-project.cjs "<NewProjectName>" [upload-template-name.md]
-```
-
-- `<NewProjectName>`: Target project folder name (for example, `my-awesome-video`).
-- `[upload-template-name.md]`: Optional filename from `assets/youtube-template/upload-details/` (for example, `upload-project-reality-devblogs.md`).
-
-### 2. Edit a Project Script
-
-Run [edit-script.cjs](scripts/edit-script.cjs) to overwrite `script.md`:
-
-```bash
-node scripts/edit-script.cjs "<ProjectName>" "<NewScriptContent>"
-```
-
-- For long or multi-line scripts containing quotes or special characters, write `script.md` directly instead of passing it through shell quoting.
+- **Preserve series defaults**: Keep the template's default playlist, category, game, base tags, official project links (Project Reality or CShade), standard tool list, and disclaimer unless the user overrides them.
+- **No fabricated details**: Do not invent URLs, music/video/image credits, session info (version, map, gamemode, server), or timestamps not provided by the user; leave clear placeholders for missing details.
+- **Adapt script sections**: Keep the timed heading structure from `assets/script-template.md` as the default, adjusting section titles and duration estimates to match the user's topic and target length.
+- **Output format**: Deliver the YouTube description inside a fenced code block so it is ready to copy-paste into YouTube Studio.
 
 ## Gotchas
 
-- Always quote `<NewProjectName>` and `<NewScriptContent>` when they contain spaces.
-- Do not modify files inside `assets/youtube-template/` directly; edit the copied project directory instead.
+- `assets/upload-project-reality-devblogs.md` intentionally omits `Sony a6000 with Viltrox AF 25mm F1.7 Air` from the tools list, while the other four upload templates include it--preserve each template's tool list as written.
+- `assets/upload-project-reality-gameplay.md` includes a `Session Information` block (Version, Map, Gamemode, Server Name); keep those fields intact for gameplay videos.
+- Never leave `Lorem ipsum` or `Rhoncus urna...` filler text in a finished draft.
+
+## Validation
+
+- [ ] Loaded only the matching template(s) from `assets/`.
+- [ ] All `Lorem ipsum` and placeholder filler text replaced with prompt-grounded content (or explicit bracketed placeholders where details were missing).
+- [ ] Series metadata (playlist, category, game, official links, hashtags) matches the selected template unless overridden.
+- [ ] Description is wrapped in a copy-pasteable fenced block.
+- [ ] Zero fabricated URLs, credits, or session details included.
