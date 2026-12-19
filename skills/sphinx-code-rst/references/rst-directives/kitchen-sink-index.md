@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -15,3 +16,4 @@ It has exactly one goal: to be a good checklist of things to stylise within Sphi
     :glob:
 
     *
+```

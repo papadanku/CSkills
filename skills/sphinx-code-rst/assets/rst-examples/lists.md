@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -266,3 +267,4 @@ Numbered List
 - A) Using bullets and letters. (A)
 - B) Using bullets and letters. (B)
 - C) Using bullets and letters. (C)
+```

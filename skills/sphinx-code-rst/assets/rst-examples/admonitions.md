@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -163,3 +164,4 @@ Sphinx provides several different types of admonitions.
    Here's a version removed message.
 
    We also support *italic*, **bold**, ``code``, `links <https://www.sphinx-doc.org/en/master/>`_, and more.
+```

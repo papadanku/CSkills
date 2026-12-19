@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -64,3 +65,4 @@ Heading 6 with content
 Lorem ipsum **dolor** sit amet consectetur adipisicing elit.
 
 Accusamus, sunt voluptatum tenetur libero nulla esse veritatis accusantium earum commodi hic voluptatem officia culpa optio atque. Quaerat sed quibusdam ratione nam.
+```

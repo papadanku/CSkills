@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -185,3 +186,4 @@ The domain name is ``py``. See https://www.sphinx-doc.org/en/master/usage/domain
 .. py:decoratormethod:: my_decoratormethod_signature_type_parameters[ParameterT](signature)
 
    The ``py:decoratormethod`` directive, using Python 3.12 *type parameters*.
+```

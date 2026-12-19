@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -264,3 +265,4 @@ Without highlighting
                 f(v, u) ← −f(u, v)
 
         return f
+```

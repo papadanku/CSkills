@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -134,3 +135,4 @@ visibility statement, ``public``, ``private``, or ``protected``.
 .. cpp:alias:: myAlias myMethod(int arg1, std::string arg2)
 
    The ``.. cpp:alias::`` directive, showing an alias declaration.
+```

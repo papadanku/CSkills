@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -101,3 +102,4 @@ Vivamus sagittis risus et egestas commodo.Cras venenatis arcu in pharetra interd
 Donec quis metus porttitor tellus cursus lobortis. Quisque et orci magna. Fusce rhoncus mi mi,
 at vehicula massa rhoncus quis. Mauris augue leo, pretium eget molestie vitae, efficitur nec nulla.
 In hac habitasse platea dictumst. Sed sit amet imperdiet purus.
+```

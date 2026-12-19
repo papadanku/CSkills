@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -87,3 +88,4 @@ A figure directive with center alignment
    :align: center
 
    This caption should be centered.
+```

@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -45,3 +46,4 @@ What follows is an example showing usage of the ``.. automodule::`` directive.
 .. automodule:: all_in_one_restructuredtext
     :members:
     :member-order: bysource
+```

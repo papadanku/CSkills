@@ -3,7 +3,7 @@ name: sphinx-code-rst
 description: Provides expert knowledge on reStructuredText (RST) syntax, Sphinx documentation structure, directives, and Python domain usage. Use this skill whenever the user asks about RST, Sphinx, documentation formatting, creating .rst files, or needs help with Sphinx configuration and docstrings.
 ---
 
-# sphinx-code-rst
+# Sphinx & reStructuredText Guide
 
 Write, format, and configure reStructuredText (`.rst`) documentation and Sphinx projects accurately.
 
@@ -18,29 +18,29 @@ Write, format, and configure reStructuredText (`.rst`) documentation and Sphinx 
 ### Assets (`assets/`)
 
 - Practical RST examples (`assets/rst-examples/`):
-    - [The admonitions example](assets/rst-examples/admonitions.rst): Load when formatting `note`, `warning`, `tip`, or similar admonitions.
-    - [The blocks example](assets/rst-examples/blocks.rst): Load for code blocks, literal blocks, and block quotes.
-    - [The generic example](assets/rst-examples/generic.rst): Load for general RST markup patterns.
-    - [The images example](assets/rst-examples/images.rst): Load for `.. image::` and `.. figure::` directives.
-    - [The lists example](assets/rst-examples/lists.rst): Load for bullet, numbered, and definition lists.
-    - [The structure example](assets/rst-examples/structure.rst): Load for section hierarchies and document structure.
-    - [The tables example](assets/rst-examples/tables.rst): Load for grid, simple, and list tables.
-    - [The typography example](assets/rst-examples/typography.rst): Load for inline emphasis, literals, and substitutions.
+    - [The admonitions example](assets/rst-examples/admonitions.md): Load when formatting `note`, `warning`, `tip`, or similar admonitions.
+    - [The blocks example](assets/rst-examples/blocks.md): Load for code blocks, literal blocks, and block quotes.
+    - [The generic example](assets/rst-examples/generic.md): Load for general RST markup patterns.
+    - [The images example](assets/rst-examples/images.md): Load for `.. image::` and `.. figure::` directives.
+    - [The lists example](assets/rst-examples/lists.md): Load for bullet, numbered, and definition lists.
+    - [The structure example](assets/rst-examples/structure.md): Load for section hierarchies and document structure.
+    - [The tables example](assets/rst-examples/tables.md): Load for grid, simple, and list tables.
+    - [The typography example](assets/rst-examples/typography.md): Load for inline emphasis, literals, and substitutions.
 - Sphinx configuration examples (`assets/sphinx-config-examples/`):
     - [The all-in-one Sphinx config example](assets/sphinx-config-examples/all-in-one-restructuredtext.py): Load when drafting or reviewing `conf.py`.
-    - [The API documentation example](assets/sphinx-config-examples/api.rst): Load when structuring autodoc/API pages.
+    - [The API documentation example](assets/sphinx-config-examples/api.md): Load when structuring autodoc/API pages.
 
 ### References (`references/`)
 
 - Directives (`references/rst-directives/`):
-    - [The RST directives index](references/rst-directives/index.rst): Load to look up standard RST/Sphinx directives.
-    - [The kitchen sink directives index](references/rst-directives/kitchen-sink-index.rst): Load for an overview of combined RST elements.
+    - [The RST directives index](references/rst-directives/index.md): Load to look up standard RST/Sphinx directives.
+    - [The kitchen sink directives index](references/rst-directives/kitchen-sink-index.md): Load for an overview of combined RST elements.
 - Domains (`references/sphinx-domains/`):
-    - [The C domain reference](references/sphinx-domains/c-domain.rst): Load for `.. c:` directives and roles.
-    - [The C++ domain reference](references/sphinx-domains/cpp-domain.rst): Load for `.. cpp:` directives and roles.
-    - [The JavaScript domain reference](references/sphinx-domains/javascript-domain.rst): Load for `.. js:` directives and roles.
-    - [The Python domain reference](references/sphinx-domains/python-domain.rst): Load for `.. py:` directives, roles, decorators, and Python 3.12+ type parameters.
-    - [The reStructuredText domain reference](references/sphinx-domains/restructuredtext-domain.rst): Load for `.. rst:` directives and roles.
+    - [The C domain reference](references/sphinx-domains/c-domain.md): Load for `.. c:` directives and roles.
+    - [The C++ domain reference](references/sphinx-domains/cpp-domain.md): Load for `.. cpp:` directives and roles.
+    - [The JavaScript domain reference](references/sphinx-domains/javascript-domain.md): Load for `.. js:` directives and roles.
+    - [The Python domain reference](references/sphinx-domains/python-domain.md): Load for `.. py:` directives, roles, decorators, and Python 3.12+ type parameters.
+    - [The reStructuredText domain reference](references/sphinx-domains/restructuredtext-domain.md): Load for `.. rst:` directives and roles.
 
 ## Workflow
 
@@ -54,4 +54,12 @@ Write, format, and configure reStructuredText (`.rst`) documentation and Sphinx 
 
 - Always include a blank line between a directive's options and its body content.
 - Keep section adornment underlines at least as long as the heading text, and stay consistent in adornment character hierarchy across the file.
-- Use `.. py:decorator::` / `.. py:decoratormethod::` and modern type-parameter syntax as documented in [the Python domain reference](references/sphinx-domains/python-domain.rst).
+- Use `.. py:decorator::` / `.. py:decoratormethod::` and modern type-parameter syntax as documented in [the Python domain reference](references/sphinx-domains/python-domain.md).
+
+## Validation
+
+- [ ] Every directive header and option block is separated from body content by a blank line.
+- [ ] Directive body indentation is consistent across each block.
+- [ ] Section adornment underlines are at least as long as the heading text and follow one hierarchy.
+- [ ] Internal references use Sphinx roles (`:doc:`, `:py:class:`, `:term:`, `:any:`) instead of hardcoded URLs.
+- [ ] If Sphinx is installed in the target project, verify the build succeeds with `sphinx-build -W -b html <source> <build>` or check for warnings.

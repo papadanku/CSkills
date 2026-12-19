@@ -1,3 +1,4 @@
+```rst
 ..
    Copyright (c) 2021 Pradyun Gedam
    Licensed under Creative Commons Attribution-ShareAlike 4.0 International License
@@ -54,3 +55,4 @@ The domain name is ``c``. See https://www.sphinx-doc.org/en/master/usage/domains
 .. c:type:: my_type
 
    The ``.. c:type::`` directive, showing a type.
+```
