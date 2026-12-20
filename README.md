@@ -14,6 +14,7 @@ CSkills is a repository of specialized skills designed to extend the capabilitie
 The **Skills** directory contains expert instructions and automation tools for diverse technical domains:
 
 - **git-summarize-diff**: Summarizes staged changes concisely using the Conventional Commits format or objective plain English.
+- **prbf2-code-cpp**: Assistant for debugging, drafting, documenting, refactoring, and writing C++20 code following the Google C++ Style Guide for Project Reality: BF2.
 - **prbf2-code-csharp**: Assistant for finding bugs, generating, and optimizing CS-Script (.csx) build scripts in Project Reality BF2.
 - **prbf2-code-python**: Assistant for debugging, generating, and optimizing Python 2.7.18 game logic for Project Reality: BF2.
 - **prbf2-code-scripts**: Assistant for processing, generating, editing, analyzing, and debugging .ai, .con, .tweak, and .inc modding scripts in Project Reality: BF2.
