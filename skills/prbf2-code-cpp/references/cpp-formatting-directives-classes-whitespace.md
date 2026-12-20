@@ -1,10 +1,8 @@
-# Google C++ Style Guide: Formatting - Directives, Classes & Whitespace
+# C++ Style Guide: Formatting - Directives, Classes, Initializer Lists, Namespaces, and Whitespace
 
 ## Preprocessor Directives
 
-The hash mark that starts a preprocessor directive should always be at the beginning of the line.
-
-Even when preprocessor directives are within the body of indented code, the directives should start at the beginning of the line.
+Good Code:
 
 ```cpp
 // Good - directives at beginning of line
@@ -19,6 +17,8 @@ Even when preprocessor directives are within the body of indented code, the dire
   }
 ```
 
+Bad Code:
+
 ```cpp
 // Bad - indented directives
   if (lopsided_score) {
@@ -31,9 +31,7 @@ Even when preprocessor directives are within the body of indented code, the dire
 
 ## Class Format
 
-Sections in `public`, `protected`, and `private` order, each indented one space.
-
-The basic format for a class definition (lacking the comments, see [Class Comments](#Class_Comments) for a discussion of what comments are needed) is:
+Good Code:
 
 ```cpp
 class MyClass : public OtherClass {
@@ -58,20 +56,9 @@ class MyClass : public OtherClass {
 };
 ```
 
-Things to note:
-
-- Any base class name should be on the same line as the subclass name, subject to the 80-column limit.
-- The `public:`, `protected:`, and `private:` keywords should be indented one space.
-- Except for the first instance, these keywords should be preceded by a blank line. This rule is optional in small classes.
-- Do not leave a blank line after these keywords.
-- The `public` section should be first, followed by the `protected` and finally the `private` section.
-- See [Declaration Order](#Declaration_Order) for rules on ordering declarations within each of these sections.
-
 ## Constructor Initializer Lists
 
-Constructor initializer lists can be all on one line or with subsequent lines indented four spaces.
-
-The acceptable formats for initializer lists are:
+Good Code:
 
 ```cpp
 // When everything fits on one line:
@@ -102,9 +89,7 @@ MyClass::MyClass(int var)
 
 ## Namespace Formatting
 
-The contents of namespaces are not indented.
-
-[Namespaces](#Namespaces) do not add an extra level of indentation. For example, use:
+Good Code:
 
 ```cpp
 namespace {
@@ -116,7 +101,7 @@ void foo() {  // Correct.  No extra indentation within namespace.
 }  // namespace
 ```
 
-Do not indent within a namespace:
+Bad Code:
 
 ```cpp
 namespace {
@@ -131,9 +116,9 @@ namespace {
 
 ## Horizontal Whitespace
 
-Use of horizontal whitespace depends on location. Never put trailing whitespace at the end of a line.
+#### General
 
-### General
+Good Code:
 
 ```cpp
 int i = 0;  // Two spaces before end-of-line comments.
@@ -156,9 +141,9 @@ class Foo : public Bar {
   ...
 ```
 
-Adding trailing whitespace can cause extra work for others editing the same file when they merge, as can removing existing trailing whitespace. So, don't introduce trailing whitespace. Remove it if you're already changing that line, or do it in a separate clean-up operation (preferably when no one else is working on the file).
+#### Loops and Conditionals
 
-### Loops and Conditionals
+Good Code:
 
 ```cpp
 if (b) {          // Space after the keyword in conditions and loops.
@@ -187,7 +172,9 @@ switch (i) {
   case 2: break;  // Use a space after a colon if there's code after it.
 ```
 
-### Operators
+#### Operators
+
+Good Code:
 
 ```cpp
 // Assignment operators always have spaces around them.
@@ -207,7 +194,9 @@ if (x && !y)
   ...
 ```
 
-### Templates and Casts
+#### Templates and Casts
+
+Good Code:
 
 ```cpp
 // No spaces inside the angle brackets (< and >), before
@@ -218,9 +207,3 @@ y = static_cast<char*>(x);
 // No spaces between type and pointer.
 std::vector<char*> x;
 ```
-
-## Vertical Whitespace
-
-Use vertical whitespace sparingly; unnecessary blank lines make it harder to see overall code structure. Use blank lines only where they aid the reader in understanding the structure.
-
-Do not add blank lines where indentation already provides clear delineation, such as at the start or end of a code block. Do use blank lines to separate code into closely related chunks, analogous to paragraph breaks in prose. Within a statement or declaration, usually only insert line breaks to stay within the [line length limit](#Line_Length), or to attach a comment to only part of the contents.

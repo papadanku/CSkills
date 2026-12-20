@@ -14,7 +14,7 @@ CSkills is a repository of specialized skills designed to extend the capabilitie
 The **Skills** directory contains expert instructions and automation tools for diverse technical domains:
 
 - **git-summarize-diff**: Summarizes staged changes concisely using the Conventional Commits format or objective plain English.
-- **prbf2-code-cpp**: Assistant for debugging, drafting, documenting, refactoring, and writing C++20 code following the Google C++ Style Guide for Project Reality: BF2.
+- **prbf2-code-cpp**: Assistant for debugging, drafting, documenting, refactoring, and writing C++20 code for Project Reality: BF2.
 - **prbf2-code-csharp**: Assistant for finding bugs, generating, and optimizing CS-Script (.csx) build scripts in Project Reality BF2.
 - **prbf2-code-python**: Assistant for debugging, generating, and optimizing Python 2.7.18 game logic for Project Reality: BF2.
 - **prbf2-code-scripts**: Assistant for processing, generating, editing, analyzing, and debugging .ai, .con, .tweak, and .inc modding scripts in Project Reality: BF2.
@@ -132,6 +132,6 @@ CSkills is supported in the following products:
 
 # AI Diligence Statement
 
-While developing and maintaining CSkills, I used AI models as tools to streamline documentation, version control, and technical research. **Mistral AI's Ministral** model helped draft commit messages and write project documentation. **Google's Gemini Flash-Lite** served as a skill creator, helping me build and structure the skills CSkills relies on.
+While developing and maintaining CSkills, I used AI models as tools to streamline documentation, version control, and technical research. **Google's Gemini** model helped write project documentation, served as a skill creator, helping me build and structure the skills CSkills relies on.
 
 I affirm that all AI-assisted content, documentation, and frameworks have undergone human review, evaluation, and adaptation. The final implementation, architecture, and output reflect my decisions, expertise, and intended design. While these AI models provided valuable assistance throughout development, I remain responsible for the project's codebase, accuracy, and overall direction. This disclosure is provided in the spirit of transparency, open-source integrity, and a commitment to acknowledging the collaborative tools utilized in CSkills's creation.
