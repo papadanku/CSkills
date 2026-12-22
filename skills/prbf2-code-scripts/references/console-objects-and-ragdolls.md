@@ -1,226 +1,127 @@
 # Console Objects: Object, Networkables, and Ragdolls
 
+## objectDrawer.*
+
+- `collectPlanesDistance float` -> float
+- `drawDebugPlanes bool` -> bool
+- `faceForwardThreshold float` -> float
+- `showCullStats bool` -> bool
+- `useExactTest bool` -> bool
+- `useOcclusion bool` -> bool
+
+## object.*
+
+- `absolutePosition Vec3` -> Vec3
+- `absolutePositionSecondary Vec3` -> Vec3
+- `absoluteTransformation Mat4` -> Mat4
+- `addAbsolutePoint` -> void
+- `attenuationRange1 float` -> float
+- `attenuationRange2 float` -> float
+- `color Vec3` -> Vec3
+- `coneAngle1 float` -> float
+- `coneAngle2 float` -> float
+- `direction Vec3` -> Vec3
+- `disableChildren bool` -> bool
+- `fov float` -> float
+- `geometry.color Vec4` -> Vec4
+- `geometry.GenerateLightmapForThisInstance bool` -> bool
+- `geometry.loadMesh std::string` -> void
+- `geometry.subGeometry int` -> int
+- `geometry.subGeometryCount` -> int
+- `geometry.technique std::string` -> std::string
+- `geometry.template` -> IGeometryTemplate\*
+- `getControlPointId` -> int
+- `getLightSourceMask` -> int
+- `getVisibleTeam` -> int
+- `group int` -> int
+- `hasCollision bool` -> bool
+- `hasUpdate bool` -> bool
+- `HDRIntensity float` -> float
+- `initGrid Vec2 Vec2 int` -> void
+- `isInGrid bool` -> bool
+- `isOvergrowth bool` -> bool
+- `isSaveable bool` -> bool
+- `isVisible bool` -> bool
+- `layer int` -> int
+- `name std::string` -> std::string
+- `notInAI bool` -> bool
+- `rotation Vec3` -> Vec3
+- `rotationSecondary Vec3` -> Vec3
+- `scale Vec3` -> Vec3
+- `setActive bool` -> void
+- `setAsSkyLight` -> void
+- `setControlPointId int` -> void
+- `setIsDisabledRecursive bool` -> void
+- `setIsInTweakModeRecursive bool` -> void
+- `setIsSaveableRecursive bool` -> void
+- `setIsVisibleRecursive bool` -> void
+- `setLightSourceMask int` -> void
+- `setTeam int` -> void
+- `setVisibleTeam int` -> void
+- `spawnOffset Vec3` -> Vec3
+- `team int` -> int
+- `template` -> const IObjectTemplate\*
+- `togglePause` -> void
+
+## Object.*
+
+- `active world::IObject_ptrproxy` -> world::IObject_ptrproxy
+- `create world::IObjectTemplate_ptrproxy Vec3 Vec3` -> world::IObject_ptrproxy
+- `delete world::IObject_ptrproxy` -> void
+- `deleteAll` -> std::string
+- `forceStart world::IObject_ptrproxy` -> void
+- `forceStop world::IObject_ptrproxy` -> void
+- `getGroundPos Vec3` -> Vec3
+- `info world::IObject_ptrproxy` -> std::string
+- `list` -> std::string
+- `listObjectsOfTemplate world::IObjectTemplate_ptrproxy` -> std::string
+- `loadAll std::string` -> bool
+- `printScript world::IObject_ptrproxy` -> std::string
+- `saveAll std::string` -> bool
+- `setObjectToGround world::IObject_ptrproxy` -> Vec3
+- `start world::IObject_ptrproxy` -> void
+- `stop world::IObject_ptrproxy` -> void
+
 ## Object
 
-### objectManager
+- `objectManager.drawStats int` -> int
 
-- `objectManager.drawStats <int>`
-    - Returns: `int`
+## networkableInfo.*
 
-### objectDrawer
-
-- `objectDrawer.collectPlanesDistance <float>`
-    - Returns: `float`
-- `objectDrawer.drawDebugPlanes <bool>`
-    - Returns: `bool`
-- `objectDrawer.faceForwardThreshold <float>`
-    - Returns: `float`
-- `objectDrawer.showCullStats <bool>`
-    - Returns: `bool`
-- `objectDrawer.useExactTest <bool>`
-    - Returns: `bool`
-- `objectDrawer.useOcclusion <bool>`
-    - Returns: `bool`
-
-### object
-
-- `object.absolutePosition <Vec3>`
-    - Returns: `Vec3`
-- `object.absolutePositionSecondary <Vec3>`
-    - Returns: `Vec3`
-- `object.absoluteTransformation <Mat4>`
-    - Returns: `Mat4`
-- `Object.active <world::IObject_ptrproxy>`
-    - Returns: `world::IObject_ptrproxy`
-- `object.addAbsolutePoint`
-    - Returns: `void`
-- `object.attenuationRange1 <float>`
-    - Returns: `float`
-- `object.attenuationRange2 <float>`
-    - Returns: `float`
-- `object.color <Vec3>`
-    - Returns: `Vec3`
-- `object.coneAngle1 <float>`
-    - Returns: `float`
-- `object.coneAngle2 <float>`
-    - Returns: `float`
-- `Object.create <world::IObjectTemplate_ptrproxy Vec3 Vec3>`
-    - Returns: `world::IObject_ptrproxy`
-- `Object.delete <world::IObject_ptrproxy>`
-    - Returns: `void`
-- `Object.deleteAll`
-    - Returns: `std::string`
-- `object.direction <Vec3>`
-    - Returns: `Vec3`
-- `object.disableChildren <bool>`
-    - Returns: `bool`
-- `Object.forceStart <world::IObject_ptrproxy>`
-    - Returns: `void`
-- `Object.forceStop <world::IObject_ptrproxy>`
-    - Returns: `void`
-- `object.fov <float>`
-    - Returns: `float`
-- `object.geometry.color <Vec4>`
-    - Returns: `Vec4`
-- `object.geometry.GenerateLightmapForThisInstance <bool>`
-    - Returns: `bool`
-- `object.geometry.loadMesh <std::string>`
-    - Returns: `void`
-- `object.geometry.subGeometry <int>`
-    - Returns: `int`
-- `object.geometry.subGeometryCount`
-    - Returns: `int`
-- `object.geometry.technique <std::string>`
-    - Returns: `std::string`
-- `object.geometry.template`
-    - Returns: `IGeometryTemplate\*`
-- `object.getControlPointId`
-    - Returns: `int`
-- `Object.getGroundPos <Vec3>`
-    - Returns: `Vec3`
-- `object.getLightSourceMask`
-    - Returns: `int`
-- `object.getVisibleTeam`
-    - Returns: `int`
-- `object.group <int>`
-    - Returns: `int`
-- `object.hasCollision <bool>`
-    - Returns: `bool`
-- `object.hasUpdate <bool>`
-    - Returns: `bool`
-- `object.HDRIntensity <float>`
-    - Returns: `float`
-- `Object.info <world::IObject_ptrproxy>`
-    - Returns: `std::string`
-- `object.initGrid <Vec2 Vec2 int>`
-    - Returns: `void`
-- `object.isInGrid <bool>`
-    - Returns: `bool`
-- `object.isOvergrowth <bool>`
-    - Returns: `bool`
-- `object.isSaveable <bool>`
-    - Returns: `bool`
-- `object.isVisible <bool>`
-    - Returns: `bool`
-- `object.layer <int>`
-    - Returns: `int`
-- `Object.list`
-    - Returns: `std::string`
-- `Object.listObjectsOfTemplate <world::IObjectTemplate_ptrproxy>`
-    - Returns: `std::string`
-- `Object.loadAll <std::string>`
-    - Returns: `bool`
-- `object.name <std::string>`
-    - Returns: `std::string`
-- `object.notInAI <bool>`
-    - Returns: `bool`
-- `Object.printScript <world::IObject_ptrproxy>`
-    - Returns: `std::string`
-- `object.rotation <Vec3>`
-    - Returns: `Vec3`
-- `object.rotationSecondary <Vec3>`
-    - Returns: `Vec3`
-- `Object.saveAll <std::string>`
-    - Returns: `bool`
-- `object.scale <Vec3>`
-    - Returns: `Vec3`
-- `object.setActive <bool>`
-    - Returns: `void`
-- `object.setAsSkyLight`
-    - Returns: `void`
-- `object.setControlPointId <int>`
-    - Returns: `void`
-- `object.setIsDisabledRecursive <bool>`
-    - Returns: `void`
-- `object.setIsInTweakModeRecursive <bool>`
-    - Returns: `void`
-- `object.setIsSaveableRecursive <bool>`
-    - Returns: `void`
-- `object.setIsVisibleRecursive <bool>`
-    - Returns: `void`
-- `object.setLightSourceMask <int>`
-    - Returns: `void`
-- `Object.setObjectToGround <world::IObject_ptrproxy>`
-    - Returns: `Vec3`
-- `object.setTeam <int>`
-    - Returns: `void`
-- `object.setVisibleTeam <int>`
-    - Returns: `void`
-- `object.spawnOffset <Vec3>`
-    - Returns: `Vec3`
-- `Object.start <world::IObject_ptrproxy>`
-    - Returns: `void`
-- `Object.stop <world::IObject_ptrproxy>`
-    - Returns: `void`
-- `object.team <int>`
-    - Returns: `int`
-- `object.template`
-    - Returns: `const IObjectTemplate\*`
-- `object.togglePause`
-    - Returns: `void`
-
-## Networkables
-
-- `networkableInfo.createNewInfo <std::string>`
-    - Returns: `void`
+- `createNewInfo std::string` -> void
     - Used in objects `Networkables.con`
     - Creates a custom `NetworkableInfo`
     - Use with `NetworkableInfo.setPredictionMode` etc
-- `networkableInfo.deleteInfo <std::string>`
-    - Returns: `void`
-- `networkableInfo.setBasePriority <float>`
-    - Returns: `void`
-- `networkableInfo.setForceNetworkableId <bool>`
-    - Returns: `void`
-- `networkableInfo.setIsUnique <bool>`
-    - Returns: `void`
-- `networkableInfo.setPredictionMode <PredictionMode>`
-    - Returns: `void`
-
+- `deleteInfo std::string` -> void
+- `setBasePriority float` -> void
+- `setForceNetworkableId bool` -> void
+- `setIsUnique bool` -> void
+- `setPredictionMode PredictionMode` -> void
     `NetworkableInfo.setPredictionMode`
 
-- `network.globalPredictionMode <PredictionMode>`
-    - Returns: `PredictionMode`
+## Networkables
 
-## Ragdoll
+- `network.globalPredictionMode PredictionMode` -> PredictionMode
 
-- `ragDoll.active <bool>`
-    - Returns: `void`
-- `ragDoll.addAngularConstraint <int int int>`
-    - Returns: `void`
-- `ragDoll.addBone <int int>`
-    - Returns: `void`
-- `ragDoll.addCapsuleCollision <int int>`
-    - Returns: `void`
-- `ragDoll.addConstraint <int int>`
-    - Returns: `void`
-- `ragDoll.addDihedralAngleConstraint <int int int>`
-    - Returns: `void`
-- `ragDoll.addDistanceLessThanConstraint <int int float>`
-    - Returns: `void`
-- `ragDoll.addForce <int Vec3>`
-    - Returns: `void`
-- `ragDoll.addJointConstraint <int int>`
-    - Returns: `void`
-- `ragDoll.addParticle <int float>`
-    - Returns: `void`
-- `ragDoll.drawConstraints <bool>`
-    - Returns: `void`
-- `ragDoll.gravity <float>`
-    - Returns: `void`
-- `ragDoll.linkMode <int int>`
-    - Returns: `void`
-- `ragDoll.lockBone <int int>`
-    - Returns: `void`
-- `ragDoll.removeConstraint <int int>`
-    - Returns: `void`
-- `ragDoll.reset`
-    - Returns: `void`
-- `ragDoll.save`
-    - Returns: `void`
-- `ragDoll.setParticleCollisionCriteria <float float>`
-    - Returns: `void`
-- `ragDoll.skeleton <std::string>`
-    - Returns: `void`
-- `ragDoll.toSkeleton <int int int>`
-    - Returns: `void`
+## Ragdoll (ragDoll.*)
+
+- `active bool` -> void
+- `addAngularConstraint int int int` -> void
+- `addBone int int` -> void
+- `addCapsuleCollision int int` -> void
+- `addConstraint int int` -> void
+- `addDihedralAngleConstraint int int int` -> void
+- `addDistanceLessThanConstraint int int float` -> void
+- `addForce int Vec3` -> void
+- `addJointConstraint int int` -> void
+- `addParticle int float` -> void
+- `drawConstraints bool` -> void
+- `gravity float` -> void
+- `linkMode int int` -> void
+- `lockBone int int` -> void
+- `removeConstraint int int` -> void
+- `reset` -> void
+- `save` -> void
+- `setParticleCollisionCriteria float float` -> void
+- `skeleton std::string` -> void
+- `toSkeleton int int int` -> void

@@ -1,102 +1,67 @@
 # Console: Audio, Sound, and Sample Rates
 
-## Audio
+## audioSettings.*
 
-- `audioSettings.alwaysAllowSystemOpenAL <bool>`
-    - Returns: `bool`
-- `audioSettings.effectsVolume <float>`
-    - Returns: `float`
-- `audioSettings.enableEAX <bool>`
-    - Returns: `bool`
-- `audioSettings.englishOnlyVoices <bool>`
-    - Returns: `bool`
-- `audioSettings.forceNumberOfVoices <int>`
-    - Returns: `int`
-- `audioSettings.helpVoiceVolume <float>`
-    - Returns: `float`
-- `audioSettings.musicVolume <float>`
-    - Returns: `float`
-- `audioSettings.provider <std::string>`
-    - Returns: `std::string`
-- `audioSettings.soundQuality <std::string>`
-    - Returns: `std::string`
-- `audioSettings.voipBoostEnabled <bool>`
-    - Returns: `bool`
-- `audioSettings.voipCaptureThreshold <float>`
-    - Returns: `float`
-- `audioSettings.voipCaptureVolume <float>`
-    - Returns: `float`
-- `audioSettings.voipEnabled <bool>`
-    - Returns: `bool`
-- `audioSettings.voipPlaybackVolume <float>`
-    - Returns: `float`
-- `audioSettings.voipUsePushToTalk <bool>`
-    - Returns: `bool`
-- `bf2Engine.playMovie <std::string int>`
-    - Returns: `void`
-- `chat.sayAll <std::string>`
-    - Returns: `void`
+- `alwaysAllowSystemOpenAL bool` -> bool
+- `effectsVolume float` -> float
+- `enableEAX bool` -> bool
+- `englishOnlyVoices bool` -> bool
+- `forceNumberOfVoices int` -> int
+- `helpVoiceVolume float` -> float
+- `musicVolume float` -> float
+- `provider std::string` -> std::string
+- `soundQuality std::string` -> std::string
+- `voipBoostEnabled bool` -> bool
+- `voipCaptureThreshold float` -> float
+- `voipCaptureVolume float` -> float
+- `voipEnabled bool` -> bool
+- `voipPlaybackVolume float` -> float
+- `voipUsePushToTalk bool` -> bool
+
+## chat.*
+
+- `sayAll std::string` -> void
     - Description: All chat
     - Used in: Menu (Hud Elements `Chat.con`), `HudElementsChat.con`
-- `chat.sayTeam <std::string>`
-    - Returns: `void`
+- `sayTeam std::string` -> void
     - Description: Team chat
     - Used in: Menu (Hud Elements `Chat.con`), `HudElementsChat.con`
 
+## Audio
+
+- `bf2Engine.playMovie std::string int` -> void
+
+## sound.*
+
+- `addMenuSound std::string std::string float` -> void
+- `addSound std::string` -> void
+- `addTrigger std::string` -> void
+- `dopplerEffect float` -> float
+- `getAllSoundTemplates` -> std::string
+- `getProperty std::string` -> std::string
+- `getVolumeForGroup int` -> float
+- `initialize int std::string int` -> SoundInitResult
+- `interactiveMode bool` -> bool
+- `listenerReverb float` -> float
+- `loadMusic std::string` -> bool
+- `masterVolume float` -> float
+- `playMusic` -> bool
+- `playSound std::string` -> void
+- `removeAllTriggers` -> void
+- `setProperty std::string float` -> void
+- `setReverb std::string` -> void
+- `setVolumeForGroup int float` -> void
+- `showSoundSources bool` -> bool
+- `showStats bool` -> bool
+- `stopMusic float` -> bool
+- `stopSound std::string` -> void
+- `tinnitusSetup std::string float float` -> void
+- `tweakTemplate std::string float float` -> void
+- `windSetup std::string float` -> void
+
 ## Sound
 
-- `sound.addMenuSound <std::string std::string float>`
-    - Returns: `void`
-- `sound.addSound <std::string>`
-    - Returns: `void`
-- `sound.addTrigger <std::string>`
-    - Returns: `void`
-- `sound.dopplerEffect <float>`
-    - Returns: `float`
-- `sound.getAllSoundTemplates`
-    - Returns: `std::string`
-- `sound.getProperty <std::string>`
-    - Returns: `std::string`
-- `sound.getVolumeForGroup <int>`
-    - Returns: `float`
-- `sound.initialize <int std::string int>`
-    - Returns: `SoundInitResult`
-- `sound.interactiveMode <bool>`
-    - Returns: `bool`
-- `sound.listenerReverb <float>`
-    - Returns: `float`
-- `sound.loadMusic <std::string>`
-    - Returns: `bool`
-- `sound.masterVolume <float>`
-    - Returns: `float`
-- `sound.playMusic`
-    - Returns: `bool`
-- `sound.playSound <std::string>`
-    - Returns: `void`
-- `sound.removeAllTriggers`
-    - Returns: `void`
-- `sound.setProperty <std::string float>`
-    - Returns: `void`
-- `sound.setReverb <std::string>`
-    - Returns: `void`
-- `sound.setVolumeForGroup <int float>`
-    - Returns: `void`
-- `sound.showSoundSources <bool>`
-    - Returns: `bool`
-- `sound.showStats <bool>`
-    - Returns: `bool`
-- `Sound.startEngines <bool>`
-    - Returns: `bool`
-- `sound.stopMusic <float>`
-    - Returns: `bool`
-- `sound.stopSound <std::string>`
-    - Returns: `void`
-- `sound.tinnitusSetup <std::string float float>`
-    - Returns: `void`
-- `sound.tweakTemplate <std::string float float>`
-    - Returns: `void`
-- `sound.windSetup <std::string float>`
-    - Returns: `void`
+- `Sound.startEngines bool` -> bool
 
 ## Sample Rates
 

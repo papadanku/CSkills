@@ -1,7 +1,6 @@
 # Console Vars.set (Vars.set to demo-fspeed)
 
-- `Vars.set <std::string std::string>`
-    - Returns: `void`
+- `Vars.set std::string std::string` -> void
 - `EngineRunningTimer`
     - Default: `5.000000`
 - `anim-soldier-1p-speed-crouch`
@@ -204,16 +203,14 @@
     - Default: `0.800000`
 - `debug-draw-test-ray`
     - Default: `0`
-- `debug-engine <bool>`
-    - Returns: `bool`
+- `debug-engine bool` -> bool
     - Default: `0`
     - Activate in Console in Debugger
     - Shows the RPM, Speed, Acceleration in a 3d text
     - May need !restart to work and is somewhat buggy
 - `debug-outputNewObject`
     - Default: `0`
-- `debug-spring <bool>`
-    - Returns: `bool`
+- `debug-spring bool` -> bool
     - Default: `0`
     - Activate in Console in Debugger and normal
     - Shows lines when approaching a vehicle.

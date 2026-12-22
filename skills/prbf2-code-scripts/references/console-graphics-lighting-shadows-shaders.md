@@ -1,223 +1,121 @@
 # Console Graphics: Lighting, Shadows, Shaders, and Environment Maps
 
-## Light Manager
+## Light Manager (lightManager.*)
 
-- `lightManager.ambientColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.defaultEffectLightAffectionFactor <float>`
-    - Returns: `float`
-- `lightManager.dynamicPointColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.dynamicPointColorHigh <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.dynamicPointColorLow <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.dynamicPointScale <float>`
-    - Returns: `float`
-- `lightManager.effectShadowColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.effectSunColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.enableStencilCullerReset <bool>`
-    - Returns: `bool`
-- `lightManager.enableSun <bool>`
-    - Returns: `bool`
-- `lightManager.groundHemi <std::string>`
-    - Returns: `std::string`
-- `lightManager.hemiLerpBias <float>`
-    - Returns: `float`
-- `lightManager.init`
-    - Returns: `void`
-- `lightManager.lightCullDistance <float>`
-    - Returns: `float`
+- `ambientColor Vec3` -> Vec3
+- `defaultEffectLightAffectionFactor float` -> float
+- `dynamicPointColor Vec3` -> Vec3
+- `dynamicPointColorHigh Vec3` -> Vec3
+- `dynamicPointColorLow Vec3` -> Vec3
+- `dynamicPointScale float` -> float
+- `effectShadowColor Vec3` -> Vec3
+- `effectSunColor Vec3` -> Vec3
+- `enableStencilCullerReset bool` -> bool
+- `enableSun bool` -> bool
+- `groundHemi std::string` -> std::string
+- `hemiLerpBias float` -> float
+- `init` -> void
+- `lightCullDistance float` -> float
     - Used in `sky.con`
     - Raises the default limit of the culling of lightsources from a distance.
     - Example: `lightManager.lightCullDistance 2000` which extends the rendering of the lightsource.
-- `lightManager.lightMapAmbientAlphaCutoffRange <Vec2>`
-    - Returns: `Vec2`
-- `lightManager.maxLightsPerBundledMesh <int>`
-    - Returns: `int`
-- `lightManager.maxLightsPerSkinnedMesh <int>`
-    - Returns: `int`
-- `lightManager.maxLightsPerStaticMesh <int>`
-    - Returns: `int`
-- `lightManager.maxLightsPerTerrainPatch <int>`
-    - Returns: `int`
-- `lightManager.maxLodForMaterialBatching <int>`
-    - Returns: `int`
-- `lightManager.singlePointColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.singlePointColorHigh <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.singlePointColorLow <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.skinnedMeshShaderLodDistance <float>`
-    - Returns: `float`
-- `lightManager.skyColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.skyColorHigh <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.skyColorLow <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.staticLightBlendingTime <double>`
-    - Returns: `double`
-- `lightManager.staticSkyColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.staticSkyColorHigh <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.staticSkyColorLow <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.staticSpecularColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.staticSunColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.sunColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.sunColorHigh <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.sunColorLow <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.sunDirection <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.sunSpecColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.sunSpecColorHigh <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.sunSpecColorLow <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.treeAmbientColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.treeSkyColor <Vec3>`
-    - Returns: `Vec3`
-- `lightManager.treeSunColor <Vec3>`
-    - Returns: `Vec3`
+- `lightMapAmbientAlphaCutoffRange Vec2` -> Vec2
+- `maxLightsPerBundledMesh int` -> int
+- `maxLightsPerSkinnedMesh int` -> int
+- `maxLightsPerStaticMesh int` -> int
+- `maxLightsPerTerrainPatch int` -> int
+- `maxLodForMaterialBatching int` -> int
+- `singlePointColor Vec3` -> Vec3
+- `singlePointColorHigh Vec3` -> Vec3
+- `singlePointColorLow Vec3` -> Vec3
+- `skinnedMeshShaderLodDistance float` -> float
+- `skyColor Vec3` -> Vec3
+- `skyColorHigh Vec3` -> Vec3
+- `skyColorLow Vec3` -> Vec3
+- `staticLightBlendingTime double` -> double
+- `staticSkyColor Vec3` -> Vec3
+- `staticSkyColorHigh Vec3` -> Vec3
+- `staticSkyColorLow Vec3` -> Vec3
+- `staticSpecularColor Vec3` -> Vec3
+- `staticSunColor Vec3` -> Vec3
+- `sunColor Vec3` -> Vec3
+- `sunColorHigh Vec3` -> Vec3
+- `sunColorLow Vec3` -> Vec3
+- `sunDirection Vec3` -> Vec3
+- `sunSpecColor Vec3` -> Vec3
+- `sunSpecColorHigh Vec3` -> Vec3
+- `sunSpecColorLow Vec3` -> Vec3
+- `treeAmbientColor Vec3` -> Vec3
+- `treeSkyColor Vec3` -> Vec3
+- `treeSunColor Vec3` -> Vec3
 
-## Shadow Manager
+## Shadow Manager (shadowManager.*)
 
-- `shadowManager.allowAlphaShadows <bool>`
-    - Returns: `bool`
-- `shadowManager.alphaShadowThreshold <float>`
-    - Returns: `float`
-- `shadowManager.dropShadowClipHeightOffset <float>`
-    - Returns: `float`
-- `shadowManager.dynamic1pShadowsEnabled <bool>`
-    - Returns: `bool`
-- `shadowManager.dynamicShadowsEnabled <bool>`
-    - Returns: `bool`
-- `shadowManager.dynamicStaticMeshShadowsEnabled <bool>`
-    - Returns: `bool`
-- `shadowManager.lightmapIntensityBias <float>`
-    - Returns: `float`
-- `shadowManager.occludedSkyNightIntensity <float>`
-    - Returns: `float`
-- `shadowManager.shadow80Line <float>`
-    - Returns: `float`
-- `shadowManager.shadowFromBundledMeshLod <int>`
-    - Returns: `int`
-- `shadowManager.shadowFromSkinnedMeshLod <int>`
-    - Returns: `int`
-- `shadowManager.shadowFromStaticMeshLod <int>`
-    - Returns: `int`
-- `shadowManager.shadowFromTerrainLod <int>`
-    - Returns: `int`
-- `shadowManager.shadowIntensityBias <float>`
-    - Returns: `float`
-- `shadowManager.shadowMapBitDepth <int>`
-    - Returns: `int`
-- `shadowManager.shadowMapDepthBias <float>`
-    - Returns: `float`
-- `shadowManager.shadowMapDepthDistance <float>`
-    - Returns: `float`
-- `shadowManager.shadowMapIncludeStaticMeshes <bool>`
-    - Returns: `bool`
-- `shadowManager.shadowMapObjectSize <int>`
-    - Returns: `int`
-- `shadowManager.shadowMapSize <int>`
-    - Returns: `int`
-- `shadowManager.shadowMapSlopeBias <float>`
-    - Returns: `float`
-- `shadowManager.shadowMergeDynamicShadowFrustums <bool>`
-    - Returns: `bool`
-- `shadowManager.shadowOccluderOversizeFactor <float>`
-    - Returns: `float`
-- `shadowManager.shadowOverrideQuality <int>`
-    - Returns: `int`
-- `shadowManager.shadowPSMFovY <float>`
-    - Returns: `float`
-- `shadowManager.shadowPSMUseSlideback <bool>`
-    - Returns: `bool`
-- `shadowManager.shadowPSMUseUnitCubeClipping <bool>`
-    - Returns: `bool`
-- `shadowManager.shadowPSMZFarOffset <float>`
-    - Returns: `float`
-- `shadowManager.shadowPSMZMinInfinityZ <float>`
-    - Returns: `float`
-- `shadowManager.shadowPSMZNearOffset <float>`
-    - Returns: `float`
-- `shadowManager.shadowShowFrustums <bool>`
-    - Returns: `bool`
-- `shadowManager.shadowSunExtrusionLength <float>`
-    - Returns: `float`
-- `shadowManager.shadowSunHeightOverFade <Vec2>`
-    - Returns: `Vec2`
-- `shadowManager.shadowSunScalePower <float>`
-    - Returns: `float`
-- `shadowManager.shadowTestBelowRayLenght <float>`
-    - Returns: `float`
-- `shadowManager.shadowTSMFocus <float>`
-    - Returns: `float`
-- `shadowManager.shadowUpdateFactor <float>`
-    - Returns: `float`
-- `shadowManager.shadowUpdatesEnabled <bool>`
-    - Returns: `bool`
-- `shadowManager.shadowUseSweepTest <bool>`
-    - Returns: `bool`
-- `shadowManager.useLSSMOptimizations <bool>`
-    - Returns: `bool`
-- `shadowManager.usePSMOptimizations <bool>`
-    - Returns: `bool`
+- `allowAlphaShadows bool` -> bool
+- `alphaShadowThreshold float` -> float
+- `dropShadowClipHeightOffset float` -> float
+- `dynamic1pShadowsEnabled bool` -> bool
+- `dynamicShadowsEnabled bool` -> bool
+- `dynamicStaticMeshShadowsEnabled bool` -> bool
+- `lightmapIntensityBias float` -> float
+- `occludedSkyNightIntensity float` -> float
+- `shadow80Line float` -> float
+- `shadowFromBundledMeshLod int` -> int
+- `shadowFromSkinnedMeshLod int` -> int
+- `shadowFromStaticMeshLod int` -> int
+- `shadowFromTerrainLod int` -> int
+- `shadowIntensityBias float` -> float
+- `shadowMapBitDepth int` -> int
+- `shadowMapDepthBias float` -> float
+- `shadowMapDepthDistance float` -> float
+- `shadowMapIncludeStaticMeshes bool` -> bool
+- `shadowMapObjectSize int` -> int
+- `shadowMapSize int` -> int
+- `shadowMapSlopeBias float` -> float
+- `shadowMergeDynamicShadowFrustums bool` -> bool
+- `shadowOccluderOversizeFactor float` -> float
+- `shadowOverrideQuality int` -> int
+- `shadowPSMFovY float` -> float
+- `shadowPSMUseSlideback bool` -> bool
+- `shadowPSMUseUnitCubeClipping bool` -> bool
+- `shadowPSMZFarOffset float` -> float
+- `shadowPSMZMinInfinityZ float` -> float
+- `shadowPSMZNearOffset float` -> float
+- `shadowShowFrustums bool` -> bool
+- `shadowSunExtrusionLength float` -> float
+- `shadowSunHeightOverFade Vec2` -> Vec2
+- `shadowSunScalePower float` -> float
+- `shadowTestBelowRayLenght float` -> float
+- `shadowTSMFocus float` -> float
+- `shadowUpdateFactor float` -> float
+- `shadowUpdatesEnabled bool` -> bool
+- `shadowUseSweepTest bool` -> bool
+- `useLSSMOptimizations bool` -> bool
+- `usePSMOptimizations bool` -> bool
 
-## Shader Manager
+## Shader Manager (shadermanager.*)
 
-- `shadermanager.byPassDiceStates <bool>`
-    - Returns: `bool`
-- `shadermanager.compileDebugTerrain <bool>`
-    - Returns: `bool`
-- `shadermanager.compilePartialPrecisionTypes <bool>`
-    - Returns: `bool`
-- `shadermanager.compileSkipOptimizations <bool>`
-    - Returns: `bool`
-- `shadermanager.compileUsePartialPrecision <bool>`
-    - Returns: `bool`
-- `shadermanager.compileUsePreShaders <bool>`
-    - Returns: `bool`
-- `shadermanager.compileUsePS2A <bool>`
-    - Returns: `bool`
-- `shadermanager.compileWithDebug <bool>`
-    - Returns: `bool`
-- `shadermanager.listEffects`
-    - Returns: `void`
-- `shadermanager.reloadAllEffects`
-    - Returns: `void`
-- `shadermanager.reloadEffect <std::string>`
-    - Returns: `void`
+- `byPassDiceStates bool` -> bool
+- `compileDebugTerrain bool` -> bool
+- `compilePartialPrecisionTypes bool` -> bool
+- `compileSkipOptimizations bool` -> bool
+- `compileUsePartialPrecision bool` -> bool
+- `compileUsePreShaders bool` -> bool
+- `compileUsePS2A bool` -> bool
+- `compileWithDebug bool` -> bool
+- `listEffects` -> void
+- `reloadAllEffects` -> void
+- `reloadEffect std::string` -> void
 
-## Envmap Manager
+## Envmap Manager (envmapManager.*)
 
-- `envmapManager.generateEnvMaps`
-    - Returns: `void`
-- `envmapManager.loadEMIFile <std::string>`
-    - Returns: `void`
-- `envmapManager.perPixelEnvironmentMappingEnabled <bool>`
-    - Returns: `bool`
-- `envmapManager.save`
-    - Returns: `void`
+- `generateEnvMaps` -> void
+- `loadEMIFile std::string` -> void
+- `perPixelEnvironmentMappingEnabled bool` -> bool
+- `save` -> void
 
-## Hemimap
+## Hemimap (hemiMapManager.*)
 
-- `hemiMapManager.hemiLerpBias <float>`
-    - Returns: `float`
-- `hemiMapManager.makeHemiMap <unsigned long std::string Vec3>`
-    - Returns: `bool`
-- `hemiMapManager.setBaseHemiMap <std::string Vec3 float>`
-    - Returns: `bool`
+- `hemiLerpBias float` -> float
+- `makeHemiMap unsigned long std::string Vec3` -> bool
+- `setBaseHemiMap std::string Vec3 float` -> bool

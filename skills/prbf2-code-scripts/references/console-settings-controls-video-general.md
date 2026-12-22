@@ -1,166 +1,91 @@
 # Console Settings: Controls, Video, General, and Manager
 
-## Control Map
+## Control Map (controlMap.*)
 
-- `controlMap.addAxisToAxisMapping <int InputDeviceFlags InputDeviceAxes>`
-    - Returns: `void`
-- `controlMap.addAxisToTriggerMapping <int int InputDeviceFlags>`
-    - Returns: `void`
-- `controlMap.addButtonAndKeyToAxisMapping <int InputDeviceFlags InputDeviceButtons>`
-    - Returns: `void`
-- `controlMap.addButtonsToAxisMapping <int InputDeviceFlags InputDeviceButtons>`
-    - Returns: `void`
-- `controlMap.addButtonToTriggerMapping <int InputDeviceFlags InputDeviceButtons>`
-    - Returns: `void`
-- `controlMap.addKeyAndButtonToAxisMapping <int InputDeviceFlags InputDeviceKeys>`
-    - Returns: `void`
-- `controlMap.addKeysToAxisMapping <int InputDeviceFlags InputDeviceKeys>`
-    - Returns: `void`
-- `controlMap.AddKeyToTriggerMapping <int InputDeviceFlags InputDeviceKeys>`
-    - Returns: `void`
-- `controlMap.create <std::string>`
-    - Returns: `void`
-- `controlMap.deleteControlMap <std::string>`
-    - Returns: `void`
-- `controlMap.dump`
-    - Returns: `void`
-- `controlMap.InvertMouse <bool>`
-    - Returns: `bool`
-- `controlMap.keyboardSensitivity <float>`
-    - Returns: `float`
-- `controlMap.mouseSensitivity <float>`
-    - Returns: `float`
-- `controlMap.setActive <std::string>`
-    - Returns: `void`
-- `controlMap.setAxisScale <io::InputDeviceAxes float>`
-    - Returns: `void`
-- `controlMap.setButtonFallTime <float>`
-    - Returns: `void`
-- `controlMap.setButtonRiseTime <float>`
-    - Returns: `void`
-- `controlMap.setDoubleTapTime <float>`
-    - Returns: `void`
-- `controlMap.setPitchFactor <float>`
-    - Returns: `void`
-- `controlMap.setYawFactor <float>`
-    - Returns: `void`
+- `addAxisToAxisMapping int InputDeviceFlags InputDeviceAxes` -> void
+- `addAxisToTriggerMapping int int InputDeviceFlags` -> void
+- `addButtonAndKeyToAxisMapping int InputDeviceFlags InputDeviceButtons` -> void
+- `addButtonsToAxisMapping int InputDeviceFlags InputDeviceButtons` -> void
+- `addButtonToTriggerMapping int InputDeviceFlags InputDeviceButtons` -> void
+- `addKeyAndButtonToAxisMapping int InputDeviceFlags InputDeviceKeys` -> void
+- `addKeysToAxisMapping int InputDeviceFlags InputDeviceKeys` -> void
+- `AddKeyToTriggerMapping int InputDeviceFlags InputDeviceKeys` -> void
+- `create std::string` -> void
+- `deleteControlMap std::string` -> void
+- `dump` -> void
+- `InvertMouse bool` -> bool
+- `keyboardSensitivity float` -> float
+- `mouseSensitivity float` -> float
+- `setActive std::string` -> void
+- `setAxisScale io::InputDeviceAxes float` -> void
+- `setButtonFallTime float` -> void
+- `setButtonRiseTime float` -> void
+- `setDoubleTapTime float` -> void
+- `setPitchFactor float` -> void
+- `setYawFactor float` -> void
 
-## General Settings
+## General Settings (generalSettings.*)
 
-- `generalSettings.addFavouriteServer <std::string int std::string>`
-    - Returns: `void`
-- `generalSettings.addServerHistory <std::string int std::string>`
-    - Returns: `void`
-- `generalSettings.setAllowPunkBuster <bool>`
-    - Returns: `void`
-- `generalSettings.setAutoReady <bool>`
-    - Returns: `void`
-- `generalSettings.setAutoReload <bool>`
-    - Returns: `void`
-- `generalSettings.setBFTVSaveDirectory <std::string>`
-    - Returns: `void`
-- `generalSettings.setBotSkill <float>`
-    - Returns: `void`
-- `generalSettings.setBuddytagColor <int int int>`
-    - Returns: `void`
-- `generalSettings.setConfirmQuit <bool>`
-    - Returns: `void`
-- `generalSettings.setConnectionType <int>`
-    - Returns: `void`
-- `generalSettings.setCrosshairColor <int int int>`
-    - Returns: `void`
-- `generalSettings.setHUDTransparency <float>`
-    - Returns: `void`
-- `generalSettings.setItemSelectionReverseItems <bool>`
-    - Returns: `void`
-- `generalSettings.setLCDDisplayModes <bool>`
-    - Returns: `void`
-- `generalSettings.setMapIconAlphaTransparency <float>`
-    - Returns: `void`
-- `generalSettings.setMaxBots <int>`
-    - Returns: `void`
-- `generalSettings.setMaxBotsIncludeHumans <bool>`
-    - Returns: `void`
-- `generalSettings.setMinimapRotate <bool>`
-    - Returns: `void`
-- `generalSettings.setMinimapTransparency <float>`
-    - Returns: `void`
-- `generalSettings.setNumRoundsPlayed <int>`
-    - Returns: `void`
-- `generalSettings.setOutOfVoting <bool>`
-    - Returns: `void`
-- `generalSettings.setPlayedVOHelp <std::string>`
-    - Returns: `void`
-- `generalSettings.setServerFilter <std::string>`
-    - Returns: `void`
-- `generalSettings.setSortKey <std::string>`
-    - Returns: `void`
-- `generalSettings.setSortOrder <int>`
-    - Returns: `void`
-- `generalSettings.setSquadtagColor <int int int>`
-    - Returns: `void`
-- `generalSettings.setToggleFilters <int>`
-    - Returns: `void`
-- `generalSettings.setUseAdvancedServerBrowser <bool>`
-    - Returns: `void`
-- `generalSettings.setUseBots <bool>`
-    - Returns: `void`
-- `generalSettings.setViewIntroMovie <bool>`
-    - Returns: `void`
+- `addFavouriteServer std::string int std::string` -> void
+- `addServerHistory std::string int std::string` -> void
+- `setAllowPunkBuster bool` -> void
+- `setAutoReady bool` -> void
+- `setAutoReload bool` -> void
+- `setBFTVSaveDirectory std::string` -> void
+- `setBotSkill float` -> void
+- `setBuddytagColor int int int` -> void
+- `setConfirmQuit bool` -> void
+- `setConnectionType int` -> void
+- `setCrosshairColor int int int` -> void
+- `setHUDTransparency float` -> void
+- `setItemSelectionReverseItems bool` -> void
+- `setLCDDisplayModes bool` -> void
+- `setMapIconAlphaTransparency float` -> void
+- `setMaxBots int` -> void
+- `setMaxBotsIncludeHumans bool` -> void
+- `setMinimapRotate bool` -> void
+- `setMinimapTransparency float` -> void
+- `setNumRoundsPlayed int` -> void
+- `setOutOfVoting bool` -> void
+- `setPlayedVOHelp std::string` -> void
+- `setServerFilter std::string` -> void
+- `setSortKey std::string` -> void
+- `setSortOrder int` -> void
+- `setSquadtagColor int int int` -> void
+- `setToggleFilters int` -> void
+- `setUseAdvancedServerBrowser bool` -> void
+- `setUseBots bool` -> void
+- `setViewIntroMovie bool` -> void
 
-## Global Settings
+## Global Settings (globalSettings.*)
 
-- `globalSettings.setDefaultUser <std::string>`
-    - Returns: `void`
-- `globalSettings.setNamePrefix <std::string>`
-    - Returns: `void`
+- `setDefaultUser std::string` -> void
+- `setNamePrefix std::string` -> void
 
-## Settings Manager
+## Settings Manager (SettingsManager.*)
 
-- `SettingsManager.boolGet <std::string>`
-    - Returns: `bool`
-- `SettingsManager.boolSet <std::string bool>`
-    - Returns: `bool`
-- `SettingsManager.floatGet <std::string>`
-    - Returns: `float`
-- `SettingsManager.floatSet <std::string float>`
-    - Returns: `bool`
-- `SettingsManager.intGet <std::string>`
-    - Returns: `int`
-- `SettingsManager.intSet <std::string int>`
-    - Returns: `bool`
-- `SettingsManager.std::stringGet <std::string>`
-    - Returns: `std::string`
-- `SettingsManager.std::stringSet <std::string std::string>`
-    - Returns: `bool`
-- `SettingsManager.U32Get <std::string>`
-    - Returns: `U32`
-- `SettingsManager.U32Set <std::string U32>`
-    - Returns: `bool`
+- `boolGet std::string` -> bool
+- `boolSet std::string bool` -> bool
+- `floatGet std::string` -> float
+- `floatSet std::string float` -> bool
+- `intGet std::string` -> int
+- `intSet std::string int` -> bool
+- `std::stringGet std::string` -> std::string
+- `std::stringSet std::string std::string` -> bool
+- `U32Get std::string` -> U32
+- `U32Set std::string U32` -> bool
 
-## Video Settings
+## Video Settings (videoSettings.*)
 
-- `videoSettings.setAntialiasing <std::string>`
-    - Returns: `void`
-- `videoSettings.setDynamicLightingQuality <int>`
-    - Returns: `void`
-- `videoSettings.setDynamicShadowsQuality <int>`
-    - Returns: `void`
-- `videoSettings.setEffectsQuality <int>`
-    - Returns: `void`
-- `videoSettings.setGeometryQuality <int>`
-    - Returns: `void`
-- `videoSettings.setLightingQuality <int>`
-    - Returns: `void`
-- `videoSettings.setResolution <std::string>`
-    - Returns: `void`
-- `videoSettings.setTerrainQuality <int>`
-    - Returns: `void`
-- `videoSettings.setTextureFilteringQuality <int>`
-    - Returns: `void`
-- `videoSettings.setTextureQuality <int>`
-    - Returns: `void`
-- `videoSettings.setVideoOptionScheme <int>`
-    - Returns: `void`
-- `videoSettings.setViewDistanceScale <float>`
-    - Returns: `void`
+- `setAntialiasing std::string` -> void
+- `setDynamicLightingQuality int` -> void
+- `setDynamicShadowsQuality int` -> void
+- `setEffectsQuality int` -> void
+- `setGeometryQuality int` -> void
+- `setLightingQuality int` -> void
+- `setResolution std::string` -> void
+- `setTerrainQuality int` -> void
+- `setTextureFilteringQuality int` -> void
+- `setTextureQuality int` -> void
+- `setVideoOptionScheme int` -> void
+- `setViewDistanceScale float` -> void

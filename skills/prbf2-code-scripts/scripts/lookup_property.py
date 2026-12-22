@@ -7,6 +7,7 @@ import argparse
 from dataclasses import asdict, dataclass
 import json
 from pathlib import Path
+import re
 import sys
 
 
@@ -63,6 +64,27 @@ def collect_target_markdown_files(category: str) -> list[Path]:
     return markdown_files
 
 
+def extract_heading_prefix(heading_line: str) -> str:
+    """Extract a factored namespace prefix like `(renderer.*)` or `## weatherManager.*`."""
+    paren_match = re.search(r"\(([A-Za-z0-9_]+)\.\*\)\s*$", heading_line)
+    if paren_match:
+        return paren_match.group(1)
+    bare_match = re.match(r"^#{1,2}\s+([A-Za-z0-9_]+)\.\*\s*$", heading_line)
+    if bare_match:
+        return bare_match.group(1)
+    return ""
+
+
+def qualify_entry(entry_text: str, active_prefix: str) -> str:
+    """Prepend active heading prefix to a stripped command entry."""
+    if not active_prefix or not entry_text.startswith("`"):
+        return entry_text
+    inner = entry_text[1:]
+    if inner.lower().startswith(f"{active_prefix.lower()}."): 
+        return entry_text
+    return f"`{active_prefix}.{inner}"
+
+
 def search_properties(
     query: str,
     category: str,
@@ -80,41 +102,57 @@ def search_properties(
         ).splitlines()
         relative_path = str(markdown_path.relative_to(SKILL_ROOT))
         line_index = 0
+        h1_prefix = ""
+        h2_prefix = ""
 
         while line_index < len(file_lines):
             current_line = file_lines[line_index]
             stripped_line = current_line.strip()
 
-            if (
-                stripped_line.startswith("- `")
-                and normalized_query in stripped_line.lower()
-            ):
-                entry_text = stripped_line[2:].strip()
-                detail_lines: list[str] = []
-                detail_index = line_index + 1
-
-                while detail_index < len(file_lines):
-                    next_line = file_lines[detail_index]
-                    if next_line.startswith("    ") or not next_line.strip():
-                        stripped_detail = next_line.strip()
-                        if stripped_detail:
-                            detail_lines.append(stripped_detail)
-                        detail_index += 1
-                    else:
-                        break
-
-                matches.append(
-                    PropertyMatch(
-                        file=relative_path,
-                        line=line_index + 1,
-                        entry=entry_text,
-                        details=detail_lines,
-                    )
-                )
-                if len(matches) >= result_limit:
-                    return matches
-                line_index = detail_index
+            if stripped_line.startswith("# "):
+                h1_prefix = extract_heading_prefix(stripped_line)
+                h2_prefix = ""
+                line_index += 1
                 continue
+
+            if stripped_line.startswith("## "):
+                h2_prefix = extract_heading_prefix(stripped_line)
+                line_index += 1
+                continue
+
+            if stripped_line.startswith("- `"):
+                raw_entry = stripped_line[2:].strip()
+                active_prefix = h2_prefix or h1_prefix
+                entry_text = qualify_entry(raw_entry, active_prefix)
+                if (
+                    normalized_query in entry_text.lower()
+                    or normalized_query in stripped_line.lower()
+                ):
+                    detail_lines: list[str] = []
+                    detail_index = line_index + 1
+
+                    while detail_index < len(file_lines):
+                        next_line = file_lines[detail_index]
+                        if next_line.startswith("    ") or not next_line.strip():
+                            stripped_detail = next_line.strip()
+                            if stripped_detail:
+                                detail_lines.append(stripped_detail)
+                            detail_index += 1
+                        else:
+                            break
+
+                    matches.append(
+                        PropertyMatch(
+                            file=relative_path,
+                            line=line_index + 1,
+                            entry=entry_text,
+                            details=detail_lines,
+                        )
+                    )
+                    if len(matches) >= result_limit:
+                        return matches
+                    line_index = detail_index
+                    continue
 
             if (
                 "`" in stripped_line

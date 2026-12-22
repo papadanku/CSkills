@@ -1,136 +1,79 @@
-# Console ObjectTemplate (animationSystem3P to cockpitSubGeom)
+# Console ObjectTemplate (animationSystem3P to cockpitSubGeom) (objectTemplate.*)
 
-- `objectTemplate.animationSystem3P <std::string>`
-    - Returns: `void`
-- `objectTemplate.antenna.accelerationFactor <float>`
-    - Returns: `float`
-- `objectTemplate.antenna.damping <float>`
-    - Returns: `float`
-- `objectTemplate.antenna.maxSwayAngle <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.antenna.skeleton <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.antenna.speedFactor <float>`
-    - Returns: `float`
-- `objectTemplate.antenna.stiffness <float>`
-    - Returns: `float`
-- `objectTemplate.areaValueTeam1 <U32>`
-    - Returns: `U32`
-- `objectTemplate.areaValueTeam2 <U32>`
-    - Returns: `U32`
-- `objectTemplate.armingDelay <float>`
-    - Returns: `float`
+- `animationSystem3P std::string` -> void
+- `antenna.accelerationFactor float` -> float
+- `antenna.damping float` -> float
+- `antenna.maxSwayAngle Vec2` -> Vec2
+- `antenna.skeleton std::string` -> std::string
+- `antenna.speedFactor float` -> float
+- `antenna.stiffness float` -> float
+- `areaValueTeam1 U32` -> U32
+- `areaValueTeam2 U32` -> U32
+- `armingDelay float` -> float
     - Weapons `.tweak`
     - Delay in seconds until the collision event is active.
     - Used in the tripflares, which has a 15 second delay before passing through it will trigger the collision.
     - Also could just be the seconds before the grenade explodes though not sure
-- `objectTemplate.armor.addArmorEffect <int std::string Vec3>`
-    - Returns: `void`
-- `objectTemplate.armor.addArmorEffectSpectacular <int std::string Vec3>`
-    - Returns: `void`
-- `objectTemplate.armor.addWreckArmorEffect <int std::string Vec3>`
-    - Returns: `void`
-- `objectTemplate.armor.alignLastEffectToHitDirection <bool>`
-    - Returns: `bool`
-- `objectTemplate.armor.angleMod <float>`
-    - Returns: `float`
-- `objectTemplate.armor.attackDamage <float>`
-    - Returns: `float`
-- `objectTemplate.armor.canBeDestroyed <bool>`
-    - Returns: `bool`
-- `objectTemplate.armor.canBeRepairedWhenWreck <bool>`
-    - Returns: `bool`
+- `armor.addArmorEffect int std::string Vec3` -> void
+- `armor.addArmorEffectSpectacular int std::string Vec3` -> void
+- `armor.addWreckArmorEffect int std::string Vec3` -> void
+- `armor.alignLastEffectToHitDirection bool` -> bool
+- `armor.angleMod float` -> float
+- `armor.attackDamage float` -> float
+- `armor.canBeDestroyed bool` -> bool
+- `armor.canBeRepairedWhenWreck bool` -> bool
     - Vehicles .tweak, Weapons `.tweak`
     - Used in the AA Ship Boats.
     - Basically, when it's a wreck, it can be repaired back to life.
-- `objectTemplate.armor.criticalDamage <float>`
-    - Returns: `float`
-- `objectTemplate.armor.deepWaterDamageDelay <float>`
-    - Returns: `float`
-- `objectTemplate.armor.deepWaterLevel <float>`
-    - Returns: `float`
-- `objectTemplate.armor.defaultMaterial <int>`
-    - Returns: `int`
-- `objectTemplate.armor.destroyOnSpectacularDeath <bool>`
-    - Returns: `bool`
-- `objectTemplate.armor.explosionDamage <float>`
-    - Returns: `float`
-- `objectTemplate.armor.explosionForce <float>`
-    - Returns: `float`
-- `objectTemplate.armor.explosionForceMax <float>`
-    - Returns: `float`
-- `objectTemplate.armor.explosionForceMod <float>`
-    - Returns: `float`
-- `objectTemplate.armor.explosionMaterial <int>`
-    - Returns: `int`
-- `objectTemplate.armor.explosionRadius <float>`
-    - Returns: `float`
-- `objectTemplate.armor.hideChildrenOnSpectacularDeath <bool>`
-    - Returns: `bool`
-- `objectTemplate.armor.hitPoints <float>`
-    - Returns: `float`
+- `armor.criticalDamage float` -> float
+- `armor.deepWaterDamageDelay float` -> float
+- `armor.deepWaterLevel float` -> float
+- `armor.defaultMaterial int` -> int
+- `armor.destroyOnSpectacularDeath bool` -> bool
+- `armor.explosionDamage float` -> float
+- `armor.explosionForce float` -> float
+- `armor.explosionForceMax float` -> float
+- `armor.explosionForceMod float` -> float
+- `armor.explosionMaterial int` -> int
+- `armor.explosionRadius float` -> float
+- `armor.hideChildrenOnSpectacularDeath bool` -> bool
+- `armor.hitPoints float` -> float
     - Vehicles `.tweak`
     - The health of the vehicle.
     - 0 - Dead.
-- `objectTemplate.armor.hpLostWhileCriticalDamage <float>`
-    - Returns: `float`
-- `objectTemplate.armor.hpLostWhileInDeepWater <float>`
-    - Returns: `float`
-- `objectTemplate.armor.hpLostWhileInWater <float>`
-    - Returns: `float`
-- `objectTemplate.armor.hpLostWhileUpSideDown <float>`
-    - Returns: `float`
-- `objectTemplate.armor.maxHitPoints <float>`
-    - Returns: `float`
-- `objectTemplate.armor.showDamageAsDirt <float>`
-    - Returns: `float`
-- `objectTemplate.armor.speedMod <float>`
-    - Returns: `float`
-- `objectTemplate.armor.timeToStayAfterDestroyed <float>`
-    - Returns: `float`
+- `armor.hpLostWhileCriticalDamage float` -> float
+- `armor.hpLostWhileInDeepWater float` -> float
+- `armor.hpLostWhileInWater float` -> float
+- `armor.hpLostWhileUpSideDown float` -> float
+- `armor.maxHitPoints float` -> float
+- `armor.showDamageAsDirt float` -> float
+- `armor.speedMod float` -> float
+- `armor.timeToStayAfterDestroyed float` -> float
     - Vehicles `.tweak`
     - Interesting code. If set to PR's Jets and Helis, when they explode from wreck, the non-flaming wreck model stays though it shows in the minimap as an occupied vehicle.
-- `objectTemplate.armor.timeToStayAsWreck <float>`
-    - Returns: `float`
-- `objectTemplate.armor.useMMOnDeath <bool>`
-    - Returns: `bool`
+- `armor.timeToStayAsWreck float` -> float
+- `armor.useMMOnDeath bool` -> bool
     - Use the Material Manager on Death. Not too sure about this one
-- `objectTemplate.armor.waterDamageDelay <float>`
-    - Returns: `float`
-- `objectTemplate.armor.waterLevel <float>`
-    - Returns: `float`
-- `objectTemplate.armor.wreckDelay <float>`
-    - Returns: `float`
-- `objectTemplate.armor.wreckExplosionDamage <float>`
-    - Returns: `float`
-- `objectTemplate.armor.wreckExplosionForce <float>`
-    - Returns: `float`
-- `objectTemplate.armor.wreckExplosionForceMax <float>`
-    - Returns: `float`
-- `objectTemplate.armor.wreckExplosionForceMod <float>`
-    - Returns: `float`
-- `objectTemplate.armor.wreckExplosionMaterial <int>`
-    - Returns: `int`
-- `objectTemplate.armor.wreckExplosionRadius <float>`
-    - Returns: `float`
-- `objectTemplate.armor.wreckHitPoints <float>`
-    - Returns: `float`
-- `objectTemplate.artPos <bool>`
-    - Returns: `bool`
-- `objectTemplate.attachClimberRadius <float>`
-    - Returns: `float`
-- `objectTemplate.attachToEventObject <bool>`
-    - Returns: `bool`
-- `objectTemplate.attackSpeed <float>`
-    - Returns: `float`
-- `objectTemplate.attenuationRange1 <float>`
-    - Returns: `float`
+- `armor.waterDamageDelay float` -> float
+- `armor.waterLevel float` -> float
+- `armor.wreckDelay float` -> float
+- `armor.wreckExplosionDamage float` -> float
+- `armor.wreckExplosionForce float` -> float
+- `armor.wreckExplosionForceMax float` -> float
+- `armor.wreckExplosionForceMod float` -> float
+- `armor.wreckExplosionMaterial int` -> int
+- `armor.wreckExplosionRadius float` -> float
+- `armor.wreckHitPoints float` -> float
+- `artPos bool` -> bool
+- `attachClimberRadius float` -> float
+- `attachToEventObject bool` -> bool
+- `attackSpeed float` -> float
+- `attenuationRange1 float` -> float
     - Used in `.tweak` Effect Files for Lightsource Templates
     - How wide you want the lightsource effect to be, used with `ObjectTemplate.isDynamic 1`.
     - Range1 - X, which is the horizontal range.
     - Max is 100, more than that will trigger an error message
-- `objectTemplate.attenuationRange2 <float>`
-    - Returns: `float`
+- `attenuationRange2 float` -> float
     - Used in `.tweak` Effect Files for Lightsource Templates
     - The height at which the lightsource will begin to drop.
     - Range2 - Y, which is the vertical range.
@@ -138,125 +81,70 @@
 
     To know the difference, set one to 50 and one to 100 and count the number of seconds the lightsource effect will last and compare.
 
-- `objectTemplate.audio.newStyleAudio <bool>`
-    - Returns: `bool`
-- `objectTemplate.audio.transformationRelativeRoot <bool>`
-    - Returns: `bool`
-- `objectTemplate.audioReset`
-    - Returns: `void`
-- `objectTemplate.automaticPitchStabilization <bool>`
-    - Returns: `bool`
-- `objectTemplate.automaticReset <bool>`
-    - Returns: `bool`
-- `objectTemplate.automaticYawStabilization <bool>`
-    - Returns: `bool`
-- `objectTemplate.autoUseAbility <int>`
-    - Returns: `int`
-- `objectTemplate.averageTimeBetweenTests <float>`
-    - Returns: `float`
-- `objectTemplate.awakeTime <float>`
-    - Returns: `float`
-- `objectTemplate.blendMode <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.blockInputOnRotBundle <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.blurryVisionHoldTime <float>`
-    - Returns: `float`
-- `objectTemplate.blurryVisionTime <float>`
-    - Returns: `float`
-- `objectTemplate.boneName <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.bounceDamping <float>`
-    - Returns: `float`
-- `objectTemplate.bounceLength <float>`
-    - Returns: `float`
-- `objectTemplate.bounceSensitivity <float>`
-    - Returns: `float`
-- `objectTemplate.bounceStrength <float>`
-    - Returns: `float`
-- `objectTemplate.boundingRadiusModifierWhenOccupied <float>`
-    - Returns: `float`
-- `objectTemplate.cameraId <int>`
-    - Returns: `int`
-- `objectTemplate.cameraShakeMaxSpeed <float>`
-    - Returns: `float`
-- `objectTemplate.cameraShakeSensitivity <float>`
-    - Returns: `float`
-- `objectTemplate.cameraShakeStartSpeed <float>`
-    - Returns: `float`
-- `objectTemplate.cameraSwayDofMax <float>`
-    - Returns: `float`
-- `objectTemplate.cameraSwayDofMin <float>`
-    - Returns: `float`
-- `objectTemplate.cameraSwayRightMax <float>`
-    - Returns: `float`
-- `objectTemplate.cameraSwayRightMin <float>`
-    - Returns: `float`
-- `objectTemplate.cameraSwayRodLength <float>`
-    - Returns: `float`
-- `objectTemplate.cameraSwaySensitivity <float>`
-    - Returns: `float`
-- `objectTemplate.cameraSwaySpringDamping <float>`
-    - Returns: `float`
-- `objectTemplate.cameraSwaySpringStrength <float>`
-    - Returns: `float`
-- `objectTemplate.canFireGuiIndex <int>`
-    - Returns: `int`
-- `objectTemplate.cannotFireGuiIndex <int>`
-    - Returns: `int`
-- `objectTemplate.cannotFireTimer <float>`
-    - Returns: `float`
-- `objectTemplate.canPickup <bool>`
-    - Returns: `bool`
+- `audio.newStyleAudio bool` -> bool
+- `audio.transformationRelativeRoot bool` -> bool
+- `audioReset` -> void
+- `automaticPitchStabilization bool` -> bool
+- `automaticReset bool` -> bool
+- `automaticYawStabilization bool` -> bool
+- `autoUseAbility int` -> int
+- `averageTimeBetweenTests float` -> float
+- `awakeTime float` -> float
+- `blendMode std::string` -> std::string
+- `blockInputOnRotBundle std::string` -> std::string
+- `blurryVisionHoldTime float` -> float
+- `blurryVisionTime float` -> float
+- `boneName std::string` -> std::string
+- `bounceDamping float` -> float
+- `bounceLength float` -> float
+- `bounceSensitivity float` -> float
+- `bounceStrength float` -> float
+- `boundingRadiusModifierWhenOccupied float` -> float
+- `cameraId int` -> int
+- `cameraShakeMaxSpeed float` -> float
+- `cameraShakeSensitivity float` -> float
+- `cameraShakeStartSpeed float` -> float
+- `cameraSwayDofMax float` -> float
+- `cameraSwayDofMin float` -> float
+- `cameraSwayRightMax float` -> float
+- `cameraSwayRightMin float` -> float
+- `cameraSwayRodLength float` -> float
+- `cameraSwaySensitivity float` -> float
+- `cameraSwaySpringDamping float` -> float
+- `cameraSwaySpringStrength float` -> float
+- `canFireGuiIndex int` -> int
+- `cannotFireGuiIndex int` -> int
+- `cannotFireTimer float` -> float
+- `canPickup bool` -> bool
     - Weapons
     - Allows explosives to be picked up using the wrench/repair object
     - Example: `at_mine`
-- `objectTemplate.canReverse <bool>`
-    - Returns: `bool`
-- `objectTemplate.capMaxSpeed <bool>`
-    - Returns: `bool`
-- `objectTemplate.castsDynamicShadow <bool>`
-    - Returns: `bool`
+- `canReverse bool` -> bool
+- `capMaxSpeed bool` -> bool
+- `castsDynamicShadow bool` -> bool
     - Vehicles, Weapons, and Soldiers
     - Enables the rendering of shadows.
-- `objectTemplate.castsStaticShadow <bool>`
-    - Returns: `bool`
-- `objectTemplate.centerOfCollisionOffset <Vec3>`
-    - Returns: `Vec3`
-- `objectTemplate.centerOfMassOffset <Vec3>`
-    - Returns: `Vec3`
+- `castsStaticShadow bool` -> bool
+- `centerOfCollisionOffset Vec3` -> Vec3
+- `centerOfMassOffset Vec3` -> Vec3
 
     To offset the center of mass using 0/0/0 - `X/Y/Z.` Setting it to X/0.5/Z will make a Logistics Truck survive a direct ram to a Van while setting to 0 makes the truck crash. Tested while holding shift.
 
-- `objectTemplate.chance <float>`
-    - Returns: `float`
+- `chance float` -> float
     - `AmbientObjects.con`
     - Chance that the triggerable effect may play when the player steps inside the radius.
     - 1: `always play`
     - 0: `never play`
-- `objectTemplate.changeLodAt <float>`
-    - Returns: `float`
-- `objectTemplate.chaseAngle <float>`
-    - Returns: `float`
-- `objectTemplate.chaseDistance <float>`
-    - Returns: `float`
-- `objectTemplate.chaseOffset <Vec3>`
-    - Returns: `Vec3`
-- `objectTemplate.clearTemplateList`
-    - Returns: `void`
-- `objectTemplate.clientHitDetection <bool>`
-    - Returns: `bool`
-- `objectTemplate.climbableAngle <float>`
-    - Returns: `float`
-- `objectTemplate.climbersAttachForce <float>`
-    - Returns: `float`
-- `objectTemplate.climbingSpeed <float>`
-    - Returns: `float`
-- `objectTemplate.clockwise <bool>`
-    - Returns: `bool`
-- `objectTemplate.cockpitLod <int>`
-    - Returns: `int`
-- `objectTemplate.cockpitLod <U32>`
-    - Returns: `U32`
-- `objectTemplate.cockpitSubGeom <int>`
-    - Returns: `int`
+- `changeLodAt float` -> float
+- `chaseAngle float` -> float
+- `chaseDistance float` -> float
+- `chaseOffset Vec3` -> Vec3
+- `clearTemplateList` -> void
+- `clientHitDetection bool` -> bool
+- `climbableAngle float` -> float
+- `climbersAttachForce float` -> float
+- `climbingSpeed float` -> float
+- `clockwise bool` -> bool
+- `cockpitLod int` -> int
+- `cockpitLod U32` -> U32
+- `cockpitSubGeom int` -> int

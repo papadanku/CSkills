@@ -1,261 +1,145 @@
-# Console ObjectTemplate (textureName to weaponHud.deviationFactor)
+# Console ObjectTemplate (textureName to weaponHud.deviationFactor) (objectTemplate.*)
 
-- `objectTemplate.textureName <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.textureOffsetVelocity <float>`
-    - Returns: `float`
-- `objectTemplate.textureTileFactor <float>`
-    - Returns: `float`
-- `objectTemplate.throwStrength <float>`
-    - Returns: `float`
-- `objectTemplate.throwStrength2 <float>`
-    - Returns: `float`
-- `objectTemplate.Timeout <float>`
-    - Returns: `float`
-- `objectTemplate.timeToGetControl <float>`
-    - Returns: `float`
-- `objectTemplate.timeToLive <RandomDistribution>`
-    - Returns: `RandomDistribution`
-- `objectTemplate.timeToLive <float>`
-    - Returns: `float`
-- `objectTemplate.timeToLiveAfterDeath <float>`
-    - Returns: `float`
-- `objectTemplate.timeToLoseControl <float>`
-    - Returns: `float`
-- `objectTemplate.timeToRemoveTK <float>`
-    - Returns: `float`
-- `objectTemplate.toggleMouseLook <bool>`
-    - Returns: `bool`
-- `objectTemplate.toggleWeapon <bool>`
-    - Returns: `bool`
-- `objectTemplate.tolerance <float>`
-    - Returns: `float`
-- `objectTemplate.torque <float>`
-    - Returns: `float`
-- `objectTemplate.tracerConvergeDistance <float>`
-    - Returns: `float`
+- `textureName std::string` -> std::string
+- `textureOffsetVelocity float` -> float
+- `textureTileFactor float` -> float
+- `throwStrength float` -> float
+- `throwStrength2 float` -> float
+- `Timeout float` -> float
+- `timeToGetControl float` -> float
+- `timeToLive RandomDistribution` -> RandomDistribution
+- `timeToLive float` -> float
+- `timeToLiveAfterDeath float` -> float
+- `timeToLoseControl float` -> float
+- `timeToRemoveTK float` -> float
+- `toggleMouseLook bool` -> bool
+- `toggleWeapon bool` -> bool
+- `tolerance float` -> float
+- `torque float` -> float
+- `tracerConvergeDistance float` -> float
     - Used in Projectiles (Weapons)
     - At what distance the tracers (which start from the gunbarrel) and the projectile which start from the camera converges.
     - Only relevant if `FireInCameraDof` is checked.
-- `objectTemplate.tracerInterval <int>`
-    - Returns: `int`
+- `tracerInterval int` -> int
     - Used in Projectiles (Weapons)
     - Set one for tracer on every shot, 2 for every other, and so on.
-- `objectTemplate.tracerScaler <float>`
-    - Returns: `float`
+- `tracerScaler float` -> float
     - Used in Projectiles (Weapons)
     - How long the tracer effect will be as default.
-- `objectTemplate.tracerSizeModifier <float>`
-    - Returns: `float`
+- `tracerSizeModifier float` -> float
     - Used in Projectiles (Weapons)
     - How fat the tracer will be.
-- `objectTemplate.tracerTemplate <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.trackTurnAcceleration <float>`
-    - Returns: `float`
-- `objectTemplate.trackTurnHighAmplitude <float>`
-    - Returns: `float`
-- `objectTemplate.trackTurnHighOffset <float>`
-    - Returns: `float`
-- `objectTemplate.trackTurnLowAmplitude <float>`
-    - Returns: `float`
-- `objectTemplate.trackTurnLowOffset <float>`
-    - Returns: `float`
-- `objectTemplate.trackTurnSpeed <float>`
-    - Returns: `float`
-- `objectTemplate.trailEffectTemplate <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.Transparency <RandomDistribution>`
-    - Returns: `RandomDistribution`
-- `objectTemplate.transparencyGraph <Vec4>`
-    - Returns: `Vec4`
-- `objectTemplate.treeCollisionDiameter <float>`
-    - Returns: `float`
-- `objectTemplate.triggerForEachActivatingPlayer <bool>`
-    - Returns: `bool`
-- `objectTemplate.triggerId <int>`
-    - Returns: `int`
-- `objectTemplate.triggerRadius <float>`
-    - Returns: `float`
-- `objectTemplate.turnVelocity <float>`
-    - Returns: `float`
-- `ObjectTemplate.type <world::IObjectTemplate_ptrproxy>`
-    - Returns: `std::string`
-- `objectTemplate.type <int>`
-    - Returns: `int`
-- `objectTemplate.uavVehicleFlightHeight <float>`
-    - Returns: `float`
-- `objectTemplate.uavVehicleRadius <float>`
-    - Returns: `float`
-- `objectTemplate.uavVehicleSampleResolution <float>`
-    - Returns: `float`
-- `objectTemplate.uavVehicleSpeed <float>`
-    - Returns: `float`
-- `objectTemplate.uavVehicleTemplate <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.unableToChangeTeam <bool>`
-    - Returns: `bool`
-- `objectTemplate.unlockIndex <int>`
-    - Returns: `int`
-- `objectTemplate.unlockLevel <int>`
-    - Returns: `int`
-- `ObjectTemplate.update <world::IObjectTemplate_ptrproxy>`
-    - Returns: `void`
-- `ObjectTemplate.updateAll`
-    - Returns: `void`
-- `objectTemplate.upDropBoost <float>`
-    - Returns: `float`
-- `objectTemplate.upThrowBoost <float>`
-    - Returns: `float`
-- `objectTemplate.upThrowBoost2 <float>`
-    - Returns: `float`
-- `objectTemplate.useAbsoluteDirection <bool>`
-    - Returns: `bool`
-- `objectTemplate.useButtonRadius <float>`
-    - Returns: `float`
-- `objectTemplate.useCameraOrientation <bool>`
-    - Returns: `bool`
-- `objectTemplate.usedByAi <bool>`
-    - Returns: `bool`
-- `objectTemplate.useDeAcceleration <bool>`
-    - Returns: `bool`
-- `objectTemplate.usedOnTransparentMaterials <bool>`
-    - Returns: `bool`
-- `objectTemplate.usedOnTransparentSurface <bool>`
-    - Returns: `bool`
-- `objectTemplate.useGeomPart <int>`
-    - Returns: `int`
-- `objectTemplate.useProjectileCamera <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleCameraShake <CameraShakeTriggers>`
-    - Returns: `CameraShakeTriggers`
-- `objectTemplate.vehicleCategory <dice::hfe::world::VehicleCategory>`
-    - Returns: `dice::hfe::world::VehicleCategory`
-- `objectTemplate.vehicleFov <float>`
-    - Returns: `float`
-- `objectTemplate.vehicleHud.AbilityIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.addAbilityIcon <std::string>`
-    - Returns: `void`
-- `objectTemplate.vehicleHud.addShowOnCamMode <int>`
-    - Returns: `void`
-- `objectTemplate.vehicleHud.addVehicleIcon <std::string>`
-    - Returns: `void`
-- `objectTemplate.vehicleHud.disableOnSprint <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.displaySelectionOnEnter <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.enablePostProcessingOnGuiIndex <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.getShowOnCamMode <int>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.guiIndex <int>`
-    - Returns: `int`
+- `tracerTemplate std::string` -> std::string
+- `trackTurnAcceleration float` -> float
+- `trackTurnHighAmplitude float` -> float
+- `trackTurnHighOffset float` -> float
+- `trackTurnLowAmplitude float` -> float
+- `trackTurnLowOffset float` -> float
+- `trackTurnSpeed float` -> float
+- `trailEffectTemplate std::string` -> std::string
+- `Transparency RandomDistribution` -> RandomDistribution
+- `transparencyGraph Vec4` -> Vec4
+- `treeCollisionDiameter float` -> float
+- `triggerForEachActivatingPlayer bool` -> bool
+- `triggerId int` -> int
+- `triggerRadius float` -> float
+- `turnVelocity float` -> float
+- `type world::IObjectTemplate_ptrproxy` -> std::string
+- `type int` -> int
+- `uavVehicleFlightHeight float` -> float
+- `uavVehicleRadius float` -> float
+- `uavVehicleSampleResolution float` -> float
+- `uavVehicleSpeed float` -> float
+- `uavVehicleTemplate std::string` -> std::string
+- `unableToChangeTeam bool` -> bool
+- `unlockIndex int` -> int
+- `unlockLevel int` -> int
+- `update world::IObjectTemplate_ptrproxy` -> void
+- `updateAll` -> void
+- `upDropBoost float` -> float
+- `upThrowBoost float` -> float
+- `upThrowBoost2 float` -> float
+- `useAbsoluteDirection bool` -> bool
+- `useButtonRadius float` -> float
+- `useCameraOrientation bool` -> bool
+- `usedByAi bool` -> bool
+- `useDeAcceleration bool` -> bool
+- `usedOnTransparentMaterials bool` -> bool
+- `usedOnTransparentSurface bool` -> bool
+- `useGeomPart int` -> int
+- `useProjectileCamera bool` -> bool
+- `vehicleCameraShake CameraShakeTriggers` -> CameraShakeTriggers
+- `vehicleCategory dice::hfe::world::VehicleCategory` -> dice::hfe::world::VehicleCategory
+- `vehicleFov float` -> float
+- `vehicleHud.AbilityIcon std::string` -> std::string
+- `vehicleHud.addAbilityIcon std::string` -> void
+- `vehicleHud.addShowOnCamMode int` -> void
+- `vehicleHud.addVehicleIcon std::string` -> void
+- `vehicleHud.disableOnSprint bool` -> bool
+- `vehicleHud.displaySelectionOnEnter bool` -> bool
+- `vehicleHud.enablePostProcessingOnGuiIndex bool` -> bool
+- `vehicleHud.getShowOnCamMode int` -> bool
+- `vehicleHud.guiIndex int` -> int
     - Vehicles and Weapons `.tweak`
     - Defines the Vehicle General User Inferface Index to use like the Blackhawk green HUD.
     - Gui Index is located in the `.con`\ s of `menu\\HUD\\HudSetup\\Vehicles`
-- `objectTemplate.vehicleHud.hasTurretIcon <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.hudName <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.injurySound <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.isCoDriver <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.maxClimbSpeed <int>`
-    - Returns: `int`
-- `objectTemplate.vehicleHud.miniMapIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.miniMapIconLeaderSize <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.miniMapIconSize <int>`
-    - Returns: `int`
-- `objectTemplate.vehicleHud.pantingSound <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.showCrossHair <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.showInfo <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.showOnCamMode <int>`
-    - Returns: `int`
-- `objectTemplate.vehicleHud.spottedIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.spottedIconSize <int>`
-    - Returns: `int`
-- `objectTemplate.vehicleHud.standardHelpEnabled <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.typeIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.useChildHud <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.usePlayerIcon <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.useSelectionIcons <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.useVehicleCommRose <bool>`
-    - Returns: `bool`
-- `objectTemplate.vehicleHud.vehicleIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.vehicleHud.vehicleIconPos <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.vehicleHud.vehicleType <int>`
-    - Returns: `int`
-- `objectTemplate.velocity <float>`
-    - Returns: `float`
+- `vehicleHud.hasTurretIcon bool` -> bool
+- `vehicleHud.hudName std::string` -> std::string
+- `vehicleHud.injurySound std::string` -> std::string
+- `vehicleHud.isCoDriver bool` -> bool
+- `vehicleHud.maxClimbSpeed int` -> int
+- `vehicleHud.miniMapIcon std::string` -> std::string
+- `vehicleHud.miniMapIconLeaderSize std::string` -> std::string
+- `vehicleHud.miniMapIconSize int` -> int
+- `vehicleHud.pantingSound std::string` -> std::string
+- `vehicleHud.showCrossHair bool` -> bool
+- `vehicleHud.showInfo bool` -> bool
+- `vehicleHud.showOnCamMode int` -> int
+- `vehicleHud.spottedIcon std::string` -> std::string
+- `vehicleHud.spottedIconSize int` -> int
+- `vehicleHud.standardHelpEnabled bool` -> bool
+- `vehicleHud.typeIcon std::string` -> std::string
+- `vehicleHud.useChildHud bool` -> bool
+- `vehicleHud.usePlayerIcon bool` -> bool
+- `vehicleHud.useSelectionIcons bool` -> bool
+- `vehicleHud.useVehicleCommRose bool` -> bool
+- `vehicleHud.vehicleIcon std::string` -> std::string
+- `vehicleHud.vehicleIconPos Vec2` -> Vec2
+- `vehicleHud.vehicleType int` -> int
+- `velocity float` -> float
     - Used in `GenericFirearms` (Weapons, Projectiles)
     - The speed of the projectile measured in Rate of Fire (ROF)
     - Lower ROF are affected by gravity/bullet drop while higher ones fire with lower bullet drop
-- `objectTemplate.visibleOn3dMap <bool>`
-    - Returns: `bool`
-- `objectTemplate.volume <float>`
-    - Returns: `float`
+- `visibleOn3dMap bool` -> bool
+- `volume float` -> float
 
     The loudness of the sound.
 
-- `objectTemplate.volumeEnvelope <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.volumeGroup <int>`
-    - Returns: `int`
-- `objectTemplate.warningHud.firstWarningSound <std::string>`
-    - Returns: `std::string`
+- `volumeEnvelope std::string` -> std::string
+- `volumeGroup int` -> int
+- `warningHud.firstWarningSound std::string` -> std::string
     - Used in Vehicle `.tweak`
     - Defines the 1st warning sound when getting locked onto.
     - Uses the file path pointing to a `.wav` or an `.wav` file along with usual sound configuration code. *Beep Beep Beep*
-- `objectTemplate.warningHud.secondWarningSound <std::string>`
-    - Returns: `std::string`
+- `warningHud.secondWarningSound std::string` -> std::string
     - Used in Vehicle `.tweak`
     - Defines the 2nd warning sound when getting locked onto.
     - Uses the file path pointing to a `.wav` or an `.wav` file along with usual sound configuration code. *Beeeeeeeeeeep*
-- `objectTemplate.warningHud.warningIcon <std::string>`
-    - Returns: `std::string`
+- `warningHud.warningIcon std::string` -> std::string
     - Used in Vehicle `.tweak`
     - Defines the location of the warning icon.
     - Example: `ObjectTemplate.WarningHud.warningIcon Ingame\GeneralIcons\Action_Icons\mylaserlockicon.tga`
-- `objectTemplate.warningHud.warningType <int>`
-    - Returns: `int`
-- `objectTemplate.waterHeight <float>`
-    - Returns: `float`
-- `objectTemplate.waterSurfaceOffset <float>`
-    - Returns: `float`
-- `objectTemplate.weaponHud.addShowOnCamMode <int>`
-    - Returns: `void`
-- `objectTemplate.weaponHud.altCrosshairIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.weaponHud.altGuiIndex <int>`
-    - Returns: `int`
-- `objectTemplate.weaponHud.altWeaponIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.weaponHud.ammoBarBackIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.weaponHud.ammoBarFrontIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.weaponHud.ammoIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.weaponHud.clipIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.weaponHud.crosshairIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.weaponHud.crosshairIconSize <int>`
-    - Returns: `int`
-- `objectTemplate.weaponHud.deviationFactor <int>`
-    - Returns: `int`
+- `warningHud.warningType int` -> int
+- `waterHeight float` -> float
+- `waterSurfaceOffset float` -> float
+- `weaponHud.addShowOnCamMode int` -> void
+- `weaponHud.altCrosshairIcon std::string` -> std::string
+- `weaponHud.altGuiIndex int` -> int
+- `weaponHud.altWeaponIcon std::string` -> std::string
+- `weaponHud.ammoBarBackIcon std::string` -> std::string
+- `weaponHud.ammoBarFrontIcon std::string` -> std::string
+- `weaponHud.ammoIcon std::string` -> std::string
+- `weaponHud.clipIcon std::string` -> std::string
+- `weaponHud.crosshairIcon std::string` -> std::string
+- `weaponHud.crosshairIconSize int` -> int
+- `weaponHud.deviationFactor int` -> int

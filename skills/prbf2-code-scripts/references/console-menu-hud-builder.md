@@ -1,242 +1,125 @@
 # Console Menu: HUD Builder
 
-## hudBuilder
+## hudBuilder (hudBuilder.*)
 
-- `hudBuilder.addNodeAlphaShowEffect`
-    - Returns: `bool`
-- `hudBuilder.addNodeBlendEffect <int int>`
-    - Returns: `bool`
-- `hudBuilder.addNodeMoveShowEffect <float int>`
-    - Returns: `bool`
-- `hudBuilder.addNodeVariableMoveShowEffect <std::string std::string>`
-    - Returns: `bool`
-- `hudBuilder.addObjectMarkerNodeLockTextNode <std::string>`
-    - Returns: `bool`
-- `hudBuilder.addTransformListNode <std::string>`
-    - Returns: `bool`
-- `hudBuilder.createBarNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createButtonNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createCompassNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createEditNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createHoverNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createListNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createMapNode <std::string std::string>`
-    - Returns: `bool`
-- `hudBuilder.createMiniMapNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createObjectMarkerNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createObjectSelectionNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createOccupiedNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createPictureNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createSliderNode`
+- `addNodeAlphaShowEffect` -> bool
+- `addNodeBlendEffect int int` -> bool
+- `addNodeMoveShowEffect float int` -> bool
+- `addNodeVariableMoveShowEffect std::string std::string` -> bool
+- `addObjectMarkerNodeLockTextNode std::string` -> bool
+- `addTransformListNode std::string` -> bool
+- `createBarNode std::string std::string int` -> bool
+- `createButtonNode std::string std::string int` -> bool
+- `createCompassNode std::string std::string int` -> bool
+- `createEditNode std::string std::string int` -> bool
+- `createHoverNode std::string std::string int` -> bool
+- `createListNode std::string std::string int` -> bool
+- `createMapNode std::string std::string` -> bool
+- `createMiniMapNode std::string std::string int` -> bool
+- `createObjectMarkerNode std::string std::string int` -> bool
+- `createObjectSelectionNode std::string std::string int` -> bool
+- `createOccupiedNode std::string std::string int` -> bool
+- `createPictureNode std::string std::string int` -> bool
+- `createSliderNode`
 
     Creates a slider node using two strings and a float, returning a boolean indicating success.
 
-- `hudBuilder.createSplitNode <std::string std::string>`
-    - Returns: `bool`
-- `hudBuilder.createTextNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createTileNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createTransformListNode <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.createTransformNode <std::string std::string int>`
-    - Returns: `int`
-- `hudBuilder.deleteNode`
-    - Returns: `bool`
-- `hudBuilder.newLayer`
-    - Returns: `bool`
-- `hudBuilder.searchNodes <std::string std::string>`
-    - Returns: `meme::Node\*`
-- `hudBuilder.setActiveObject <std::string std::string>`
-    - Returns: `bool`
-- `hudBuilder.setBarNodeBorder <int int int>`
-    - Returns: `bool`
-- `hudBuilder.setBarNodeSnap <int>`
-    - Returns: `bool`
-- `hudBuilder.setBarNodeSnapDir <bool>`
-    - Returns: `bool`
-- `hudBuilder.setBarNodeTexture <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setBarNodeValueVariable <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setBarNodeVariableTexture <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setButtonNodeAltConCmd <std::string int>`
-    - Returns: `bool`
-- `hudBuilder.setButtonNodeConCmd <std::string int>`
-    - Returns: `bool`
-- `hudBuilder.setButtonNodeDebug <bool>`
-    - Returns: `bool`
-- `hudBuilder.setButtonNodeFunction <std::string int>`
-    - Returns: `bool`
-- `hudBuilder.setButtonNodeMouseArea <int int int>`
-    - Returns: `bool`
-- `hudBuilder.setButtonNodeMouseOverColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setButtonNodeTexture <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setCommanderPos <Vec2>`
-    - Returns: `bool`
-- `hudBuilder.setCommanderSize <Vec2>`
-    - Returns: `bool`
-- `hudBuilder.setCompassNodeBorder <int int int>`
-    - Returns: `bool`
-- `hudBuilder.setCompassNodeOffset <int>`
-    - Returns: `bool`
-- `hudBuilder.setCompassNodeSnapOffset <int int int>`
-    - Returns: `bool`
-- `hudBuilder.setCompassNodeSnapTexture <bool std::string>`
-    - Returns: `bool`
-- `hudBuilder.setCompassNodeTexture <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setCompassNodeTextureSize <int int>`
-    - Returns: `bool`
-- `hudBuilder.setCompassNodeValueVariable <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setCompassNodeVariableTexture <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setCPFont <std::string>`
-    - Returns: `void`
-- `hudBuilder.setCPFontColor <float float float>`
-    - Returns: `void`
-- `hudBuilder.setEditNodeColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setEditNodeData <int>`
-    - Returns: `bool`
-- `hudBuilder.setEditNodeFont <std::string bool>`
-    - Returns: `bool`
-- `hudBuilder.setEditNodeMaxLength <int>`
-    - Returns: `bool`
-- `hudBuilder.setEditNodestd::string <int>`
-    - Returns: `bool`
-- `hudBuilder.setHoverInMiddlePos <int int>`
-    - Returns: `bool`
-- `hudBuilder.setHoverMaxValue <float>`
-    - Returns: `bool`
-- `hudBuilder.setHoverWidthLength <float float>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeBackgroundColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeBorder <int int int>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeBorderColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeConCmd <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeData <int>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeFont <std::string int>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeOutline <bool>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeRowSpacing <int>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeScrollbar <int int>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeScrollbarBackgroundColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeScrollbarColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setListNodeSelectColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setMaxiPos <Vec2>`
-    - Returns: `bool`
-- `hudBuilder.setMaxiSize <Vec2>`
-    - Returns: `bool`
-- `hudBuilder.setMiniPos <Vec2>`
-    - Returns: `bool`
-- `hudBuilder.setMiniSize <Vec2>`
-    - Returns: `bool`
-- `hudBuilder.setModifyer <float>`
-    - Returns: `void`
-- `hudBuilder.setNodeAlphaVariable <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setNodeColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setNodeInTime <float>`
-    - Returns: `bool`
-- `hudBuilder.setNodeLogicShowVariable <std::string std::string int>`
-    - Returns: `bool`
-- `hudBuilder.setNodeOffset <int int>`
-    - Returns: `bool`
-- `hudBuilder.setNodeOutTime <float>`
-    - Returns: `bool`
-- `hudBuilder.setNodePos <int int>`
-    - Returns: `bool`
-- `hudBuilder.setNodePosVariable <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setNodeRGBVariables <std::string std::string std::string>`
-    - Returns: `bool`
-- `hudBuilder.setNodeShowVariable <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setNodeSize <int int>`
-    - Returns: `bool`
-- `hudBuilder.setObjectMarkerNodeLockOnType <int>`
-    - Returns: `bool`
-- `hudBuilder.setObjectMarkerNodeLockText <bool std::string>`
-    - Returns: `bool`
-- `hudBuilder.setObjectMarkerNodeLockTextOffset <int int>`
-    - Returns: `bool`
-- `hudBuilder.setObjectMarkerNodeObjects <int>`
-    - Returns: `bool`
-- `hudBuilder.setObjectMarkerNodeTexture <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setObjectMarkerNodeTextureSize <int int int>`
-    - Returns: `bool`
-- `hudBuilder.setObjectMarkerNodeWeapon <int>`
-    - Returns: `bool`
-- `hudBuilder.setObjectSelectionNodePointerSize <int int>`
-    - Returns: `bool`
-- `hudBuilder.setOccupiedNodeData <int>`
-    - Returns: `bool`
-- `hudBuilder.setOccupiedNodePosVariable <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setPictureNodeAlphaMask <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setPictureNodeBorder <int int int>`
-    - Returns: `bool`
-- `hudBuilder.setPictureNodeBorderColor <float float float>`
-    - Returns: `bool`
-- `hudBuilder.setPictureNodeCenterPoint <int int>`
-    - Returns: `bool`
-- `hudBuilder.setPictureNodeRotateVariable <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setPictureNodeRotation <int>`
-    - Returns: `bool`
-- `hudBuilder.setPictureNodeTexture <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setPictureNodeVariableTexture <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setSliderNodeChild <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setSliderNodeData <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setTextNodeOutLine <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setTextNodeOutLineOffset <float float>`
-    - Returns: `bool`
-- `hudBuilder.setTextNodestd::string <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setTextNodestd::stringVariable <std::string>`
-    - Returns: `bool`
-- `hudBuilder.setTextNodeStyle <std::string int>`
-    - Returns: `bool`
-- `hudBuilder.setTileNodeOptions <int int int>`
-    - Returns: `bool`
-- `hudBuilder.setTranformListNodeOffset <int int>`
-    - Returns: `bool`
-- `hudBuilder.setTranformListNodePosVariable <int std::string>`
-    - Returns: `bool`
-- `hudBuilder.setZoomIcons <bool>`
-    - Returns: `bool`
+- `createSplitNode std::string std::string` -> bool
+- `createTextNode std::string std::string int` -> bool
+- `createTileNode std::string std::string int` -> bool
+- `createTransformListNode std::string std::string int` -> bool
+- `createTransformNode std::string std::string int` -> int
+- `deleteNode` -> bool
+- `newLayer` -> bool
+- `searchNodes std::string std::string` -> meme::Node\*
+- `setActiveObject std::string std::string` -> bool
+- `setBarNodeBorder int int int` -> bool
+- `setBarNodeSnap int` -> bool
+- `setBarNodeSnapDir bool` -> bool
+- `setBarNodeTexture int std::string` -> bool
+- `setBarNodeValueVariable std::string` -> bool
+- `setBarNodeVariableTexture int std::string` -> bool
+- `setButtonNodeAltConCmd std::string int` -> bool
+- `setButtonNodeConCmd std::string int` -> bool
+- `setButtonNodeDebug bool` -> bool
+- `setButtonNodeFunction std::string int` -> bool
+- `setButtonNodeMouseArea int int int` -> bool
+- `setButtonNodeMouseOverColor float float float` -> bool
+- `setButtonNodeTexture int std::string` -> bool
+- `setCommanderPos Vec2` -> bool
+- `setCommanderSize Vec2` -> bool
+- `setCompassNodeBorder int int int` -> bool
+- `setCompassNodeOffset int` -> bool
+- `setCompassNodeSnapOffset int int int` -> bool
+- `setCompassNodeSnapTexture bool std::string` -> bool
+- `setCompassNodeTexture int std::string` -> bool
+- `setCompassNodeTextureSize int int` -> bool
+- `setCompassNodeValueVariable std::string` -> bool
+- `setCompassNodeVariableTexture int std::string` -> bool
+- `setCPFont std::string` -> void
+- `setCPFontColor float float float` -> void
+- `setEditNodeColor float float float` -> bool
+- `setEditNodeData int` -> bool
+- `setEditNodeFont std::string bool` -> bool
+- `setEditNodeMaxLength int` -> bool
+- `setEditNodestd::string int` -> bool
+- `setHoverInMiddlePos int int` -> bool
+- `setHoverMaxValue float` -> bool
+- `setHoverWidthLength float float` -> bool
+- `setListNodeBackgroundColor float float float` -> bool
+- `setListNodeBorder int int int` -> bool
+- `setListNodeBorderColor float float float` -> bool
+- `setListNodeConCmd int std::string` -> bool
+- `setListNodeData int` -> bool
+- `setListNodeFont std::string int` -> bool
+- `setListNodeOutline bool` -> bool
+- `setListNodeRowSpacing int` -> bool
+- `setListNodeScrollbar int int` -> bool
+- `setListNodeScrollbarBackgroundColor float float float` -> bool
+- `setListNodeScrollbarColor float float float` -> bool
+- `setListNodeSelectColor float float float` -> bool
+- `setMaxiPos Vec2` -> bool
+- `setMaxiSize Vec2` -> bool
+- `setMiniPos Vec2` -> bool
+- `setMiniSize Vec2` -> bool
+- `setModifyer float` -> void
+- `setNodeAlphaVariable std::string` -> bool
+- `setNodeColor float float float` -> bool
+- `setNodeInTime float` -> bool
+- `setNodeLogicShowVariable std::string std::string int` -> bool
+- `setNodeOffset int int` -> bool
+- `setNodeOutTime float` -> bool
+- `setNodePos int int` -> bool
+- `setNodePosVariable int std::string` -> bool
+- `setNodeRGBVariables std::string std::string std::string` -> bool
+- `setNodeShowVariable std::string` -> bool
+- `setNodeSize int int` -> bool
+- `setObjectMarkerNodeLockOnType int` -> bool
+- `setObjectMarkerNodeLockText bool std::string` -> bool
+- `setObjectMarkerNodeLockTextOffset int int` -> bool
+- `setObjectMarkerNodeObjects int` -> bool
+- `setObjectMarkerNodeTexture int std::string` -> bool
+- `setObjectMarkerNodeTextureSize int int int` -> bool
+- `setObjectMarkerNodeWeapon int` -> bool
+- `setObjectSelectionNodePointerSize int int` -> bool
+- `setOccupiedNodeData int` -> bool
+- `setOccupiedNodePosVariable int std::string` -> bool
+- `setPictureNodeAlphaMask std::string` -> bool
+- `setPictureNodeBorder int int int` -> bool
+- `setPictureNodeBorderColor float float float` -> bool
+- `setPictureNodeCenterPoint int int` -> bool
+- `setPictureNodeRotateVariable std::string` -> bool
+- `setPictureNodeRotation int` -> bool
+- `setPictureNodeTexture std::string` -> bool
+- `setPictureNodeVariableTexture std::string` -> bool
+- `setSliderNodeChild std::string` -> bool
+- `setSliderNodeData std::string` -> bool
+- `setTextNodeOutLine std::string` -> bool
+- `setTextNodeOutLineOffset float float` -> bool
+- `setTextNodestd::string std::string` -> bool
+- `setTextNodestd::stringVariable std::string` -> bool
+- `setTextNodeStyle std::string int` -> bool
+- `setTileNodeOptions int int int` -> bool
+- `setTranformListNodeOffset int int` -> bool
+- `setTranformListNodePosVariable int std::string` -> bool
+- `setZoomIcons bool` -> bool

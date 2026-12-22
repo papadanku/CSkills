@@ -1,224 +1,127 @@
 # Console Other: Editor, Console, Demo, and Runtime Hosts
 
-## Editor
+## Editor (Editor.*)
 
-- `Editor.createNewLayer <std::string>`
-    - Returns: `void`
-- `Editor.deleteAllLayers`
-    - Returns: `void`
-- `Editor.deleteAllObjects`
-    - Returns: `std::string`
-- `Editor.deleteObject <world::IObject_ptrproxy>`
-    - Returns: `void`
-- `Editor.deleteTemplate <world::IObjectTemplate_ptrproxy>`
-    - Returns: `void`
-- `Editor.getActiveLayer`
-    - Returns: `std::string`
-- `Editor.getActiveLayerId`
-    - Returns: `int`
-- `Editor.getActiveObject`
-    - Returns: `world::IObject_ptrproxy`
-- `Editor.getActiveObjectTemplate`
-    - Returns: `world::IObjectTemplate_ptrproxy`
-- `Editor.hideLayer <std::string>`
-    - Returns: `void`
-- `Editor.listAllVehicles`
-    - Returns: `std::string`
-- `Editor.listLayers`
-    - Returns: `std::string`
-- `Editor.listMeshes`
-    - Returns: `std::string`
-- `Editor.listObjects`
-    - Returns: `std::string`
-- `Editor.listObjectsOfTemplate <world::IObjectTemplate_ptrproxy>`
-    - Returns: `std::string`
-- `Editor.listTemplates <std::string>`
-    - Returns: `std::string`
-- `Editor.listTextures`
-    - Returns: `std::string`
-- `Editor.loadAllObjects <std::string>`
-    - Returns: `bool`
-- `Editor.loadAllTemplatesAndObjects`
-    - Returns: `bool`
-- `Editor.printObjectCreationScript <world::IObject_ptrproxy>`
-    - Returns: `std::string`
-- `Editor.printTemplateCreationScript <world::IObjectTemplate_ptrproxy>`
-    - Returns: `std::string`
-- `Editor.quickReloadActiveTemplate`
-    - Returns: `void`
-- `Editor.quickReloadTemplate <world::IObjectTemplate_ptrproxy>`
-    - Returns: `void`
-- `Editor.removeLayer <std::string>`
-    - Returns: `void`
-- `Editor.renameLayer <std::string std::string>`
-    - Returns: `void`
-- `Editor.saveAllEffects`
-    - Returns: `void`
-- `Editor.saveAllObjects <std::string>`
-    - Returns: `bool`
-- `Editor.saveAllSpawners`
-    - Returns: `bool`
-- `Editor.saveAllTemplates`
-    - Returns: `bool`
-- `Editor.saveAllTemplatesAndObjects`
-    - Returns: `bool`
-- `Editor.saveAllUsedTemplates <std::string>`
-    - Returns: `bool`
-- `Editor.saveFolderToArchive <std::string bool bool>`
-    - Returns: `int`
-- `Editor.saveSpawners <bool bool bool>`
-    - Returns: `void`
-- `Editor.saveTemplateToFile <std::string std::string>`
-    - Returns: `bool`
-- `Editor.saveTemplateTreeStructure <std::string std::string>`
-    - Returns: `int`
-- `Editor.saveVehicles <bool>`
-    - Returns: `bool`
-- `Editor.setActiveLayer <std::string>`
-    - Returns: `void`
-- `Editor.setActiveLayerId <int>`
-    - Returns: `void`
-- `Editor.setActiveObject <world::IObject_ptrproxy>`
-    - Returns: `world::IObject_ptrproxy`
-- `Editor.setActiveObjectTemplate <world::IObjectTemplate_ptrproxy>`
-    - Returns: `world::IObjectTemplate_ptrproxy`
-- `Editor.ShowEntryPoints <bool>`
-    - Returns: `bool`
-- `Editor.showLayer <std::string>`
-    - Returns: `void`
-- `Editor.start <world::IObject_ptrproxy>`
-    - Returns: `void`
-- `Editor.stop <world::IObject_ptrproxy>`
-    - Returns: `void`
-- `Editor.updateAllTemplates`
-    - Returns: `void`
-- `Editor.updateTemplate <world::IObjectTemplate_ptrproxy>`
-    - Returns: `void`
+- `createNewLayer std::string` -> void
+- `deleteAllLayers` -> void
+- `deleteAllObjects` -> std::string
+- `deleteObject world::IObject_ptrproxy` -> void
+- `deleteTemplate world::IObjectTemplate_ptrproxy` -> void
+- `getActiveLayer` -> std::string
+- `getActiveLayerId` -> int
+- `getActiveObject` -> world::IObject_ptrproxy
+- `getActiveObjectTemplate` -> world::IObjectTemplate_ptrproxy
+- `hideLayer std::string` -> void
+- `listAllVehicles` -> std::string
+- `listLayers` -> std::string
+- `listMeshes` -> std::string
+- `listObjects` -> std::string
+- `listObjectsOfTemplate world::IObjectTemplate_ptrproxy` -> std::string
+- `listTemplates std::string` -> std::string
+- `listTextures` -> std::string
+- `loadAllObjects std::string` -> bool
+- `loadAllTemplatesAndObjects` -> bool
+- `printObjectCreationScript world::IObject_ptrproxy` -> std::string
+- `printTemplateCreationScript world::IObjectTemplate_ptrproxy` -> std::string
+- `quickReloadActiveTemplate` -> void
+- `quickReloadTemplate world::IObjectTemplate_ptrproxy` -> void
+- `removeLayer std::string` -> void
+- `renameLayer std::string std::string` -> void
+- `saveAllEffects` -> void
+- `saveAllObjects std::string` -> bool
+- `saveAllSpawners` -> bool
+- `saveAllTemplates` -> bool
+- `saveAllTemplatesAndObjects` -> bool
+- `saveAllUsedTemplates std::string` -> bool
+- `saveFolderToArchive std::string bool bool` -> int
+- `saveSpawners bool bool bool` -> void
+- `saveTemplateToFile std::string std::string` -> bool
+- `saveTemplateTreeStructure std::string std::string` -> int
+- `saveVehicles bool` -> bool
+- `setActiveLayer std::string` -> void
+- `setActiveLayerId int` -> void
+- `setActiveObject world::IObject_ptrproxy` -> world::IObject_ptrproxy
+- `setActiveObjectTemplate world::IObjectTemplate_ptrproxy` -> world::IObjectTemplate_ptrproxy
+- `ShowEntryPoints bool` -> bool
+- `showLayer std::string` -> void
+- `start world::IObject_ptrproxy` -> void
+- `stop world::IObject_ptrproxy` -> void
+- `updateAllTemplates` -> void
+- `updateTemplate world::IObjectTemplate_ptrproxy` -> void
 
-## Console
+## Console (Console.*)
 
-- `Console.allowMultipleFileLoad <bool>`
-    - Returns: `bool`
-- `Console.bindKeyToConsoleScript <int std::string>`
-    - Returns: `bool`
-- `Console.echo <bool>`
-    - Returns: `bool`
-- `Console.echoErrors <bool>`
-    - Returns: `bool`
-- `Console.getActiveMethods <std::string>`
-    - Returns: `std::string`
-- `Console.getArgumentTypes <std::string std::string>`
-    - Returns: `std::string`
-- `Console.getCategory <std::string std::string>`
-    - Returns: `std::string`
-- `Console.getDelta <std::string std::string>`
-    - Returns: `std::string`
-- `Console.getEnumName <std::string std::string int>`
-    - Returns: `std::string`
-- `Console.getRange <std::string std::string>`
-    - Returns: `std::string`
-- `Console.getReturnType <std::string std::string>`
-    - Returns: `std::string`
-- `Console.getTypeDescription <std::string std::string>`
-    - Returns: `std::string`
-- `Console.hasBundledType <std::string std::string>`
-    - Returns: `std::string`
-- `Console.hasRange <std::string std::string>`
-    - Returns: `std::string`
-- `Console.isDynamic <std::string std::string>`
-    - Returns: `std::string`
-- `Console.isSetGet <std::string std::string>`
-    - Returns: `std::string`
-- `Console.listConstants <std::string>`
-    - Returns: `std::string`
-- `Console.listVariables <std::string>`
-    - Returns: `std::string`
-- `Console.maxCommandHistorySize <int>`
-    - Returns: `int`
-- `Console.maxHistorySize <int>`
-    - Returns: `int`
-- `Console.maxLineSize <int>`
-    - Returns: `int`
-- `Console.run <std::string std::string std::string>`
-    - Returns: `std::string`
-- `Console.useRelativePaths <bool>`
-    - Returns: `bool`
-- `Console.workingPath <std::string>`
-    - Returns: `std::string`
+- `allowMultipleFileLoad bool` -> bool
+- `bindKeyToConsoleScript int std::string` -> bool
+- `echo bool` -> bool
+- `echoErrors bool` -> bool
+- `getActiveMethods std::string` -> std::string
+- `getArgumentTypes std::string std::string` -> std::string
+- `getCategory std::string std::string` -> std::string
+- `getDelta std::string std::string` -> std::string
+- `getEnumName std::string std::string int` -> std::string
+- `getRange std::string std::string` -> std::string
+- `getReturnType std::string std::string` -> std::string
+- `getTypeDescription std::string std::string` -> std::string
+- `hasBundledType std::string std::string` -> std::string
+- `hasRange std::string std::string` -> std::string
+- `isDynamic std::string std::string` -> std::string
+- `isSetGet std::string std::string` -> std::string
+- `listConstants std::string` -> std::string
+- `listVariables std::string` -> std::string
+- `maxCommandHistorySize int` -> int
+- `maxHistorySize int` -> int
+- `maxLineSize int` -> int
+- `run std::string std::string std::string` -> std::string
+- `useRelativePaths bool` -> bool
+- `workingPath std::string` -> std::string
 
-## Demo
+## Demo (demo.*)
 
-- `demo.recordDemo <std::string>`
-    - Returns: `void`
+- `recordDemo std::string` -> void
 
     Starts the Battlerecorder Recording. Needs to specify a name. File is saved in mods/(mod)/Demos. In My Documents/Project Reality/Profile/001 (i.e 002, 003, default) create a demos folder and place both files there.
 
-- `demo.restartDemo`
-    - Returns: `void`
-- `demo.shutdownDemo`
-    - Returns: `void`
-- `demo.stopRecording`
-    - Returns: `void`
+- `restartDemo` -> void
+- `shutdownDemo` -> void
+- `stopRecording` -> void
 
     Console ~ Command
 
     Stops the Battlerecorder Recording. File is saved in mods/(mod)/Demos. In My Documents/Battlefield 2/Profile/001 etc create a demos folder and place both files there.
 
-- `demo.toggleCameraDemo`
-    - Returns: `void`
-- `demo.toggleDemoPauseOrPlay`
-    - Returns: `void`
-- `demo.togglePlayerDemo <bool>`
-    - Returns: `void`
+- `toggleCameraDemo` -> void
+- `toggleDemoPauseOrPlay` -> void
+- `togglePlayerDemo bool` -> void
 
-## File Manager
+## File Manager (fileManager.*)
 
-- `fileManager.addPath <std::string>`
-    - Returns: `void`
-- `fileManager.copyFile <std::string std::string>`
-    - Returns: `bool`
-- `fileManager.deleteFile <std::string>`
-    - Returns: `bool`
-- `fileManager.fileExists <std::string>`
-    - Returns: `bool`
-- `fileManager.mountArchive <std::string std::string bool>`
-    - Returns: `void`
-- `fileManager.moveFile <std::string std::string>`
-    - Returns: `bool`
+- `addPath std::string` -> void
+- `copyFile std::string std::string` -> bool
+- `deleteFile std::string` -> bool
+- `fileExists std::string` -> bool
+- `mountArchive std::string std::string bool` -> void
+- `moveFile std::string std::string` -> bool
 
-## Swiff Host
+## Swiff Host (swiffHost.*)
 
-- `swiffHost.addAward <int int int>`
-    - Returns: `void`
-- `swiffHost.addCredit <std::string int>`
-    - Returns: `void`
-- `swiffHost.addGameMode <std::string std::string>`
-    - Returns: `void`
-- `swiffHost.addRank <int int int>`
-    - Returns: `void`
-- `swiffHost.enableScroller <bool>`
-    - Returns: `void`
-- `swiffHost.loadImage <std::string>`
-    - Returns: `bool`
-- `swiffHost.serverBrowserFrameSkips <int>`
-    - Returns: `int`
-- `swiffHost.setScrollerRect <int int int>`
-    - Returns: `void`
-- `swiffHost.setScrollFadeSpeed <int>`
-    - Returns: `void`
-- `swiffHost.setScrollSpeed <float>`
-    - Returns: `void`
+- `addAward int int int` -> void
+- `addCredit std::string int` -> void
+- `addGameMode std::string std::string` -> void
+- `addRank int int int` -> void
+- `enableScroller bool` -> void
+- `loadImage std::string` -> bool
+- `serverBrowserFrameSkips int` -> int
+- `setScrollerRect int int int` -> void
+- `setScrollFadeSpeed int` -> void
+- `setScrollSpeed float` -> void
 
-## Python Host
+## Python Host (pythonHost.*)
 
-- `pythonHost.reinitialize`
-    - Returns: `bool`
-- `pythonHost.sendCommand <std::string std::string std::string>`
-    - Returns: `bool`
+- `reinitialize` -> bool
+- `sendCommand std::string std::string std::string` -> bool
 
-## Portal
+## Portal (portal.*)
 
-- `portal.debugLevel <int>`
-    - Returns: `int`
-- `portal.showStats <bool>`
-    - Returns: `bool`
+- `debugLevel int` -> int
+- `showStats bool` -> bool

@@ -1,262 +1,132 @@
-# Console ObjectTemplate (setSoldierExitLocation to templateHasBeenUsed)
+# Console ObjectTemplate (setSoldierExitLocation to templateHasBeenUsed) (objectTemplate.*)
 
-- `objectTemplate.setSoldierExitLocation <Vec3 Vec3>`
-    - Returns: `void`
-- `objectTemplate.setSpawnAsParaTroper <bool>`
-    - Returns: `void`
-- `objectTemplate.setSpawnDelay <float>`
-    - Returns: `void`
-- `objectTemplate.setSpawnPositionOffset <Math::Vec3>`
-    - Returns: `void`
-- `objectTemplate.setSpawnPreventionDelay <float>`
-    - Returns: `void`
-- `objectTemplate.setSpawnRotation <Math::Vec3>`
-    - Returns: `void`
-- `objectTemplate.setTeamGeometry <int std::string>`
-    - Returns: `void`
-- `objectTemplate.setToolTipType <dice::hfe::world::ToolTipType>`
-    - Returns: `void`
-- `objectTemplate.setVehicleType <dice::hfe::world::VehicleType>`
-    - Returns: `void`
-- `objectTemplate.shadowIntensity <float>`
-    - Returns: `float`
-- `objectTemplate.shakeFactor <float>`
-    - Returns: `float`
-- `objectTemplate.sharedStorageSize <float>`
-    - Returns: `float`
-- `objectTemplate.showInFirstPerson <bool>`
-    - Returns: `bool`
-- `objectTemplate.showInThirdPerson <bool>`
-    - Returns: `bool`
-- `objectTemplate.showOnMinimap <bool>`
-    - Returns: `bool`
-- `objectTemplate.signalTriggerId <int>`
-    - Returns: `int`
-- `objectTemplate.sinkingSpeedMod <float>`
-    - Returns: `float`
-- `objectTemplate.size <float>`
-    - Returns: `float`
-- `objectTemplate.size <RandomDistribution>`
-    - Returns: `RandomDistribution`
-- `objectTemplate.sizeGraph <Vec4>`
-    - Returns: `Vec4`
-- `objectTemplate.sizeModifier <Vec3>`
-    - Returns: `Vec3`
-- `objectTemplate.sizeModifierX <float>`
-    - Returns: `float`
-- `objectTemplate.sizeModifierY <float>`
-    - Returns: `float`
-- `objectTemplate.sizeModifierZ <float>`
-    - Returns: `float`
-- `objectTemplate.sizeOverTime <OverTimeDistribution>`
-    - Returns: `OverTimeDistribution`
-- `objectTemplate.skeleton <std::string>`
-    - Returns: `void`
-- `objectTemplate.skeleton1P <std::string>`
-    - Returns: `void`
-- `objectTemplate.skeleton3P <std::string>`
-    - Returns: `void`
-- `objectTemplate.snapToZeroOnNoInput <bool>`
-    - Returns: `bool`
-- `objectTemplate.softness <float>`
-    - Returns: `float`
-- `objectTemplate.soldierExitPosition <Vec3>`
-    - Returns: `Vec3`
-- `objectTemplate.soldierExitRotation <Vec3>`
-    - Returns: `Vec3`
-- `objectTemplate.sound.maxSoundsPerBurst <int>`
-    - Returns: `int`
-- `objectTemplate.sound.noisy <bool>`
-    - Returns: `bool`
-- `objectTemplate.soundFilename <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.soundFilter <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.soundIntensityFromAcceleration <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.soundIntensityFromAltitude <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.soundIntensityFromEngine <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.soundIntensityFromRotationalSpeed <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.soundIntensityFromSpeed <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.soundIntensityFromSpeedInDof <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.soundIntensityRange <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.soundIntensityUsed <bool>`
-    - Returns: `bool`
-- `objectTemplate.soundRadius <float>`
-    - Returns: `float`
-- `objectTemplate.spawnDelay <float>`
-    - Returns: `void`
-- `objectTemplate.spawnDelayAtStart <bool>`
-    - Returns: `bool`
-- `objectTemplate.spawnOffset <Vec3>`
-    - Returns: `Vec3`
-- `objectTemplate.speccolor <Vec3ColorFloatIntensity>`
-    - Returns: `Vec3ColorFloatIntensity`
-- `objectTemplate.specialToggleWeaponInput <io::PlayerInputMap>`
-    - Returns: `io::PlayerInputMap`
-- `objectTemplate.speed <float>`
-    - Returns: `float`
-- `objectTemplate.speedFromParticle <float>`
-    - Returns: `float`
-- `objectTemplate.speedFromPhysics <bool>`
-    - Returns: `bool`
-- `objectTemplate.spinWhenNoEngineInAir <float>`
-    - Returns: `float`
-- `objectTemplate.sprintDissipationTime <float>`
-    - Returns: `float`
-- `objectTemplate.sprintFactor <float>`
-    - Returns: `float`
-- `objectTemplate.sprintGear1Dampen <float>`
-    - Returns: `float`
-- `objectTemplate.sprintGear2Dampen <float>`
-    - Returns: `float`
-- `objectTemplate.sprintGear3Dampen <float>`
-    - Returns: `float`
-- `objectTemplate.sprintGear4Dampen <float>`
-    - Returns: `float`
-- `objectTemplate.sprintGear5Dampen <float>`
-    - Returns: `float`
-- `objectTemplate.sprintLimit <float>`
-    - Returns: `float`
-- `objectTemplate.sprintLossAtJump <float>`
-    - Returns: `float`
-- `objectTemplate.sprintRecoverTime <float>`
-    - Returns: `float`
-- `objectTemplate.sprintStaminaDissipationFactor <float>`
-    - Returns: `float`
-- `objectTemplate.startAgeFromAcceleration <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.startAgeFromAltitude <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.startAgeFromEngine <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.startAgeFromRotationalSpeed <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.startAgeFromSpeed <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.startAgeFromSpeedInDof <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.startAgeRange <Vec2>`
-    - Returns: `Vec2`
-- `objectTemplate.startAgeUsed <bool>`
-    - Returns: `bool`
-- `objectTemplate.startAtCreation <bool>`
-    - Returns: `bool`
-- `objectTemplate.startAutoRotateOnEnter <bool>`
-    - Returns: `bool`
-- `objectTemplate.startDelay <float>`
-    - Returns: `float`
-- `objectTemplate.startDistance <float>`
-    - Returns: `float`
-- `objectTemplate.startLodPercentageOfLodDistance <float>`
-    - Returns: `float`
-- `objectTemplate.startOnEffects <int>`
-    - Returns: `int`
-- `objectTemplate.startProbability <float>`
-    - Returns: `float`
-- `objectTemplate.startRotation <RandomDistribution>`
-    - Returns: `RandomDistribution`
-- `objectTemplate.startTeam <int>`
-    - Returns: `int`
-- `objectTemplate.stopOnEffects <int>`
-    - Returns: `int`
-- `objectTemplate.stopType <int>`
-    - Returns: `int`
-- `objectTemplate.strategicObject.3dMapIcon <int>`
-    - Returns: `int`
-- `objectTemplate.strategicObject.destroyedIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.strategicObject.intactIcon <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.strategicObject.isOnePiece <bool>`
-    - Returns: `bool`
-- `objectTemplate.strategicObject.part <int>`
-    - Returns: `int`
-- `objectTemplate.strategicObject.strategicObjectName <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.strength <float>`
-    - Returns: `float`
-- `objectTemplate.supplyGroupId <int>`
-    - Returns: `int`
-- `objectTemplate.supplyGroupNeeded <int int bool>`
-    - Returns: `void`
-- `objectTemplate.supplyValueNeededTeam1 <int>`
-    - Returns: `int`
-- `objectTemplate.supplyValueNeededTeam2 <int>`
-    - Returns: `int`
-- `objectTemplate.supplyValueTeam1 <int>`
-    - Returns: `int`
-- `objectTemplate.supplyValueTeam2 <int>`
-    - Returns: `int`
-- `objectTemplate.supportsEmitter <bool>`
-    - Returns: `bool`
-- `objectTemplate.supportsGlow <bool>`
-    - Returns: `bool`
-- `objectTemplate.supportsPerPixel <bool>`
-    - Returns: `bool`
-- `objectTemplate.supportsPerVertex <bool>`
-    - Returns: `bool`
-- `objectTemplate.target.connectionEffect <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.target.connectionEffectOnlyWhenZoomed <bool>`
-    - Returns: `bool`
-- `objectTemplate.target.disableFireWhenActiveMissile <bool>`
-    - Returns: `bool`
-- `objectTemplate.target.disableGuidanceOnReload <bool>`
-    - Returns: `bool`
-- `objectTemplate.target.lockAngle <float>`
-    - Returns: `float`
-- `objectTemplate.target.lockDelay <float>`
-    - Returns: `float`
-- `objectTemplate.target.loseLockDelay <float>`
-    - Returns: `float`
-- `objectTemplate.target.maxDistance <float>`
-    - Returns: `float`
-- `objectTemplate.target.maxVelocity <float>`
-    - Returns: `float`
-- `objectTemplate.target.minVelocity <float>`
-    - Returns: `float`
-- `objectTemplate.target.onLockChangeToWeapon <bool std::string>`
-    - Returns: `void`
-- `objectTemplate.target.sendVehicleLockWarning <bool>`
-    - Returns: `bool`
-- `objectTemplate.target.setTargetAtMaxDistance <bool>`
-    - Returns: `bool`
-- `objectTemplate.target.targetInput <io::PlayerInputMap>`
-    - Returns: `io::PlayerInputMap`
-- `objectTemplate.target.targetObjectTemplate <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.target.targetSystem <TargetSystem>`
-    - Returns: `TargetSystem`
-- `objectTemplate.target.updateInterval <float>`
-    - Returns: `float`
-- `objectTemplate.target.useCameraDirectionToTarget <bool>`
-    - Returns: `bool`
-- `objectTemplate.target.useDynamicVelocity <bool>`
-    - Returns: `bool`
-- `objectTemplate.target.velocityModifier <float>`
-    - Returns: `float`
-- `objectTemplate.targetType <TargetType>`
-    - Returns: `TargetType`
-- `objectTemplate.team <int>`
-    - Returns: `int`
-- `objectTemplate.team <U32>`
-    - Returns: `U32`
-- `objectTemplate.team <int>`
-    - Returns: `void`
-- `objectTemplate.teamChange <bool>`
-    - Returns: `bool`
-- `objectTemplate.teamFromClosestCP <bool>`
-    - Returns: `bool`
-- `objectTemplate.teamOnVehicle <bool>`
-    - Returns: `bool`
-- `objectTemplate.template <std::string>`
-    - Returns: `std::string`
-- `objectTemplate.templateHasBeenUsed <bool>`
-    - Returns: `bool`
+- `setSoldierExitLocation Vec3 Vec3` -> void
+- `setSpawnAsParaTroper bool` -> void
+- `setSpawnDelay float` -> void
+- `setSpawnPositionOffset Math::Vec3` -> void
+- `setSpawnPreventionDelay float` -> void
+- `setSpawnRotation Math::Vec3` -> void
+- `setTeamGeometry int std::string` -> void
+- `setToolTipType dice::hfe::world::ToolTipType` -> void
+- `setVehicleType dice::hfe::world::VehicleType` -> void
+- `shadowIntensity float` -> float
+- `shakeFactor float` -> float
+- `sharedStorageSize float` -> float
+- `showInFirstPerson bool` -> bool
+- `showInThirdPerson bool` -> bool
+- `showOnMinimap bool` -> bool
+- `signalTriggerId int` -> int
+- `sinkingSpeedMod float` -> float
+- `size float` -> float
+- `size RandomDistribution` -> RandomDistribution
+- `sizeGraph Vec4` -> Vec4
+- `sizeModifier Vec3` -> Vec3
+- `sizeModifierX float` -> float
+- `sizeModifierY float` -> float
+- `sizeModifierZ float` -> float
+- `sizeOverTime OverTimeDistribution` -> OverTimeDistribution
+- `skeleton std::string` -> void
+- `skeleton1P std::string` -> void
+- `skeleton3P std::string` -> void
+- `snapToZeroOnNoInput bool` -> bool
+- `softness float` -> float
+- `soldierExitPosition Vec3` -> Vec3
+- `soldierExitRotation Vec3` -> Vec3
+- `sound.maxSoundsPerBurst int` -> int
+- `sound.noisy bool` -> bool
+- `soundFilename std::string` -> std::string
+- `soundFilter std::string` -> std::string
+- `soundIntensityFromAcceleration Vec2` -> Vec2
+- `soundIntensityFromAltitude Vec2` -> Vec2
+- `soundIntensityFromEngine Vec2` -> Vec2
+- `soundIntensityFromRotationalSpeed Vec2` -> Vec2
+- `soundIntensityFromSpeed Vec2` -> Vec2
+- `soundIntensityFromSpeedInDof Vec2` -> Vec2
+- `soundIntensityRange Vec2` -> Vec2
+- `soundIntensityUsed bool` -> bool
+- `soundRadius float` -> float
+- `spawnDelay float` -> void
+- `spawnDelayAtStart bool` -> bool
+- `spawnOffset Vec3` -> Vec3
+- `speccolor Vec3ColorFloatIntensity` -> Vec3ColorFloatIntensity
+- `specialToggleWeaponInput io::PlayerInputMap` -> io::PlayerInputMap
+- `speed float` -> float
+- `speedFromParticle float` -> float
+- `speedFromPhysics bool` -> bool
+- `spinWhenNoEngineInAir float` -> float
+- `sprintDissipationTime float` -> float
+- `sprintFactor float` -> float
+- `sprintGear1Dampen float` -> float
+- `sprintGear2Dampen float` -> float
+- `sprintGear3Dampen float` -> float
+- `sprintGear4Dampen float` -> float
+- `sprintGear5Dampen float` -> float
+- `sprintLimit float` -> float
+- `sprintLossAtJump float` -> float
+- `sprintRecoverTime float` -> float
+- `sprintStaminaDissipationFactor float` -> float
+- `startAgeFromAcceleration Vec2` -> Vec2
+- `startAgeFromAltitude Vec2` -> Vec2
+- `startAgeFromEngine Vec2` -> Vec2
+- `startAgeFromRotationalSpeed Vec2` -> Vec2
+- `startAgeFromSpeed Vec2` -> Vec2
+- `startAgeFromSpeedInDof Vec2` -> Vec2
+- `startAgeRange Vec2` -> Vec2
+- `startAgeUsed bool` -> bool
+- `startAtCreation bool` -> bool
+- `startAutoRotateOnEnter bool` -> bool
+- `startDelay float` -> float
+- `startDistance float` -> float
+- `startLodPercentageOfLodDistance float` -> float
+- `startOnEffects int` -> int
+- `startProbability float` -> float
+- `startRotation RandomDistribution` -> RandomDistribution
+- `startTeam int` -> int
+- `stopOnEffects int` -> int
+- `stopType int` -> int
+- `strategicObject.3dMapIcon int` -> int
+- `strategicObject.destroyedIcon std::string` -> std::string
+- `strategicObject.intactIcon std::string` -> std::string
+- `strategicObject.isOnePiece bool` -> bool
+- `strategicObject.part int` -> int
+- `strategicObject.strategicObjectName std::string` -> std::string
+- `strength float` -> float
+- `supplyGroupId int` -> int
+- `supplyGroupNeeded int int bool` -> void
+- `supplyValueNeededTeam1 int` -> int
+- `supplyValueNeededTeam2 int` -> int
+- `supplyValueTeam1 int` -> int
+- `supplyValueTeam2 int` -> int
+- `supportsEmitter bool` -> bool
+- `supportsGlow bool` -> bool
+- `supportsPerPixel bool` -> bool
+- `supportsPerVertex bool` -> bool
+- `target.connectionEffect std::string` -> std::string
+- `target.connectionEffectOnlyWhenZoomed bool` -> bool
+- `target.disableFireWhenActiveMissile bool` -> bool
+- `target.disableGuidanceOnReload bool` -> bool
+- `target.lockAngle float` -> float
+- `target.lockDelay float` -> float
+- `target.loseLockDelay float` -> float
+- `target.maxDistance float` -> float
+- `target.maxVelocity float` -> float
+- `target.minVelocity float` -> float
+- `target.onLockChangeToWeapon bool std::string` -> void
+- `target.sendVehicleLockWarning bool` -> bool
+- `target.setTargetAtMaxDistance bool` -> bool
+- `target.targetInput io::PlayerInputMap` -> io::PlayerInputMap
+- `target.targetObjectTemplate std::string` -> std::string
+- `target.targetSystem TargetSystem` -> TargetSystem
+- `target.updateInterval float` -> float
+- `target.useCameraDirectionToTarget bool` -> bool
+- `target.useDynamicVelocity bool` -> bool
+- `target.velocityModifier float` -> float
+- `targetType TargetType` -> TargetType
+- `team int` -> int
+- `team U32` -> U32
+- `team int` -> void
+- `teamChange bool` -> bool
+- `teamFromClosestCP bool` -> bool
+- `teamOnVehicle bool` -> bool
+- `template std::string` -> std::string
+- `templateHasBeenUsed bool` -> bool

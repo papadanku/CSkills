@@ -1,232 +1,123 @@
-# Console Graphics: Renderer
+# Console Graphics: Renderer (renderer.*)
 
-- `renderer.allowA2M <bool>`
-    - Returns: `bool`
-- `renderer.allowOnDemandPostProcessing <bool>`
-    - Returns: `bool`
-- `renderer.ambientIlluminationRange <Vec4>`
-    - Returns: `Vec4`
-- `renderer.ambientSun <bool>`
-    - Returns: `bool`
-- `renderer.clearColor <BaseVector3>`
-    - Returns: `BaseVector3`
-- `renderer.coronaFadeSpeed <float>`
-    - Returns: `float`
-- `renderer.disableFadeOnRoads <bool>`
-    - Returns: `bool`
-- `renderer.distanceCullConst <float>`
-    - Returns: `float`
-- `renderer.distanceCullConstPCO <float>`
-    - Returns: `float`
-- `renderer.divAccum <float>`
-    - Returns: `float`
-- `renderer.draw1pMeshes <bool>`
-    - Returns: `bool`
-- `renderer.draw1pZOnly <bool>`
-    - Returns: `bool`
-- `renderer.drawBundledMeshes <bool>`
-    - Returns: `bool`
-- `renderer.drawConsole <bool>`
-    - Returns: `bool`
+- `allowA2M bool` -> bool
+- `allowOnDemandPostProcessing bool` -> bool
+- `ambientIlluminationRange Vec4` -> Vec4
+- `ambientSun bool` -> bool
+- `clearColor BaseVector3` -> BaseVector3
+- `coronaFadeSpeed float` -> float
+- `disableFadeOnRoads bool` -> bool
+- `distanceCullConst float` -> float
+- `distanceCullConstPCO float` -> float
+- `divAccum float` -> float
+- `draw1pMeshes bool` -> bool
+- `draw1pZOnly bool` -> bool
+- `drawBundledMeshes bool` -> bool
+- `drawConsole bool` -> bool
 
     Turns off access to the in-game console if set to 0
 
-- `renderer.drawDeferred <bool>`
-    - Returns: `bool`
-- `renderer.drawFps <int>`
-    - Returns: `int`
+- `drawDeferred bool` -> bool
+- `drawFps int` -> int
 
     Displays the current frames per seconds and the time in milliseconds between frames
 
-- `renderer.drawGraphs <bool>`
-    - Returns: `bool`
-- `renderer.drawHud <bool>`
-    - Returns: `bool`
+- `drawGraphs bool` -> bool
+- `drawHud bool` -> bool
 
     Turns the heads up display (HUD) on or off
 
-- `renderer.drawNametags <bool>`
-    - Returns: `bool`
-- `renderer.drawObjects <bool>`
-    - Returns: `bool`
-- `renderer.drawOvergrowth <bool>`
-    - Returns: `bool`
-- `renderer.drawParticles <bool>`
-    - Returns: `bool`
-- `renderer.drawPostProduction <bool>`
-    - Returns: `bool`
-- `renderer.drawRoads <bool>`
-    - Returns: `bool`
-- `renderer.drawSkinnedMeshes <bool>`
-    - Returns: `bool`
-- `renderer.drawSkyDome <bool>`
-    - Returns: `bool`
-- `renderer.drawStaticMeshes <bool>`
-    - Returns: `bool`
-- `renderer.drawSunFlare <bool>`
-    - Returns: `bool`
-- `renderer.drawTerrain <bool>`
-    - Returns: `bool`
-- `renderer.drawTrees <bool>`
-    - Returns: `bool`
-- `renderer.drawUndergrowth <bool>`
-    - Returns: `bool`
-- `renderer.drawWatermark <bool>`
-    - Returns: `bool`
-- `renderer.dumpScreen <std::string>`
-    - Returns: `void`
-- `renderer.enableHWOcclusion <bool>`
-    - Returns: `bool`
-- `renderer.fakeHDRBlendingFactor <float>`
-    - Returns: `float`
-- `renderer.fakeHDRBlendingTimeDark <double>`
-    - Returns: `double`
-- `renderer.fakeHDRBlendingTimeLight <double>`
-    - Returns: `double`
-- `renderer.fakeHDREnabled <bool>`
-    - Returns: `bool`
-- `renderer.fakeHDRHorizWeights <std::string>`
-    - Returns: `std::string`
-- `renderer.fakeHDRPassGate <float>`
-    - Returns: `float`
-- `renderer.fakeHDRVertWeights <std::string>`
-    - Returns: `std::string`
-- `renderer.fakeHDRWeights <std::string>`
-    - Returns: `std::string`
-- `Renderer.fieldOfView1p <float>`
-    - Returns: `float`
-- `renderer.fogColor <Vec3>`
-    - Returns: `Vec3`
-- `renderer.fogStartEndAndBase <Vec4>`
-    - Returns: `Vec4`
-- `renderer.forceBundledMeshLod <int>`
-    - Returns: `int`
-- `renderer.forceSkinnedMeshLod <int>`
-    - Returns: `int`
-- `renderer.forceStaticMeshMaxPolyPercentage <int>`
-    - Returns: `int`
-- `renderer.forceStaticMeshSkipLod <int>`
-    - Returns: `int`
-- `renderer.getQualityLodDistanceBM <int>`
-    - Returns: `float`
-- `renderer.getQualityLodDistanceSKM <int>`
-    - Returns: `float`
-- `renderer.getQualityLodDistanceSTM <int>`
-    - Returns: `float`
-- `renderer.globalBundleMeshLodDistanceScale <float>`
-    - Returns: `float`
-- `renderer.globalSkinnedMeshLodDistanceScale <float>`
-    - Returns: `float`
-- `renderer.globalStaticMeshLodDistanceScale <float>`
-    - Returns: `float`
-- `renderer.glowEnabled <bool>`
-    - Returns: `bool`
-- `renderer.glowStrength <float>`
-    - Returns: `float`
-- `renderer.isNightMap <bool>`
-    - Returns: `bool`
-- `renderer.lightBlurStrength <float>`
-    - Returns: `float`
-- `renderer.listScreenModes`
-    - Returns: `void`
-- `renderer.makeTopWorldScreen <U32 std::string Vec3>`
-    - Returns: `void`
-- `renderer.minCullDistance <float>`
-    - Returns: `float`
-- `renderer.nightMode <uint>`
-    - Returns: `uint`
-- `renderer.nightVisionEnabled <bool>`
-    - Returns: `bool`
-- `renderer.nightVisionGradient <std::string>`
-    - Returns: `std::string`
-- `renderer.nightVisionMaxPower <float>`
-    - Returns: `float`
-- `renderer.nightVisionRegenRPS <float>`
-    - Returns: `float`
-- `renderer.occlusionObjectsMaxFrames <int>`
-    - Returns: `int`
-- `renderer.occlusionTerrainMaxFrames <int>`
-    - Returns: `int`
-- `renderer.presentAsync <bool>`
-    - Returns: `bool`
-- `renderer.presentSpinIfBusy <bool>`
-    - Returns: `bool`
-- `renderer.qualityLodEnabled <bool>`
-    - Returns: `bool`
-- `renderer.renderAheadLimit <uint>`
-    - Returns: `uint`
-- `renderer.roadDepthBias <float>`
-    - Returns: `float`
-- `renderer.roadLodDistMod <float>`
-    - Returns: `float`
-- `renderer.roadSlopeScaleDepthBias <float>`
-    - Returns: `float`
-- `renderer.screenDumpPath <std::string>`
-    - Returns: `std::string`
-- `renderer.screenMode <int>`
-    - Returns: `int`
-- `renderer.setQualityLodDistanceALL <int float>`
-    - Returns: `void`
-- `renderer.setQualityLodDistanceBM <int float>`
-    - Returns: `void`
-- `renderer.setQualityLodDistanceSKM <int float>`
-    - Returns: `void`
-- `renderer.setQualityLodDistanceSTM <int float>`
-    - Returns: `void`
-- `Renderer.soldier.debugCharacterMode <int>`
-    - Returns: `int`
-- `Renderer.soldier.debugDrawCollision <bool>`
-    - Returns: `bool`
-- `Renderer.soldier.debugDrawSkeletons <bool>`
-    - Returns: `bool`
-- `renderer.stopRenderMovie`
-    - Returns: `void`
-- `renderer.tearGasStrength <float>`
-    - Returns: `float`
-- `renderer.tvAmbient <float>`
-    - Returns: `float`
-- `renderer.tvColor <Vec3>`
-    - Returns: `Vec3`
-- `renderer.tvEnabled <bool>`
-    - Returns: `bool`
-- `renderer.tvGranularity <float>`
-    - Returns: `float`
-- `renderer.tvInterference <float>`
-    - Returns: `float`
-- `renderer.tweakFarPlane1p <float>`
-    - Returns: `float`
-- `renderer.tweakNearPlane <float>`
-    - Returns: `float`
-- `renderer.tweakNearPlane1p <float>`
-    - Returns: `float`
-- `renderer.vsync <bool>`
-    - Returns: `bool`
-- `renderer.waterAnimSpeed <float>`
-    - Returns: `float`
+- `drawNametags bool` -> bool
+- `drawObjects bool` -> bool
+- `drawOvergrowth bool` -> bool
+- `drawParticles bool` -> bool
+- `drawPostProduction bool` -> bool
+- `drawRoads bool` -> bool
+- `drawSkinnedMeshes bool` -> bool
+- `drawSkyDome bool` -> bool
+- `drawStaticMeshes bool` -> bool
+- `drawSunFlare bool` -> bool
+- `drawTerrain bool` -> bool
+- `drawTrees bool` -> bool
+- `drawUndergrowth bool` -> bool
+- `drawWatermark bool` -> bool
+- `dumpScreen std::string` -> void
+- `enableHWOcclusion bool` -> bool
+- `fakeHDRBlendingFactor float` -> float
+- `fakeHDRBlendingTimeDark double` -> double
+- `fakeHDRBlendingTimeLight double` -> double
+- `fakeHDREnabled bool` -> bool
+- `fakeHDRHorizWeights std::string` -> std::string
+- `fakeHDRPassGate float` -> float
+- `fakeHDRVertWeights std::string` -> std::string
+- `fakeHDRWeights std::string` -> std::string
+- `fieldOfView1p float` -> float
+- `fogColor Vec3` -> Vec3
+- `fogStartEndAndBase Vec4` -> Vec4
+- `forceBundledMeshLod int` -> int
+- `forceSkinnedMeshLod int` -> int
+- `forceStaticMeshMaxPolyPercentage int` -> int
+- `forceStaticMeshSkipLod int` -> int
+- `getQualityLodDistanceBM int` -> float
+- `getQualityLodDistanceSKM int` -> float
+- `getQualityLodDistanceSTM int` -> float
+- `globalBundleMeshLodDistanceScale float` -> float
+- `globalSkinnedMeshLodDistanceScale float` -> float
+- `globalStaticMeshLodDistanceScale float` -> float
+- `glowEnabled bool` -> bool
+- `glowStrength float` -> float
+- `isNightMap bool` -> bool
+- `lightBlurStrength float` -> float
+- `listScreenModes` -> void
+- `makeTopWorldScreen U32 std::string Vec3` -> void
+- `minCullDistance float` -> float
+- `nightMode uint` -> uint
+- `nightVisionEnabled bool` -> bool
+- `nightVisionGradient std::string` -> std::string
+- `nightVisionMaxPower float` -> float
+- `nightVisionRegenRPS float` -> float
+- `occlusionObjectsMaxFrames int` -> int
+- `occlusionTerrainMaxFrames int` -> int
+- `presentAsync bool` -> bool
+- `presentSpinIfBusy bool` -> bool
+- `qualityLodEnabled bool` -> bool
+- `renderAheadLimit uint` -> uint
+- `roadDepthBias float` -> float
+- `roadLodDistMod float` -> float
+- `roadSlopeScaleDepthBias float` -> float
+- `screenDumpPath std::string` -> std::string
+- `screenMode int` -> int
+- `setQualityLodDistanceALL int float` -> void
+- `setQualityLodDistanceBM int float` -> void
+- `setQualityLodDistanceSKM int float` -> void
+- `setQualityLodDistanceSTM int float` -> void
+- `soldier.debugCharacterMode int` -> int
+- `soldier.debugDrawCollision bool` -> bool
+- `soldier.debugDrawSkeletons bool` -> bool
+- `stopRenderMovie` -> void
+- `tearGasStrength float` -> float
+- `tvAmbient float` -> float
+- `tvColor Vec3` -> Vec3
+- `tvEnabled bool` -> bool
+- `tvGranularity float` -> float
+- `tvInterference float` -> float
+- `tweakFarPlane1p float` -> float
+- `tweakNearPlane float` -> float
+- `tweakNearPlane1p float` -> float
+- `vsync bool` -> bool
+- `waterAnimSpeed float` -> float
 
     Sets the water speed.
 
-- `renderer.waterColor <Vec3>`
-    - Returns: `Vec3`
-- `renderer.waterFogColor <Vec3>`
-    - Returns: `Vec3`
-- `renderer.waterFogStartEndAndBase <Vec4>`
-    - Returns: `Vec4`
-- `renderer.watermarkFilename <std::string>`
-    - Returns: `std::string`
-- `renderer.watermarkPos <Vec2>`
-    - Returns: `Vec2`
-- `renderer.watermarkScale <float>`
-    - Returns: `float`
-- `renderer.waterNormalMap <std::string>`
-    - Returns: `std::string`
-- `renderer.waterScroll <Vec2>`
-    - Returns: `Vec2`
-- `renderer.waterSpecularColor <Vec4>`
-    - Returns: `Vec4`
-- `renderer.waterSpecularPower <float>`
-    - Returns: `float`
-- `renderer.xpPerfFlags <int>`
-    - Returns: `int`
-- `renderer.xpPerfFlags2 <int>`
-    - Returns: `int`
+- `waterColor Vec3` -> Vec3
+- `waterFogColor Vec3` -> Vec3
+- `waterFogStartEndAndBase Vec4` -> Vec4
+- `watermarkFilename std::string` -> std::string
+- `watermarkPos Vec2` -> Vec2
+- `watermarkScale float` -> float
+- `waterNormalMap std::string` -> std::string
+- `waterScroll Vec2` -> Vec2
+- `waterSpecularColor Vec4` -> Vec4
+- `waterSpecularPower float` -> float
+- `xpPerfFlags int` -> int
+- `xpPerfFlags2 int` -> int

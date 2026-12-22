@@ -1,213 +1,117 @@
 # Console Graphics: Terrain, Heightmap, Overgrowth, and Undergrowth
 
-## Terrain
+## terrain.*
 
-### terrain
+- `ambientColor Vec3` -> Vec3
+- `create std::string` -> void
+- `forceRenderStyle int` -> int
+- `GIColor Vec3` -> Vec3
+- `GIColorHigh Vec3` -> Vec3
+- `GIColorLow Vec3` -> Vec3
+- `init` -> void
+- `load std::string` -> void
+- `refreshTerrainSampling` -> void
+- `sunColor Vec3` -> Vec3
+- `terrainWaterColor Vec3` -> Vec3
+- `waterAlphaAdd float` -> float
+- `waterAlphaHeightMul float` -> float
+- `waterAnimSpeed float` -> float
+- `waterColor Vec3` -> Vec3
+- `waterNormalMap std::string` -> std::string
+- `waterQuality int` -> int
+- `waterReflectivity float` -> float
+- `waterScroll Vec2` -> Vec2
+- `waterSpecularColor Vec4` -> Vec4
+- `waterSpecularPower float` -> float
+- `waterSunIntensity float` -> float
+- `waterTransparency float` -> float
 
-- `terrain.ambientColor <Vec3>`
-    - Returns: `Vec3`
-- `terrain.create <std::string>`
-    - Returns: `void`
-- `terrain.forceRenderStyle <int>`
-    - Returns: `int`
-- `terrain.GIColor <Vec3>`
-    - Returns: `Vec3`
-- `terrain.GIColorHigh <Vec3>`
-    - Returns: `Vec3`
-- `terrain.GIColorLow <Vec3>`
-    - Returns: `Vec3`
-- `terrain.init`
-    - Returns: `void`
-- `terrain.load <std::string>`
-    - Returns: `void`
-- `terrain.refreshTerrainSampling`
-    - Returns: `void`
-- `terrain.sunColor <Vec3>`
-    - Returns: `Vec3`
-- `terrain.terrainWaterColor <Vec3>`
-    - Returns: `Vec3`
-- `terrain.waterAlphaAdd <float>`
-    - Returns: `float`
-- `terrain.waterAlphaHeightMul <float>`
-    - Returns: `float`
-- `terrain.waterAnimSpeed <float>`
-    - Returns: `float`
-- `terrain.waterColor <Vec3>`
-    - Returns: `Vec3`
-- `terrain.waterNormalMap <std::string>`
-    - Returns: `std::string`
-- `terrain.waterQuality <int>`
-    - Returns: `int`
-- `terrain.waterReflectivity <float>`
-    - Returns: `float`
-- `terrain.waterScroll <Vec2>`
-    - Returns: `Vec2`
-- `terrain.waterSpecularColor <Vec4>`
-    - Returns: `Vec4`
-- `terrain.waterSpecularPower <float>`
-    - Returns: `float`
-- `terrain.waterSunIntensity <float>`
-    - Returns: `float`
-- `terrain.waterTransparency <float>`
-    - Returns: `float`
+## terrainCuller.*
 
-### terrainCuller
+- `baseCellSize int` -> int
+- `checkInside bool` -> bool
+- `cullerType int` -> int
+- `detailCullMaxLevel int` -> int
+- `lod0SwitchStart float` -> float
+- `lod0SwitchStop float` -> float
+- `lod1SwitchStart float` -> float
+- `lod1SwitchStop float` -> float
+- `lod2Start float` -> float
+- `lodSwitchDistance int` -> int
+- `updateLodLevel bool` -> bool
+- `useStitchedLods bool` -> bool
 
-- `terrainCuller.baseCellSize <int>`
-    - Returns: `int`
-- `terrainCuller.checkInside <bool>`
-    - Returns: `bool`
-- `terrainCuller.cullerType <int>`
-    - Returns: `int`
-- `terrainCuller.detailCullMaxLevel <int>`
-    - Returns: `int`
-- `terrainCuller.lod0SwitchStart <float>`
-    - Returns: `float`
-- `terrainCuller.lod0SwitchStop <float>`
-    - Returns: `float`
-- `terrainCuller.lod1SwitchStart <float>`
-    - Returns: `float`
-- `terrainCuller.lod1SwitchStop <float>`
-    - Returns: `float`
-- `terrainCuller.lod2Start <float>`
-    - Returns: `float`
-- `terrainCuller.lodSwitchDistance <int>`
-    - Returns: `int`
-- `terrainCuller.updateLodLevel <bool>`
-    - Returns: `bool`
-- `terrainCuller.useStitchedLods <bool>`
-    - Returns: `bool`
+## heightmapcluster.*
 
-## Heightmap
+- `addHeightmap std::string int int` -> void
+- `compileWaterMeshesIntoHeightmap` -> void
+- `create std::string` -> void
+- `importSurroundingRawHeightMap std::string` -> bool
+- `intersectCameraRay` -> void
+- `setClusterSize int` -> void
+- `setHeightmapSize int` -> void
+- `setSeaWaterLevel float` -> void
+- `smoothEdges int float float` -> void
+- `stitchEdges` -> void
 
-### heightmapcluster
+## heightmap.*
 
-- `heightmapcluster.addHeightmap <std::string int int>`
-    - Returns: `void`
-- `heightmapcluster.compileWaterMeshesIntoHeightmap`
-    - Returns: `void`
-- `heightmapcluster.create <std::string>`
-    - Returns: `void`
-- `heightmapcluster.importSurroundingRawHeightMap <std::string>`
-    - Returns: `bool`
-- `heightmapcluster.intersectCameraRay`
-    - Returns: `void`
-- `heightmapcluster.setClusterSize <int>`
-    - Returns: `void`
-- `heightmapcluster.setHeightmapSize <int>`
-    - Returns: `void`
-- `heightmapcluster.setSeaWaterLevel <float>`
-    - Returns: `void`
-- `heightmapcluster.smoothEdges <int float float>`
-    - Returns: `void`
-- `heightmapcluster.stitchEdges`
-    - Returns: `void`
+- `loadHeightData std::string` -> void
+- `loadMaterialData std::string` -> void
+- `setBitResolution int` -> void
+- `setMaterialScale int` -> void
+- `setModified bool` -> void
+- `setScale Vec3` -> void
+- `setSize int int` -> void
 
-### heightmap
+## overgrowth.*
 
-- `heightmap.loadHeightData <std::string>`
-    - Returns: `void`
-- `heightmap.loadMaterialData <std::string>`
-    - Returns: `void`
-- `heightmap.setBitResolution <int>`
-    - Returns: `void`
-- `heightmap.setMaterialScale <int>`
-    - Returns: `void`
-- `heightmap.setModified <bool>`
-    - Returns: `void`
-- `heightmap.setScale <Vec3>`
-    - Returns: `void`
-- `heightmap.setSize <int int>`
-    - Returns: `void`
+- `addMaterial std::string uint` -> bool
+- `addType std::string` -> bool
+- `closeDistFade float` -> float
+- `closeDistPercentage float` -> float
+- `editorEnable float` -> float
+- `exportToTerrainTexture` -> void
+- `generateAll` -> void
+- `generateAtlas` -> void
+- `getActiveMaterialName` -> std::string
+- `getGeometryList` -> std::string
+- `getLodDistance` -> float
+- `getMaterialList` -> std::string
+- `getTypeList` -> std::string
+- `lodTimer float` -> float
+- `paintMaterial float float float` -> void
+- `paintShadowmap float float float` -> void
+- `path std::string` -> std::string
+- `postLoad` -> void
+- `preLoad` -> void
+- `removeActiveMaterial` -> bool
+- `removeActiveType` -> bool
+- `save` -> void
+- `setActiveMaterial std::string` -> void
+- `setActiveType std::string` -> void
+- `viewDistance float` -> float
+- `viewDistanceScale float` -> float
 
-## Overgrowth
+## overgrowthType.*
 
-- `overgrowth.addMaterial <std::string uint>`
-    - Returns: `bool`
-- `overgrowth.addType <std::string>`
-    - Returns: `bool`
-- `overgrowth.closeDistFade <float>`
-    - Returns: `float`
-- `overgrowth.closeDistPercentage <float>`
-    - Returns: `float`
-- `overgrowth.editorEnable <float>`
-    - Returns: `float`
-- `overgrowth.exportToTerrainTexture`
-    - Returns: `void`
-- `overgrowth.generateAll`
-    - Returns: `void`
-- `overgrowth.generateAtlas`
-    - Returns: `void`
-- `overgrowth.getActiveMaterialName`
-    - Returns: `std::string`
-- `overgrowth.getGeometryList`
-    - Returns: `std::string`
-- `overgrowth.getLodDistance`
-    - Returns: `float`
-- `overgrowth.getMaterialList`
-    - Returns: `std::string`
-- `overgrowth.getTypeList`
-    - Returns: `std::string`
-- `overgrowth.lodTimer <float>`
-    - Returns: `float`
-- `overgrowth.paintMaterial <float float float>`
-    - Returns: `void`
-- `overgrowth.paintShadowmap <float float float>`
-    - Returns: `void`
-- `overgrowth.path <std::string>`
-    - Returns: `std::string`
-- `overgrowth.postLoad`
-    - Returns: `void`
-- `overgrowth.preLoad`
-    - Returns: `void`
-- `overgrowth.removeActiveMaterial`
-    - Returns: `bool`
-- `overgrowth.removeActiveType`
-    - Returns: `bool`
-- `overgrowth.save`
-    - Returns: `void`
-- `overgrowth.setActiveMaterial <std::string>`
-    - Returns: `void`
-- `overgrowth.setActiveType <std::string>`
-    - Returns: `void`
-- `overgrowthType.density <float>`
-    - Returns: `float`
-- `overgrowthType.geometry <std::string>`
-    - Returns: `std::string`
-- `overgrowthType.minRadiusToOthers <float>`
-    - Returns: `float`
-- `overgrowthType.minRadiusToSame <float>`
-    - Returns: `float`
-- `overgrowthType.normalScale <float>`
-    - Returns: `float`
-- `overgrowthType.randomScale <Vec2>`
-    - Returns: `Vec2`
-- `overgrowthType.rotationScale <float>`
-    - Returns: `float`
-- `overgrowth.viewDistance <float>`
-    - Returns: `float`
-- `overgrowth.viewDistanceScale <float>`
-    - Returns: `float`
+- `density float` -> float
+- `geometry std::string` -> std::string
+- `minRadiusToOthers float` -> float
+- `minRadiusToSame float` -> float
+- `normalScale float` -> float
+- `randomScale Vec2` -> Vec2
+- `rotationScale float` -> float
 
-## Undergrowth
+## Undergrowth (undergrowth.*)
 
-- `undergrowth.dynamicShadowsEnable <bool>`
-    - Returns: `bool`
-- `undergrowth.enabled <bool>`
-    - Returns: `bool`
-- `undergrowth.load <std::string>`
-    - Returns: `void`
-- `undergrowth.reload`
-    - Returns: `void`
-- `undergrowth.simpleShaderEnable <bool>`
-    - Returns: `bool`
-- `undergrowth.test <uint>`
-    - Returns: `uint`
-- `undergrowth.test2 <float>`
-    - Returns: `float`
-- `undergrowth.viewDistanceFade <float>`
-    - Returns: `float`
-- `undergrowth.viewDistanceScale <float>`
-    - Returns: `float`
-- `undergrowth.zPassPatchCount <uint>`
-    - Returns: `uint`
+- `dynamicShadowsEnable bool` -> bool
+- `enabled bool` -> bool
+- `load std::string` -> void
+- `reload` -> void
+- `simpleShaderEnable bool` -> bool
+- `test uint` -> uint
+- `test2 float` -> float
+- `viewDistanceFade float` -> float
+- `viewDistanceScale float` -> float
+- `zPassPatchCount uint` -> uint
