@@ -13,6 +13,12 @@ CSkills is a repository of specialized skills designed to extend the capabilitie
 
 The **Skills** directory contains expert instructions and automation tools for diverse technical domains:
 
+- **code-cpp**: General C++20 assistant following the Google C++ Style Guide with 4-space indentation.
+- **code-csharp**: General C# assistant following Microsoft C# coding conventions with 4-space indentation and Allman braces.
+- **code-hlsl**: General HLSL shader assistant across Direct3D (SM3.0 through SM6.x) with 4-space indentation.
+- **code-html-css**: General HTML, CSS, and vanilla JavaScript assistant following Google's HTML/CSS style guide with 4-space indentation.
+- **code-python**: General Python 3 assistant following PEP 8 with 4-space indentation.
+- **files-chunk-md-references**: Chunks large Markdown files into smaller, focused, kebab-case reference files one level deep for Agent Skills.
 - **git-summarize-diff**: Summarizes staged changes concisely using the Conventional Commits format or objective plain English.
 - **prbf2-code-cpp**: Assistant for debugging, drafting, documenting, refactoring, and writing C++20 code for Project Reality: BF2.
 - **prbf2-code-csharp**: Assistant for finding bugs, generating, and optimizing CS-Script (.csx) build scripts in Project Reality BF2.

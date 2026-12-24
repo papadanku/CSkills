@@ -1,0 +1,48 @@
+---
+name: code-python
+description: Expert assistant for general Python 3 development following PEP 8 with 4-space indentation. Use when debugging, drafting, documenting, consulting, refactoring, or writing Python scripts, libraries, CLIs, automation, or tests.
+---
+
+# Python Expert Assistant (`code-python`)
+
+Debug, author, document, refactor, and test Python 3 code using PEP 8 formatting (**4-space indentation**), clear naming, and maintainable structure.
+
+## When to Use
+
+- Writing, refactoring, or reviewing Python 3 scripts, packages, CLIs, or automation workflows.
+- Debugging exceptions, subtle mutability/scoping bugs, encoding issues, or performance bottlenecks.
+- Writing structured `pytest` or `unittest` tests with clean fixtures and mocks.
+
+## Directory
+
+All reference guides live one level deep in `references/`:
+
+- [The PEP-8 style guide](./references/pep8-style-guide.md): Load when formatting code, grouping imports, or checking line limits, whitespace, and comparisons.
+- [The common patterns guide](./references/common-patterns.md): Load when drafting CLIs, file I/O, data classes, context managers, logging, or error handling.
+- [The debugging playbook](./references/debugging-playbook.md): Load when diagnosing tracebacks, mutable default arguments, late-binding closures, encoding, or cross-platform path bugs.
+- [The unit testing guide](./references/testing-guide.md): Load when writing tests, fixtures, mocks, or parameterized test cases.
+
+## Code Style
+
+- **No code golfing**: Avoid compressed one-liners, deeply nested comprehensions, chained ternaries, or single-line `if`/`for` statements.
+- **Indentation & line limits**: Use **4 spaces per indentation level** (never tabs). Target a **79-character** line limit for code (or project-configured formatter limit) and **72 characters** for docstrings/comments. Wrap long expressions inside parentheses `()`, brackets `[]`, or braces `{}` instead of backslashes.
+- **Naming**: Use `PascalCase` for classes, `snake_case` for functions, methods, variables, and modules, and `UPPER_SNAKE_CASE` for module-level constants. Prefer descriptive names (`remaining_retry_count`, `target_file_path`) over single-letter or cryptic abbreviations.
+- **Imports**: Place imports at the top of the file on separate lines, grouped as standard library, third-party, and local imports with no wildcard imports (`from module import *`).
+
+## Key Patterns & Defaults
+
+- **Target Python 3**: Default to modern Python 3 idioms (`pathlib.Path`, f-strings, type annotations on public signatures, `dataclasses`, `logging` instead of bare `print` in libraries, `with` context managers).
+- **Explicit error handling**: Catch specific exceptions (`except ValueError:`), never bare `except:`. Preserve tracebacks with `raise NewError(...) from error`.
+- **Truthiness & comparisons**: Use `is None` / `is not None`, avoid `== True` / `== False`, and test empty sequences with `if not items:`.
+
+## Validation
+
+1. Verify **4-space indentation**, clean import grouping, line limits, and `is None` comparisons per [the PEP-8 style guide](./references/pep8-style-guide.md).
+2. Check for mutable default arguments, unclosed resources, bare `except:`, and silent error swallowing using [the debugging playbook](./references/debugging-playbook.md).
+3. Verify edge cases and external boundaries are covered cleanly when writing tests per [the unit testing guide](./references/testing-guide.md).
+
+## Gotchas
+
+- Mutable default arguments (`def add_item(item, items=[]):`) share state across calls; default to `None` and initialize inside the function body.
+- Always pass `encoding="utf-8"` explicitly when opening text files so behavior stays consistent across Windows and Linux.
+- Check existing repository conventions (such as `pyproject.toml`, `ruff`, `black`, or `pytest` config) before reformatting unrelated code.

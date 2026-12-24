@@ -1,10 +1,10 @@
 # Third-Party Notices and Attributions
 
-This project (**RealitySkills**, licensed under the BSD 3-Clause License) includes third-party code samples from **Google's Style Guides**. These third-party materials remain subject to their original license as detailed below.
+This project (**CSkills**, licensed under the BSD 3-Clause License) includes third-party code samples from **Google's Style Guides**. These third-party materials remain subject to their original license as detailed below.
 
 ## Google Style Guides (C++, HTML/CSS)
 
-- **Source:** [Google Style Guides](https://www.google.com/search?q=https%3A%2F%2Fgoogle.github.io%2Fstyleguide%2F)
+- **Source:** [Google Style Guides](https://google.github.io/styleguide/)
 - **Author / Copyright Holder:** Google LLC
 - **Included Files:**
     - `skills/prbf2-code-cpp/references/cpp-classes-and-functions.md`
