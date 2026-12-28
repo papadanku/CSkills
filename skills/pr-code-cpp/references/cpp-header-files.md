@@ -34,22 +34,38 @@ ABSL_DECLARE_FLAG(flag_in_b);
 Good Code:
 
 ```cpp
+/**
+ * @brief Example class template demonstrating header vs. out-of-line definitions.
+ *
+ * @tparam T Element or value type managed by the class.
+ */
 template <typename T>
 class Foo {
- public:
-  int bar() { return bar_; }
+public:
+    /**
+     * @brief Returns the stored bar value.
+     *
+     * @return Current integer value of bar_.
+     */
+    int bar() { return bar_; }
 
-  void MethodWithHugeBody();
+    /**
+     * @brief Performs complex processing defined out of line.
+     *
+     * @note Keep large method bodies out of headers to minimize compile times.
+     */
+    void MethodWithHugeBody();
 
- private:
-  int bar_;
+private:
+    /// @brief Cached integer state returned by bar().
+    int bar_;
 };
 
 // Implementation details only below here
 
 template <typename T>
 void Foo<T>::MethodWithHugeBody() {
-  ...
+    ...
 }
 ```
 

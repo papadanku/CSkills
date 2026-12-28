@@ -28,6 +28,16 @@ All reference guides live one level deep in `references/`:
 - **Descriptive naming**: Use unambiguous names (`inputFilePath`, `missingItemCount`, `recordEntries`). Avoid single-letter names outside simple loop indices (`i`, `j`) or standard generic type parameters (`T`).
 - **Keywords over BCL names**: Use C# keywords (`string`, `int`, `bool`, `object`) rather than BCL names (`String`, `Int32`, `Boolean`, `Object`).
 
+## API Documentation (Lean XML Doc Comments)
+
+- **Required standard**: Place **triple-slash (`///`) XML documentation comments** directly above `public` and `internal` types, non-trivial methods, and constructors. Omit redundant summaries on self-explanatory properties.
+- **Required XML tags**:
+    - `<summary>` — concise contract summary for every documented symbol.
+    - `<param name="...">` — description of every parameter.
+    - `<returns>` — return value description for non-`void` methods.
+    - `<exception cref="...">` — every exception intentionally thrown by the member.
+    - `<remarks>` — additional behavior notes, thread-safety guarantees, or invariants where helpful.
+
 ## Architecture Defaults
 
 - **Nullability & disposal**: Respect nullable reference types (`#nullable enable`), validate public method arguments with guard clauses (`ArgumentNullException.ThrowIfNull`), and dispose `IDisposable` resources with `using` declarations or blocks.
@@ -39,7 +49,8 @@ All reference guides live one level deep in `references/`:
 1. Check nullability and guard clauses on external inputs and parsed data.
 2. Inspect parallel loops and async methods for unsynchronized shared-state writes, missing `await`, or `.Result` / `.Wait()` deadlocks.
 3. Confirm `IDisposable` resources use `using` and exceptions are caught specifically rather than swallowed.
-4. Confirm **4-space indentation**, Allman braces, and naming against [the Microsoft C# style guide](./references/microsoft-csharp-style-guide.md) and [the coding conventions guide](./references/coding-conventions.md).
+4. Confirm `///` XML doc comments (`<summary>`, `<param>`, `<returns>`, `<exception cref="...">`, and `<remarks>` where helpful) exist on public/internal types, non-trivial methods, and constructors (skipping redundant property summaries).
+5. Confirm **4-space indentation**, Allman braces, and naming against [the Microsoft C# style guide](./references/microsoft-csharp-style-guide.md) and [the coding conventions guide](./references/coding-conventions.md).
 
 ## Gotchas
 

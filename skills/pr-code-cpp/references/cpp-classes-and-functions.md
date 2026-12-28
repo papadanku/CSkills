@@ -74,10 +74,26 @@ class NotCopyableOrMovable {
 Neutral Code:
 
 ```cpp
+/**
+ * @brief Provides overloaded text analysis entry points.
+ */
 class MyClass {
- public:
-  void Analyze(const std::string& text);
-  void Analyze(const char* text, size_t textlen);
+public:
+    /**
+     * @brief Analyzes a null-terminated or standard string input.
+     *
+     * @param text Input string to analyze.
+     */
+    void Analyze(const std::string& text);
+
+    /**
+     * @brief Analyzes a raw character buffer of explicit length.
+     *
+     * @param text Pointer to the start of the character buffer.
+     * @param textlen Number of bytes in @p text to process.
+     * @note @p text must remain valid for the duration of the call.
+     */
+    void Analyze(const char* text, size_t textlen);
 };
 ```
 

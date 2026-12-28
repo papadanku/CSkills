@@ -29,6 +29,15 @@ All reference guides live one level deep in `references/`:
 - **Naming**: Use `PascalCase` for classes, `snake_case` for functions, methods, variables, and modules, and `UPPER_SNAKE_CASE` for module-level constants. Prefer descriptive names (`remaining_retry_count`, `target_file_path`) over single-letter or cryptic abbreviations.
 - **Imports**: Place imports at the top of the file on separate lines, grouped as standard library, third-party, and local imports with no wildcard imports (`from module import *`).
 
+## API Documentation (Lean reST / Sphinx)
+
+- **Required standard**: Document public modules, classes, methods, and non-trivial functions using **reStructuredText (reST) / Sphinx-style docstrings** aligned with PEP 257. Skip redundant docstrings on trivial getters/setters or self-explanatory one-line helpers.
+- **Delimiter placement & spacing**: Always place opening and closing `"""` on their own lines (even for single-line summaries), and add a **blank line after the closing `"""`** before the code body.
+- **Conditional type rules**:
+    - **Typed signatures (modern Python 3 with inline type annotations)**: Use `:param <name>:`, `:returns:`, and `:raises <Exception>:`. **Omit** `:type <name>:` and `:rtype:` so types are not duplicated.
+    - **Untyped signatures (Python 2.7, legacy code, or unannotated functions)**: Include `:type <name>:` and `:rtype:` alongside `:param <name>:` and `:returns:` (and `:raises <Exception>:` where applicable).
+- **Disallowed formats**: Do **not** use Google-style (`Args:` / `Returns:`), NumPy-style (`Parameters` / `----------`), or inline `#` comments for API documentation. Reserve `#` strictly for non-obvious inline implementation notes.
+
 ## Key Patterns & Defaults
 
 - **Target Python 3**: Default to modern Python 3 idioms (`pathlib.Path`, f-strings, type annotations on public signatures, `dataclasses`, `logging` instead of bare `print` in libraries, `with` context managers).
@@ -39,7 +48,8 @@ All reference guides live one level deep in `references/`:
 
 1. Verify **4-space indentation**, clean import grouping, line limits, and `is None` comparisons per [the PEP-8 style guide](./references/pep8-style-guide.md).
 2. Check for mutable default arguments, unclosed resources, bare `except:`, and silent error swallowing using [the debugging playbook](./references/debugging-playbook.md).
-3. Verify edge cases and external boundaries are covered cleanly when writing tests per [the unit testing guide](./references/testing-guide.md).
+3. Confirm public modules, classes, methods, and non-trivial functions use lean reST/Sphinx docstrings (standalone `"""` lines + blank line after closing `"""`; omit `:type`/`:rtype:` when annotated, include them when untyped; skip trivial getters/setters and one-liners).
+4. Verify edge cases and external boundaries are covered cleanly when writing tests per [the unit testing guide](./references/testing-guide.md).
 
 ## Gotchas
 

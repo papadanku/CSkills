@@ -23,8 +23,18 @@ using Reality.BF2;
 using Reality.BF2.Build;
 using Reality.BF2.Console;
 
+/// <summary>
+/// Scans the current mod directory for referenced sound files that are missing.
+/// </summary>
 public class FindMissingSounds
 {
+    /// <summary>
+    /// Creates a structured <see cref="ScriptResult"/> for the build tool UI.
+    /// </summary>
+    /// <param name="isSuccess">Indicates whether the scan completed successfully.</param>
+    /// <param name="header">Dialog title summarizing the outcome.</param>
+    /// <param name="message">Detailed outcome message for the user.</param>
+    /// <returns>A configured <see cref="ScriptResult"/> instance.</returns>
     private static ScriptResult GenerateScriptResult(bool isSuccess, string header, string message)
     {
         return new ScriptResult
@@ -35,6 +45,13 @@ public class FindMissingSounds
         };
     }
 
+    /// <summary>
+    /// Executes the missing-sound scan and writes <c>MissingSounds.txt</c> when issues are found.
+    /// </summary>
+    /// <returns>A <see cref="ScriptResult"/> summarizing the scan outcome.</returns>
+    /// <remarks>
+    /// Uses <see cref="Build.GetParallelism"/> to bound concurrent file checks safely.
+    /// </remarks>
     public static ScriptResult Main()
     {
         ScriptProgress.Title = "Finding Missing Sounds...";

@@ -47,5 +47,7 @@ import realityzones as rzones
 
 ## 5. Docstrings & Comments
 
-- Use clear inline comments `#` to explain non-obvious engine interactions or assumptions (e.g., reliability of engine events or timing workarounds).
-- Keep module headers clean and imports grouped logically per PEP-8: standard library first, then external/engine modules (`bf2`, `host`), followed by internal PR modules (`reality*`).
+- **Lean reST / Sphinx Docstrings (Untyped Python 2.7):** Document public modules, classes, methods, and non-trivial functions with reST field lists including `:param <name>:`, `:type <name>:`, `:returns:`, `:rtype:`, and `:raises <Exception>:` since Python 2.7 lacks inline type annotations. Skip redundant docstrings on trivial getters/setters or self-explanatory one-line helpers.
+- **Delimiter Placement & Spacing:** Place opening and closing `"""` on their own lines (even for single-line summaries) with a blank line after the closing `"""` before the code body.
+- **No Alternative API Formats:** Do not use Google-style, NumPy-style, or inline `#` comments for API documentation. Reserve `#` strictly for explaining non-obvious engine interactions or timing workarounds.
+- **Import Grouping:** Keep module headers clean and imports grouped logically per PEP-8: standard library first, then external/engine modules (`bf2`, `host`), followed by internal PR modules (`reality*`).

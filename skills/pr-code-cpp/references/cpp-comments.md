@@ -1,18 +1,25 @@
-# C++ Style Guide: Comments
+# C++ Style Guide: Comments (Doxygen)
+
+All public and standalone declarations in `.h`/`.hpp` headers and source files must use Doxygen-style comments (`/** ... */` or `///`) with `@brief`, `@param`, `@return`, `@throws`/`@exception`, and `@note` tags.
 
 ## Struct and Class Comments
 
 Good Code:
 
 ```cpp
-// Iterates over the contents of a GargantuanTable.
-// Example:
-//    std::unique_ptr<GargantuanTableIterator> iter = table->NewIterator();
-//    for (iter->Seek("foo"); !iter->done(); iter->Next()) {
-//      process(iter->key(), iter->value());
-//    }
+/**
+ * @brief Iterates over the contents of a GargantuanTable.
+ *
+ * @note Example usage:
+ * @code
+ * std::unique_ptr<GargantuanTableIterator> iter = table->NewIterator();
+ * for (iter->Seek("foo"); !iter->done(); iter->Next()) {
+ *     process(iter->key(), iter->value());
+ * }
+ * @endcode
+ */
 class GargantuanTableIterator {
-  ...
+    ...
 };
 ```
 
@@ -23,15 +30,14 @@ class GargantuanTableIterator {
 Good Code:
 
 ```cpp
-// Returns an iterator for this table, positioned at the first entry
-// lexically greater than or equal to `start_word`. If there is no
-// such entry, returns a null pointer. The client must not use the
-// iterator after the underlying GargantuanTable has been destroyed.
-//
-// This method is equivalent to:
-//    std::unique_ptr<Iterator> iter = table->NewIterator();
-//    iter->Seek(start_word);
-//    return iter;
+/**
+ * @brief Returns an iterator positioned at the first entry >= start_word.
+ *
+ * @param start_word Lower-bound key for positioning the iterator.
+ * @return Iterator positioned at the matching entry, or nullptr if none exists.
+ * @throws std::runtime_error If the underlying table handle is invalid.
+ * @note The caller must not use the iterator after the GargantuanTable is destroyed.
+ */
 std::unique_ptr<Iterator> GetIterator(std::string_view start_word) const;
 ```
 
@@ -43,9 +49,8 @@ Good Code:
 
 ```cpp
 private:
- // Used to bounds-check table accesses. -1 means
- // that we don't yet know how many entries the table has.
- int num_total_entries_;
+    /// @brief Used to bounds-check table accesses; -1 means the count is unknown.
+    int num_total_entries_;
 ```
 
 #### Global Variables
@@ -53,7 +58,7 @@ private:
 Good Code:
 
 ```cpp
-// The total number of test cases that we run through in this regression test.
+/// @brief Total number of test cases executed in this regression test.
 const int kNumTestCases = 6;
 ```
 
@@ -85,7 +90,7 @@ Bad Code:
 ```cpp
 // Find the element in the vector.  <-- Bad: obvious!
 if (std::find(v.begin(), v.end(), element) != v.end()) {
-  Process(element);
+    Process(element);
 }
 ```
 
@@ -94,7 +99,7 @@ Good Code:
 ```cpp
 // Process "element" unless it was already processed.
 if (std::find(v.begin(), v.end(), element) != v.end()) {
-  Process(element);
+    Process(element);
 }
 ```
 
@@ -102,7 +107,7 @@ Good Code:
 
 ```cpp
 if (!IsAlreadyProcessed(element)) {
-  Process(element);
+    Process(element);
 }
 ```
 

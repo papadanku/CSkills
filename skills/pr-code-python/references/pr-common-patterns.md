@@ -8,17 +8,46 @@ This document outlines the recurrent design patterns used throughout Project Rea
 Instead of heavy instantiation or standalone procedural spaghetti, feature modules group functionality inside classes utilizing `@classmethod`:
 
 ```python
+"""
+Weapon deviation adjustment handler for PR:BF2 servers.
+"""
+
+
 class WeaponDeviationHandler:
+    """
+    Manages dynamic weapon deviation modifiers on weapon switch.
+    """
+
     activeModifier = 1.0
 
     @classmethod
     def init(cls):
+        """
+        Register engine event handlers for weapon switching.
+
+        :returns: None.
+        :rtype: None
+        """
+
         if rmemory.isWindowsListenServer:
             return
         host.registerHandler('PlayerChangeWeapon', cls.playerChangeWeapon, 1)
 
     @classmethod
     def playerChangeWeapon(cls, player, oldWeapon, newWeapon):
+        """
+        Handle a player switching weapons.
+
+        :param player: Player instance that switched weapons.
+        :type player: bf2.PlayerManager.Player
+        :param oldWeapon: Previously equipped weapon object, or ``None``.
+        :type oldWeapon: object or None
+        :param newWeapon: Newly equipped weapon object, or ``None``.
+        :type newWeapon: object or None
+        :returns: None.
+        :rtype: None
+        """
+
         if newWeapon is None:
             return
         # Handler logic

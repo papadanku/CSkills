@@ -52,6 +52,16 @@ All code-snippet reference guides live one level deep in `references/`:
     - **Macros** (when unavoidable): `PROJECT_UPPER_SNAKE_CASE`.
 - **Standard C++20 target**: Default to C++20 without C++23 features or non-standard compiler extensions. Prefer `nullptr`, `'\0'`, `static_cast` / brace init, `constexpr` / `constinit`, `int` and exact-width integers (`int64_t`, `uint32_t`), and `using` aliases over `typedef`.
 
+## API Documentation (Doxygen)
+
+- **Required standard**: Document declarations in header (`.h`/`.hpp`) files and standalone source definitions with **Doxygen-style comments** (`/** ... */` or `///`).
+- **Required Doxygen tags**:
+    - `@brief` — concise one-line summary of the class, function, member, or constant.
+    - `@param` — description of each parameter.
+    - `@return` — description of the return value (for non-`void` functions).
+    - `@throws` / `@exception` — any exception that may be thrown (when exceptions are enabled).
+    - `@note` — lifetime requirements, ownership notes, thread-safety guarantees, or important caveats.
+
 ## Key Patterns & Architecture
 
 - **Headers & scoping**: Every implementation file has a matching self-contained header with `<PROJECT>_<PATH>_<FILE>_H_` include guards, ordered `#include` groups, and code inside a project namespace (no `using namespace` directives). Use unnamed namespaces or `static` in `.cc` files for internal linkage.
@@ -62,7 +72,8 @@ All code-snippet reference guides live one level deep in `references/`:
 
 1. Verify every header is self-contained with include guards and clean `#include` ordering.
 2. Check ownership, lifetime, signed/unsigned comparisons, and `const` thread-safety.
-3. Confirm **4-space indentation**, 80-character line limits, and naming conventions against `## Directory`.
+3. Confirm Doxygen-style comments (`/** ... */` or `///` with `@brief`, `@param`, `@return`, `@throws`/`@exception`, `@note`) are placed directly above declarations in headers or standalone definitions.
+4. Confirm **4-space indentation**, 80-character line limits, and naming conventions against `## Directory`.
 
 ## Gotchas
 

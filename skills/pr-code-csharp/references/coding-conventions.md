@@ -1,6 +1,6 @@
 # C# Coding Conventions
 
-General conventions for naming, nullability, async code, and documentation in C# projects.
+General conventions for naming, nullability, async code, and XML documentation in C# projects.
 
 ## Naming Patterns
 
@@ -15,6 +15,19 @@ General conventions for naming, nullability, async code, and documentation in C#
 - Validate public inputs up front with guard clauses:
 
 ```csharp
+/// <summary>
+/// Processes the file located at the specified path.
+/// </summary>
+/// <param name="filePath">Absolute or resolved path to the input file.</param>
+/// <exception cref="ArgumentNullException">
+/// Thrown when <paramref name="filePath"/> is <see langword="null"/>.
+/// </exception>
+/// <exception cref="ArgumentException">
+/// Thrown when <paramref name="filePath"/> is empty or whitespace.
+/// </exception>
+/// <remarks>
+/// Callers must ensure the file exists before invoking this method.
+/// </remarks>
 public void ProcessFile(string filePath)
 {
     ArgumentNullException.ThrowIfNull(filePath);
@@ -37,5 +50,5 @@ public void ProcessFile(string filePath)
 
 ## Comment Discipline
 
-- Document *why* non-obvious decisions, invariants, or workarounds exist — not *what* the syntax does.
-- Keep XML doc comments focused on contracts: summary, parameters, return values, and thrown exceptions.
+- Place triple-slash (`///`) XML doc comments directly above `public` and `internal` types, non-trivial methods, and constructors using `<summary>`, `<param name="...">`, `<returns>`, `<exception cref="...">`, and `<remarks>` where helpful. Omit redundant summaries on self-explanatory properties.
+- Use inline comments (`//`) only to explain *why* non-obvious decisions, invariants, or workarounds exist — never *what* the syntax does.
