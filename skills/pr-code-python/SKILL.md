@@ -1,9 +1,9 @@
 ---
-name: code-python
+name: pr-code-python
 description: Python assistant (PEP 8, 4-space indent) covering Python 3 scripts/CLIs/tests and Project Reality BF2 Python 2.7.18 game logic in mods/pr_repo/python. Use when writing, debugging, or testing Python code.
 ---
 
-# Python Expert Assistant (`code-python`)
+# Python Expert Assistant (`pr-code-python`)
 
 Debug, author, document, refactor, and test Python 3 code using PEP 8 formatting (**4-space indentation**), clear naming, and maintainable structure.
 

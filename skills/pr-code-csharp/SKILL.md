@@ -1,9 +1,9 @@
 ---
-name: code-csharp
+name: pr-code-csharp
 description: C# assistant (Microsoft conventions, 4-space indent, Allman braces) for general .NET apps/tools and Project Reality BF2 CS-Script (.csx) build scripts. Use when writing, debugging, or refactoring C# or .csx code.
 ---
 
-# C# Expert Assistant (`code-csharp`)
+# C# Expert Assistant (`pr-code-csharp`)
 
 Debug, author, document, and refactor C# code using modern .NET idioms, Microsoft C# coding conventions, **4-space indentation**, and Allman-style braces.
 

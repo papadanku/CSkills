@@ -1,7 +1,7 @@
 
 # PEP-8 Style Guide (Local Reference)
 
-This document provides a self-contained reference to Python's PEP-8 style conventions for use within this skill. Note that where Project Reality's existing codebase uses `camelCase` for functions/methods and `g_` prefixes for globals (as documented in [Coding Standards](coding-standards.md)), preserve those established repository naming idioms while applying all PEP-8 formatting, layout, whitespace, and readability rules below.
+This document provides a self-contained reference to Python's PEP-8 style conventions for use within this skill. Note that where Project Reality's existing codebase uses `camelCase` for functions/methods and `g_` prefixes for globals (as documented in [Coding Standards](pr-coding-standards.md)), preserve those established repository naming idioms while applying all PEP-8 formatting, layout, whitespace, and readability rules below.
 
 ## 1. Code Layout & Indentation
 

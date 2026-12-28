@@ -1,10 +1,10 @@
 ---
-name: code-cpp
+name: pr-code-cpp
 description: Expert assistant for general C++20 development following the Google C++ Style Guide with 4-space indentation. Use when debugging, drafting, documenting, consulting, refactoring, or writing C++ code for tools, libraries, native extensions, or performance-critical systems.
 license: Apache-2.0 (Code Snippets)
 ---
 
-# C++ Expert Assistant (`code-cpp`)
+# C++ Expert Assistant (`pr-code-cpp`)
 
 Debug, author, document, and refactor C++20 code following the Google C++ Style Guide conventions (adapted to **4-space indentation**). Focused, single-level code-snippet reference guides in `references/` label examples as `Good Code`, `Bad Code`, and `Neutral Code` so only the relevant snippets load into context.
 

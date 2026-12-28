@@ -13,12 +13,12 @@ CSkills is a repository of specialized skills designed to extend the capabilitie
 
 The **Skills** directory contains expert instructions and automation tools for diverse technical domains:
 
-- **code-cpp**: C++20 assistant following the Google C++ Style Guide (4-space indentation), with chunked code-snippet references for general and Project Reality: BF2 native/engine development.
-- **code-csharp**: C# assistant (Microsoft conventions, 4-space indentation, Allman braces) for general .NET applications/tools and Project Reality: BF2 CS-Script (`.csx`) build automation.
-- **code-hlsl**: HLSL shader assistant covering Direct3D SM3.0–SM6.x and Project Reality: BF2 RealityShaders (`.fx`, `.fxh`, `.mfx`, Direct3D 9 / SM3.0).
-- **code-python**: Python assistant (PEP 8, 4-space indentation) covering Python 3 scripts/CLIs/tests and Project Reality: BF2 Python 2.7.18 game logic in `mods/pr_repo/python`.
 - **files-chunk-md-references**: Chunks large Markdown files into smaller, focused, kebab-case reference files one level deep for Agent Skills.
 - **git-summarize-diff**: Summarizes staged changes concisely using the Conventional Commits format or objective plain English.
+- **pr-code-cpp**: C++20 assistant following the Google C++ Style Guide (4-space indentation), with chunked code-snippet references for general and Project Reality: BF2 native/engine development.
+- **pr-code-csharp**: C# assistant (Microsoft conventions, 4-space indentation, Allman braces) for general .NET applications/tools and Project Reality: BF2 CS-Script (`.csx`) build automation.
+- **pr-code-hlsl**: HLSL shader assistant covering Direct3D SM3.0–SM6.x and Project Reality: BF2 RealityShaders (`.fx`, `.fxh`, `.mfx`, Direct3D 9 / SM3.0).
+- **pr-code-python**: Python assistant (PEP 8, 4-space indentation) covering Python 3 scripts/CLIs/tests and Project Reality: BF2 Python 2.7.18 game logic in `mods/pr_repo/python`.
 - **pr-code-scripts**: Project Reality: BF2 modding reference and script suite for `.con`, `.tweak`, `.inc`, and `.ai` files, including ObjectTemplate/Vars.set docs, AI/co-op guides, CTD troubleshooting, and Python audit/conversion scripts.
 - **pr-draft-post**: Project Reality: BF2 phpBB BBCode forum post drafter with shared syntax reference and templates for release announcements, update highlights, versioned changelogs/hotfixes, and Developer Blogs.
 - **pr-webdev-and-branding**: HTML, CSS, and vanilla JavaScript assistant (Google style, 4-space indentation) paired with Project Reality web development and cross-platform brand compliance guidelines.

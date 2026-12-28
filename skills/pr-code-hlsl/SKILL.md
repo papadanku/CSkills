@@ -1,9 +1,9 @@
 ---
-name: code-hlsl
+name: pr-code-hlsl
 description: HLSL shader assistant for Direct3D (SM3.0–SM6.x) and Project Reality BF2 RealityShaders (.fx/.fxh/.mfx, D3D9/SM3.0). Use when debugging, authoring, or optimizing vertex, pixel, or compute shaders.
 ---
 
-# HLSL Expert Assistant (`code-hlsl`)
+# HLSL Expert Assistant (`pr-code-hlsl`)
 
 Debug, author, refactor, and optimize HLSL shaders (`.hlsl`, `.hlsli`, `.fx`, `.fxh`) across Direct3D targets (`vs_*`, `ps_*`, `cs_*`) with **4-space indentation**, explicit precision, and clean constant-buffer layouts.
 
