@@ -21,7 +21,7 @@ def process_order(
     pass
 ```
 
-- **Line length**: Limit code lines to **79 characters** (or the repository's configured formatter limit) and comments/docstrings to **72 characters**.
+- **Line length**: Limit code lines to **79 characters** (or the repository's configured formatter limit) and keep each paragraph inside docstrings/comments on a single line (no mid-sentence wrapping; separate multiple paragraphs with a blank line) for cleaner diffs.
 - **Line breaks & binary operators**: Break before binary operators so operands and operators align clearly.
 - **Blank lines**: Surround top-level functions and classes with **2 blank lines**; surround methods inside a class with **1 blank line**.
 - **Encoding**: UTF-8 without BOM.

@@ -1,6 +1,6 @@
 # C++ Style Guide: Comments (Doxygen)
 
-All public and standalone declarations in `.h`/`.hpp` headers and source files must use Doxygen-style comments (`/** ... */` or `///`) with `@brief`, `@param`, `@return`, `@throws`/`@exception`, and `@note` tags.
+All public and standalone declarations in `.h`/`.hpp` headers and source files must use Doxygen-style comments (`/** ... */` or `///`) with `@brief`, `@param`, `@return`, `@throws`/`@exception`, and `@note` tags. Keep each prose paragraph inside comment blocks on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) for cleaner diffs.
 
 ## Struct and Class Comments
 

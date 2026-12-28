@@ -13,8 +13,7 @@ Every `.csx` script should follow this established structure, using 4-space inde
 #load "Common/Sound.csx"
 
 /*
-    Detailed description of the script's purpose, parsing mechanics,
-    parallel execution strategy, error handling, and output report generation.
+    Detailed description of the script's purpose, parsing mechanics, parallel execution strategy, error handling, and output report generation.
 */
 
 using System.Globalization;

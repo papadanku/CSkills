@@ -24,7 +24,7 @@ This document provides a self-contained reference to Python's PEP-8 style conven
 
 - **Maximum Line Length:**
     - Limit code lines to **79 characters**.
-    - Limit docstrings and comments to **72 characters**.
+    - Keep each paragraph inside docstrings and comment blocks on a single line (no mid-sentence wrapping; separate multiple paragraphs with a blank line) for cleaner diffs.
     - Wrap long lines using implied line continuation inside parentheses `()`, brackets `[]`, or braces `{}` rather than backslashes `\`.
 - **Line Breaks & Binary Operators:** Break before binary operators so operators align cleanly with their operands:
 

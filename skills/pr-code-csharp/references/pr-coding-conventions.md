@@ -27,7 +27,7 @@ This document outlines the coding standards for Project Reality BF2 CS-Script (`
     - Always use curly braces even for single-statement `if` blocks to prevent maintenance errors.
 - **Blank Lines**: Add at least one blank line between method definitions and property definitions.
 - **Using Directives**: Place framework namespace imports (`System.*`) first, followed by external libraries, and mod-specific namespaces (`Reality.BF2.*`).
-- **API & File Header Documentation**: Every `.csx` script should feature an introductory block comment (`/* ... */`) detailing its purpose and output contract, and `public`/`internal` types, non-trivial methods, and constructors must include triple-slash (`///`) XML documentation comments (`<summary>`, `<param name="...">`, `<returns>`, `<exception cref="...">`, and `<remarks>` where helpful). Omit redundant summaries on self-explanatory properties.
+- **API & File Header Documentation**: Every `.csx` script should feature an introductory block comment (`/* ... */`) detailing its purpose and output contract, and `public`/`internal` types, non-trivial methods, and constructors must include triple-slash (`///`) XML documentation comments (`<summary>`, `<param name="...">`, `<returns>`, `<exception cref="...">`, and `<remarks>` where helpful). Omit redundant summaries on self-explanatory properties. Keep each paragraph inside doc and block comments on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) for cleaner diffs.
 
 ## 4. Defensive Programming & Error Handling
 

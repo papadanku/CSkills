@@ -39,6 +39,7 @@ All reference guides live one level deep in `references/`:
 - **Precision & math**: Keep world positions, projection matrices, and depth math in `float` (32-bit); use `min16float`/`half` only where precision and range are verified safe. Perform lighting in linear color space, not sRGB.
 - **Matrix order**: Be explicit about row-major vs. column-major conventions and match `mul(vector, matrix)` vs. `mul(matrix, vector)` consistently across the codebase.
 - **Initialization**: Zero-initialize output structs before assigning fields (`PSOutput output = (PSOutput)0;`).
+- **Single-line comment paragraphs**: Keep each paragraph inside doc/comment blocks (`/* ... */`, `//`) on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) for cleaner diffs.
 
 ## Gotchas
 

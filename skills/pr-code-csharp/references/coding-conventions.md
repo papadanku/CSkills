@@ -51,4 +51,5 @@ public void ProcessFile(string filePath)
 ## Comment Discipline
 
 - Place triple-slash (`///`) XML doc comments directly above `public` and `internal` types, non-trivial methods, and constructors using `<summary>`, `<param name="...">`, `<returns>`, `<exception cref="...">`, and `<remarks>` where helpful. Omit redundant summaries on self-explanatory properties.
+- Keep each paragraph inside XML doc comments and comment blocks on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) for cleaner diffs.
 - Use inline comments (`//`) only to explain *why* non-obvious decisions, invariants, or workarounds exist — never *what* the syntax does.

@@ -40,6 +40,10 @@ Debug, author, and optimize ReShadeFX (`.fx` and `.fxh`) shaders inside the CSha
 2. Apply recommendations from [the ReShadeFX optimization guide](references/optimization-tips.md).
 3. Present a concise side-by-side comparison of the original and optimized code.
 
+## Comment Formatting
+
+- **Single-line comment paragraphs**: Keep each paragraph inside doc/comment blocks (`/* ... */`, `//`) on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) for cleaner diffs.
+
 ## Gotchas
 
 - Always verify whether UV coordinates are normalized `[0, 1]` or NDC `[-1, 1]` before scaling or offsetting.

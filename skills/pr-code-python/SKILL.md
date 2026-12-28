@@ -25,7 +25,7 @@ All reference guides live one level deep in `references/`:
 ## Code Style
 
 - **No code golfing**: Avoid compressed one-liners, deeply nested comprehensions, chained ternaries, or single-line `if`/`for` statements.
-- **Indentation & line limits**: Use **4 spaces per indentation level** (never tabs). Target a **79-character** line limit for code (or project-configured formatter limit) and **72 characters** for docstrings/comments. Wrap long expressions inside parentheses `()`, brackets `[]`, or braces `{}` instead of backslashes.
+- **Indentation & line limits**: Use **4 spaces per indentation level** (never tabs). Target a **79-character** line limit for code (or project-configured formatter limit) (no hard-wrap limit for single-line docstring/comment paragraphs). Wrap long expressions inside parentheses `()`, brackets `[]`, or braces `{}` instead of backslashes.
 - **Naming**: Use `PascalCase` for classes, `snake_case` for functions, methods, variables, and modules, and `UPPER_SNAKE_CASE` for module-level constants. Prefer descriptive names (`remaining_retry_count`, `target_file_path`) over single-letter or cryptic abbreviations.
 - **Imports**: Place imports at the top of the file on separate lines, grouped as standard library, third-party, and local imports with no wildcard imports (`from module import *`).
 
@@ -36,6 +36,7 @@ All reference guides live one level deep in `references/`:
 - **Conditional type rules**:
     - **Typed signatures (modern Python 3 with inline type annotations)**: Use `:param <name>:`, `:returns:`, and `:raises <Exception>:`. **Omit** `:type <name>:` and `:rtype:` so types are not duplicated.
     - **Untyped signatures (Python 2.7, legacy code, or unannotated functions)**: Include `:type <name>:` and `:rtype:` alongside `:param <name>:` and `:returns:` (and `:raises <Exception>:` where applicable).
+- **Single-line paragraphs**: Keep each paragraph inside docstrings and comment blocks on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) to keep git diffs clean.
 - **Disallowed formats**: Do **not** use Google-style (`Args:` / `Returns:`), NumPy-style (`Parameters` / `----------`), or inline `#` comments for API documentation. Reserve `#` strictly for non-obvious inline implementation notes.
 
 ## Key Patterns & Defaults

@@ -41,7 +41,7 @@ All code-snippet reference guides live one level deep in `references/`:
 ## Code Style & Readability Rules
 
 - **No code golfing**: Prefer clear, direct code over clever templates, dense lambdas, or opaque `auto` deduction.
-- **Indentation & layout**: Use **4 spaces per indentation level** (no tabs), an **80-character line limit**, spaces around control-flow keywords and binary operators, and pointer/reference qualifiers attached to the type (`char* c`, `const std::string& str`).
+- **Indentation & layout**: Use **4 spaces per indentation level** (no tabs), an **80-character line limit** for code (no hard-wrap limit for single-line comment/docstring paragraphs), spaces around control-flow keywords and binary operators, and pointer/reference qualifiers attached to the type (`char* c`, `const std::string& str`).
 - **Naming conventions**:
     - **Types & concepts**: `PascalCase` (`MyExcitingClass`, `UrlTableProperties`).
     - **Functions**: `PascalCase` (`AddTableEntry()`), with `snake_case` allowed for simple accessors/mutators (`count()`, `set_count()`).
@@ -55,6 +55,7 @@ All code-snippet reference guides live one level deep in `references/`:
 ## API Documentation (Doxygen)
 
 - **Required standard**: Document declarations in header (`.h`/`.hpp`) files and standalone source definitions with **Doxygen-style comments** (`/** ... */` or `///`).
+- **Single-line paragraphs**: Keep each paragraph inside Doxygen comments and comment blocks on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) for cleaner diffs.
 - **Required Doxygen tags**:
     - `@brief` — concise one-line summary of the class, function, member, or constant.
     - `@param` — description of each parameter.
@@ -73,7 +74,7 @@ All code-snippet reference guides live one level deep in `references/`:
 1. Verify every header is self-contained with include guards and clean `#include` ordering.
 2. Check ownership, lifetime, signed/unsigned comparisons, and `const` thread-safety.
 3. Confirm Doxygen-style comments (`/** ... */` or `///` with `@brief`, `@param`, `@return`, `@throws`/`@exception`, `@note`) are placed directly above declarations in headers or standalone definitions.
-4. Confirm **4-space indentation**, 80-character line limits, and naming conventions against `## Directory`.
+4. Confirm **4-space indentation**, 80-character code line limits (with single-line comment paragraphs), and naming conventions against `## Directory`.
 
 ## Gotchas
 

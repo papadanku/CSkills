@@ -31,6 +31,7 @@ All reference guides live one level deep in `references/`:
 ## API Documentation (Lean XML Doc Comments)
 
 - **Required standard**: Place **triple-slash (`///`) XML documentation comments** directly above `public` and `internal` types, non-trivial methods, and constructors. Omit redundant summaries on self-explanatory properties.
+- **Single-line paragraphs**: Keep each paragraph inside XML doc comments and comment blocks on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) for cleaner diffs.
 - **Required XML tags**:
     - `<summary>` — concise contract summary for every documented symbol.
     - `<param name="...">` — description of every parameter.

@@ -49,5 +49,6 @@ import realityzones as rzones
 
 - **Lean reST / Sphinx Docstrings (Untyped Python 2.7):** Document public modules, classes, methods, and non-trivial functions with reST field lists including `:param <name>:`, `:type <name>:`, `:returns:`, `:rtype:`, and `:raises <Exception>:` since Python 2.7 lacks inline type annotations. Skip redundant docstrings on trivial getters/setters or self-explanatory one-line helpers.
 - **Delimiter Placement & Spacing:** Place opening and closing `"""` on their own lines (even for single-line summaries) with a blank line after the closing `"""` before the code body.
+- **Single-Line Paragraphs:** Keep each paragraph inside docstrings and comment blocks on a single line (no mid-sentence newlines; separate multiple paragraphs with a blank line) for cleaner diffs.
 - **No Alternative API Formats:** Do not use Google-style, NumPy-style, or inline `#` comments for API documentation. Reserve `#` strictly for explaining non-obvious engine interactions or timing workarounds.
 - **Import Grouping:** Keep module headers clean and imports grouped logically per PEP-8: standard library first, then external/engine modules (`bf2`, `host`), followed by internal PR modules (`reality*`).
