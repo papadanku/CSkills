@@ -69,3 +69,10 @@ All code-snippet reference guides live one level deep in `references/`:
 - The upstream Google C++ Style Guide snippets in `references/` use 2-space indentation; always emit **4 spaces** in generated or edited code.
 - Preserve local repository consistency when editing existing code that deviates from strict Google style (for example, MSVC/Win32/COM interop or `.cpp` extensions).
 - Never introduce `using namespace` in headers or assume RTTI/exceptions are enabled without checking the project build config.
+
+## Project Reality: BF2 Scope
+
+When working in the Project Reality BF2 workspace (engine tools, plugins, native extensions, performance-critical systems):
+
+- Follow the same C++20 and Google C++ Style Guide conventions (4-space indentation) and reference files above.
+- Prioritize lifetime safety, ownership clarity, ABI/engine-boundary stability, and zero-overhead abstractions for native extensions.

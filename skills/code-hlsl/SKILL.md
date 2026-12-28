@@ -1,6 +1,6 @@
 ---
 name: code-hlsl
-description: Expert assistant for general HLSL shader development across Direct3D (SM3.0 through SM6.x). Use when debugging HLSL bugs, writing vertex/pixel/compute shaders, refactoring `.hlsl`/`.hlsli`/`.fx`/`.fxh` files, or optimizing GPU performance and register pressure.
+description: HLSL shader assistant for Direct3D (SM3.0–SM6.x) and Project Reality BF2 RealityShaders (.fx/.fxh/.mfx, D3D9/SM3.0). Use when debugging, authoring, or optimizing vertex, pixel, or compute shaders.
 ---
 
 # HLSL Expert Assistant (`code-hlsl`)
@@ -45,3 +45,11 @@ All reference guides live one level deep in `references/`:
 - Calling `Sample()`, `ddx()`, or `ddy()` inside non-uniform dynamic branches or variable-length loops causes undefined derivatives or compiler failures; use `SampleGrad()` or `SampleLevel()` instead.
 - Constant buffer members cannot straddle 16-byte (`float4`) boundaries — a misaligned `float3` + `float2` silently shifts layout compared to the CPU struct.
 - Negative bases in `pow(x, y)` or zero-length vectors in `normalize(v)` produce `NaN` that spreads across bloom, temporal AA, and post-processing passes; guard with `max(x, 0.0)` and `max(dot(v, v), 1e-6)`.
+
+## Project Reality: BF2 (RealityShaders / D3D9 SM3.0)
+
+When editing `.fx`, `.fxh`, or `.mfx` files in RealityShaders (`vs_3_0` / `ps_3_0`, Refractor 2), reuse `RealityGraphics.fxh`, `Shared/*.fxh`, and `RaCommon.fxh`, respect `SettingsDefines.fxh` toggles (`PR_LOG_DEPTH`, `PR_LINEARLIGHTING`, `PR_TONEMAPPING`, `PR_PARALLAX`, `PR_BICUBIC_LIGHTMAPPING`, `PR_HASHED_ALPHA`, `PR_ALPHA2MASK`, `PR_IS_REVERSED_Z`), and load:
+
+- [PR:BF2 shader conventions](./references/pr-conventions.md): Casing, struct prefixes, dual-include guards, sampler macros, and `.mfx` permutation rules.
+- [PR:BF2 shader bug patterns](./references/pr-bug-patterns.md): D3D9 SM3.0 bugs, vertex unpacking, log depth, linear/sRGB, and TIS thermal issues.
+- [PR:BF2 shader optimization guide](./references/pr-optimization-guide.md): Interpolators, `tex2Dgrad` in loops, bicubic lightmaps, and register pressure.

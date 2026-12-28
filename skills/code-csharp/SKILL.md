@@ -1,6 +1,6 @@
 ---
 name: code-csharp
-description: Expert assistant for general C# development following Microsoft C# coding conventions with 4-space indentation and Allman braces. Use when debugging, drafting, documenting, consulting, refactoring, or writing C# applications, libraries, tools, or scripts.
+description: C# assistant (Microsoft conventions, 4-space indent, Allman braces) for general .NET apps/tools and Project Reality BF2 CS-Script (.csx) build scripts. Use when writing, debugging, or refactoring C# or .csx code.
 ---
 
 # C# Expert Assistant (`code-csharp`)
@@ -46,3 +46,12 @@ All reference guides live one level deep in `references/`:
 - Blocking on async calls with `.Result` or `.Wait()` causes deadlocks in UI and synchronization-context hosts; propagate `async`/`await` instead.
 - Relative file paths break across working directories; resolve relative paths explicitly against `AppContext.BaseDirectory` or a configured root using `Path.Combine`.
 - Empty `catch` blocks hide real failures; catch specific exception types and log or rethrow with context (`throw;`, not `throw ex;`).
+
+## Project Reality: BF2 (`.csx` Build Scripts)
+
+When working on Project Reality BF2 CS-Script (`.csx`) build automation, asset validation, or map generation scripts, load these project-specific references instead of the general defaults:
+
+- [PR:BF2 Microsoft C# style guide](./references/pr-microsoft-csharp-style-guide.md)
+- [PR:BF2 coding conventions](./references/pr-coding-conventions.md)
+- [PR:BF2 `.csx` patterns and boilerplates](./references/pr-patterns.md): Includes `ScriptUI`, `ScriptProgress`, and `ScriptResult`.
+- [PR:BF2 API reference](./references/pr-api-reference.md): `Reality.BF2`, `Reality.Utils`, `Common/*.csx`, and UI/progress helpers.

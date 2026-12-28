@@ -13,25 +13,18 @@ CSkills is a repository of specialized skills designed to extend the capabilitie
 
 The **Skills** directory contains expert instructions and automation tools for diverse technical domains:
 
-- **code-cpp**: General C++20 assistant following the Google C++ Style Guide with 4-space indentation.
-- **code-csharp**: General C# assistant following Microsoft C# coding conventions with 4-space indentation and Allman braces.
-- **code-hlsl**: General HLSL shader assistant across Direct3D (SM3.0 through SM6.x) with 4-space indentation.
-- **code-html-css**: General HTML, CSS, and vanilla JavaScript assistant following Google's HTML/CSS style guide with 4-space indentation.
-- **code-python**: General Python 3 assistant following PEP 8 with 4-space indentation.
+- **code-cpp**: C++20 assistant following the Google C++ Style Guide (4-space indentation), with chunked code-snippet references for general and Project Reality: BF2 native/engine development.
+- **code-csharp**: C# assistant (Microsoft conventions, 4-space indentation, Allman braces) for general .NET applications/tools and Project Reality: BF2 CS-Script (`.csx`) build automation.
+- **code-hlsl**: HLSL shader assistant covering Direct3D SM3.0–SM6.x and Project Reality: BF2 RealityShaders (`.fx`, `.fxh`, `.mfx`, Direct3D 9 / SM3.0).
+- **code-python**: Python assistant (PEP 8, 4-space indentation) covering Python 3 scripts/CLIs/tests and Project Reality: BF2 Python 2.7.18 game logic in `mods/pr_repo/python`.
 - **files-chunk-md-references**: Chunks large Markdown files into smaller, focused, kebab-case reference files one level deep for Agent Skills.
 - **git-summarize-diff**: Summarizes staged changes concisely using the Conventional Commits format or objective plain English.
-- **prbf2-code-cpp**: Assistant for debugging, drafting, documenting, refactoring, and writing C++20 code for Project Reality: BF2.
-- **prbf2-code-csharp**: Assistant for finding bugs, generating, and optimizing CS-Script (.csx) build scripts in Project Reality BF2.
-- **prbf2-code-python**: Assistant for debugging, generating, and optimizing Python 2.7.18 game logic for Project Reality: BF2.
-- **prbf2-code-scripts**: Assistant for processing, generating, editing, analyzing, and debugging .ai, .con, .tweak, and .inc modding scripts in Project Reality: BF2.
-- **prbf2-code-shaders**: Expert HLSL assistant for finding bugs, generating, and optimizing shaders for RealityShaders in Project Reality: BF2.
-- **prbf2-code-webapp**: Expert assistant for web development tasks in Project Reality: BF2.
-- **prbf2-draft-announcement**: Assistant for drafting release announcements, update highlights, and community news posts for Project Reality: BF2.
-- **prbf2-draft-changelog**: Assistant for compiling structured, versioned release and hotfix changelogs for Project Reality: BF2.
-- **prbf2-draft-update**: Assistant for drafting technical Developer Blogs and behind-the-scenes development updates for Project Reality: BF2.
-- **prbf2-manage-brand**: Assistant for managing branding assets and configurations in Project Reality: BF2.
+- **pr-code-scripts**: Project Reality: BF2 modding reference and script suite for `.con`, `.tweak`, `.inc`, and `.ai` files, including ObjectTemplate/Vars.set docs, AI/co-op guides, CTD troubleshooting, and Python audit/conversion scripts.
+- **pr-draft-post**: Project Reality: BF2 phpBB BBCode forum post drafter with shared syntax reference and templates for release announcements, update highlights, versioned changelogs/hotfixes, and Developer Blogs.
+- **pr-webdev-and-branding**: HTML, CSS, and vanilla JavaScript assistant (Google style, 4-space indentation) paired with Project Reality web development and cross-platform brand compliance guidelines.
+- **repo-tooling**: Maintainer utilities for chunking large Markdown reference guides one level deep and summarizing staged git diffs.
 - **reshade-code-fx**: Expert ReShadeFX (HLSL) assistant for finding bugs, generating shader code, and suggesting optimized revisions.
-- **sphinx-code-rst**: Multi-tool for reStructuredText (RST) and Sphinx documentation management and generation.
+- **sphinx-code-rst**: reStructuredText (RST) syntax, Sphinx documentation structure, directives, and language domain reference.
 - **youtube-create-project**: Facilitates the creation and management of YouTube video projects, including scripts and assets.
 
 ## Installation Instructions - Plugin

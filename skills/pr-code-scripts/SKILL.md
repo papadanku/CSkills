@@ -1,9 +1,9 @@
 ---
-name: prbf2-code-scripts
-description: Comprehensive Project Reality (BF2) modding reference and script engineering suite. Combines the full RealityDocs reference catalog (AI code, CON script grammar, command-line options, console commands, ObjectTemplate properties, Vars.set variables, and asset guidelines) with workflows and tools for authoring, editing, auditing, converting, and debugging .con, .tweak, .inc, and .ai scripts. Use whenever working with BF2 or PR ObjectTemplate configs, static buildings, destructibles, terrain, vehicles, command posts, deployables, soldiers, kits, weapons, HUD/menus, materials, console commands, or AI/co-op bots.
+name: pr-code-scripts
+description: Project Reality BF2 modding reference and script suite for .con, .tweak, .inc, and .ai files. Includes ObjectTemplate/Vars.set docs, AI/co-op guides, CTD debugging, and Python audit/conversion scripts.
 ---
 
-# prbf2-code-scripts
+# pr-code-scripts
 
 Author, edit, audit, convert, and debug Project Reality (Refractor 2 / BF2 engine) `.con`, `.tweak`, `.inc`, and `.ai` scripts using the bundled references, domain guides, templates, and Python utilities.
 

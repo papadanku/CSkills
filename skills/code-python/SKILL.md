@@ -1,6 +1,6 @@
 ---
 name: code-python
-description: Expert assistant for general Python 3 development following PEP 8 with 4-space indentation. Use when debugging, drafting, documenting, consulting, refactoring, or writing Python scripts, libraries, CLIs, automation, or tests.
+description: Python assistant (PEP 8, 4-space indent) covering Python 3 scripts/CLIs/tests and Project Reality BF2 Python 2.7.18 game logic in mods/pr_repo/python. Use when writing, debugging, or testing Python code.
 ---
 
 # Python Expert Assistant (`code-python`)
@@ -46,3 +46,13 @@ All reference guides live one level deep in `references/`:
 - Mutable default arguments (`def add_item(item, items=[]):`) share state across calls; default to `None` and initialize inside the function body.
 - Always pass `encoding="utf-8"` explicitly when opening text files so behavior stays consistent across Windows and Linux.
 - Check existing repository conventions (such as `pyproject.toml`, `ruff`, `black`, or `pytest` config) before reformatting unrelated code.
+
+## Project Reality: BF2 (Python 2.7.18)
+
+When working in `mods/pr_repo/python` or on BF2 server/game logic (`host`, `bf2`, `_realitycore`), switch to **Python 2.7.18** semantics and load:
+
+- [PR:BF2 PEP-8 style guide](./references/pr-pep8-style-guide.md)
+- [PR:BF2 coding standards](./references/pr-coding-standards.md)
+- [PR:BF2 architectural patterns](./references/pr-common-patterns.md): Event callbacks, timers, and feature handlers.
+- [PR:BF2 debugging & memory safety playbook](./references/pr-debugging-playbook.md): Server hooks and Windows/Linux parity (`rmemory.isWindowsListen`).
+- [PR:BF2 unit testing & mocking guide](./references/pr-testing-guide.md): Mocking `host` and `bf2` engine modules.
