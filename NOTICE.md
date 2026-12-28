@@ -37,7 +37,8 @@ In accordance with Apache License 2.0 Section 4(b), the following modifications 
 1. **Prose Removal:** Removed all explanatory prose, commentary, and narrative style guide documentation. Only the code snippets, structural headings, standalone inline code tokens (e.g., `` `<!doctype html>` ``, `` `<meta charset="utf-8">` ``, `` `TODO` ``), and example-quality labels (`Good Code:` / `Bad Code:` / `Neutral Code:` for C++; `Recommended` / `Not recommended` comments for HTML/CSS) were retained.
 2. **HTML & Formatting Cleanup:** Stripped redundant HTML markup and metadata (such as table-of-contents blocks, `<a id="...">` anchors, inline header anchor attributes, and custom wrapper `<div>` tags), normalized Markdown headings, added language syntax-highlighting hints (`cpp`, `html`, `css`, `django`) to fenced code blocks, and cleaned up leading/extra blank lines and trailing whitespace.
 3. **Modular Splitting:** Split the unified guides into separate topic-focused reference files under `skills/pr-code-cpp/references/` and `skills/pr-webdev-and-branding/references/` for use by the skills.
-4. **No Substantive Code Alterations:** The underlying code examples themselves were preserved without changing their technical behavior or intent.
+4. **Doxygen Documentation Comments (C++):** Added and converted documentation comments in `skills/pr-code-cpp/references/cpp-comments.md`, `skills/pr-code-cpp/references/cpp-header-files.md`, and `skills/pr-code-cpp/references/cpp-classes-and-functions.md` to Doxygen-style comments (`/** ... */` and `///` using `@brief`, `@param`, `@tparam`, `@return`, `@throws`, and `@note`), and aligned those edited snippets to 4-space indentation.
+5. **No Substantive Code Alterations:** The underlying code examples themselves were preserved without changing their technical behavior or intent.
 
 ### License Compatibility Notice (BSD 3-Clause)
 
