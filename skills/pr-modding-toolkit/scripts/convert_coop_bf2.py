@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Generate a _bf2 one-man co-op vehicle variant from a multi-crew vehicle."""
+"""
+Generate a ``_bf2`` one-man co-op vehicle variant from a multi-crew vehicle.
+
+Supports ``--dry-run`` previewing, refuses to overwrite existing files unless
+``--force`` is supplied, and prints turret merge checkpoints for human review.
+"""
 
 from __future__ import annotations
 
@@ -39,7 +44,14 @@ CREATE_RB_PATTERN = re.compile(
 
 
 def repoint_relative_path(asset_value: str, original_folder: str) -> str:
-    """Repoint a local relative asset path back to ../<original_folder>/."""
+    """
+    Repoint a local relative asset path back to ``../<original_folder>/``.
+
+    :param asset_value: Original path string extracted from script text.
+    :param original_folder: Folder name of the source multi-crew vehicle.
+    :returns: Repointed relative path, or ``asset_value`` if already nested.
+    """
+
     normalized_value = asset_value.replace("\\", "/")
     if "/" not in normalized_value and not normalized_value.startswith(".."):
         return f"../{original_folder}/{normalized_value}"
@@ -50,7 +62,14 @@ def starts_with_any_prefix(
     lowercase_line: str,
     prefixes: tuple[str, ...],
 ) -> bool:
-    """Return True if lowercase_line begins with any prefix in prefixes."""
+    """
+    Check whether a lowercase line begins with any given prefix.
+
+    :param lowercase_line: Stripped script line converted to lowercase.
+    :param prefixes: Tuple of lowercase prefixes to match against.
+    :returns: ``True`` if any prefix matches, otherwise ``False``.
+    """
+
     for prefix in prefixes:
         if lowercase_line.startswith(prefix):
             return True
@@ -62,7 +81,15 @@ def convert_con_for_bf2(
     original_name: str,
     bf2_name: str,
 ) -> tuple[str, list[str]]:
-    """Transform vehicle .con into _bf2.con and collect turret names."""
+    """
+    Transform a vehicle ``.con`` script into ``_bf2.con``.
+
+    :param con_text: Raw contents of the source vehicle ``.con`` file.
+    :param original_name: Original primary ``PlayerControlObject`` name.
+    :param bf2_name: Target ``<original>_bf2`` template name.
+    :returns: Tuple of converted ``.con`` text and turret candidate names.
+    """
+
     output_lines: list[str] = []
     turret_candidates: list[str] = []
 
@@ -145,7 +172,16 @@ def convert_tweak_for_bf2(
     bf2_name: str,
     turret_candidates: list[str],
 ) -> str:
-    """Transform vehicle .tweak into _bf2.tweak with turret merge notes."""
+    """
+    Transform a vehicle ``.tweak`` script into ``_bf2.tweak``.
+
+    :param tweak_text: Raw contents of the source vehicle ``.tweak`` file.
+    :param original_name: Original primary ``PlayerControlObject`` name.
+    :param bf2_name: Target ``<original>_bf2`` template name.
+    :param turret_candidates: Sub-PCO or turret names needing manual review.
+    :returns: Converted ``.tweak`` text terminated by a newline.
+    """
+
     output_lines: list[str] = []
     replaced_root_template = False
 
@@ -195,7 +231,14 @@ def convert_tweak_for_bf2(
 
 
 def detect_root_pco_name(con_text: str, fallback_name: str) -> str:
-    """Find the first PlayerControlObject name in the .con file."""
+    """
+    Find the first ``PlayerControlObject`` name in a ``.con`` file.
+
+    :param con_text: Raw contents of the source vehicle ``.con`` file.
+    :param fallback_name: Default name when no ``PlayerControlObject`` exists.
+    :returns: Detected root PCO name or ``fallback_name``.
+    """
+
     for line in con_text.splitlines():
         create_match = CREATE_PCO_PATTERN.match(line.strip())
         if create_match is not None:
@@ -204,7 +247,12 @@ def detect_root_pco_name(con_text: str, fallback_name: str) -> str:
 
 
 def parse_arguments() -> argparse.Namespace:
-    """Parse CLI arguments for the co-op _bf2 vehicle converter."""
+    """
+    Parse command-line arguments for the co-op ``_bf2`` vehicle converter.
+
+    :returns: Parsed ``argparse.Namespace`` containing CLI options.
+    """
+
     parser = argparse.ArgumentParser(
         description=(
             "Convert a multi-crew vehicle .con/.tweak into a _bf2 "
@@ -238,21 +286,42 @@ def parse_arguments() -> argparse.Namespace:
         action="store_true",
         help="Print converted files without writing.",
     )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Allow overwriting existing destination files.",
+    )
     return parser.parse_args()
 
 
 def main() -> int:
-    """Entry point for generating a _bf2 one-man co-op vehicle variant."""
+    """
+    Run the co-op ``_bf2`` vehicle conversion CLI.
+
+    :returns: Exit code ``0`` on success, ``1`` on overwrite refusal, ``2`` on error.
+    """
+
     arguments = parse_arguments()
 
     if not arguments.con_file.is_file():
-        print(f"File not found: {arguments.con_file}", file=sys.stderr)
+        print(
+            f"Error: file not found: {arguments.con_file}",
+            file=sys.stderr,
+        )
         return 2
 
-    con_text = arguments.con_file.read_text(
-        encoding="utf-8",
-        errors="replace",
-    )
+    try:
+        con_text = arguments.con_file.read_text(
+            encoding="utf-8",
+            errors="replace",
+        )
+    except OSError as os_error:
+        print(
+            f"Error: cannot read {arguments.con_file}: {os_error}",
+            file=sys.stderr,
+        )
+        return 2
+
     original_name = detect_root_pco_name(con_text, arguments.con_file.stem)
     bf2_name = f"{original_name}_bf2"
 
@@ -269,10 +338,17 @@ def main() -> int:
 
     new_tweak_text: str | None = None
     if tweak_path.is_file():
-        original_tweak_text = tweak_path.read_text(
-            encoding="utf-8",
-            errors="replace",
-        )
+        try:
+            original_tweak_text = tweak_path.read_text(
+                encoding="utf-8",
+                errors="replace",
+            )
+        except OSError as os_error:
+            print(
+                f"Error: cannot read {tweak_path}: {os_error}",
+                file=sys.stderr,
+            )
+            return 2
         new_tweak_text = convert_tweak_for_bf2(
             tweak_text=original_tweak_text,
             original_name=original_name,
@@ -297,6 +373,19 @@ def main() -> int:
             print(f"=== {output_tweak_path} ===\n{new_tweak_text}")
         return 0
 
+    candidates = [output_con_path]
+    if new_tweak_text is not None:
+        candidates.append(output_tweak_path)
+    existing_paths = [path for path in candidates if path.exists()]
+    if existing_paths and not arguments.force:
+        for existing_path in existing_paths:
+            print(
+                f"Refusing to overwrite existing file: {existing_path}. "
+                "Re-run with --force after human review.",
+                file=sys.stderr,
+            )
+        return 1
+
     output_directory.mkdir(parents=True, exist_ok=True)
     output_con_path.write_text(new_con_text, encoding="utf-8")
     print(f"Wrote {output_con_path}")
@@ -308,10 +397,14 @@ def main() -> int:
     if detected_turrets:
         turret_list = ", ".join(detected_turrets)
         print(
-            "Turret/sub-PCO candidates detected for driver merge: "
+            "Human review required — turret/sub-PCO candidates detected: "
             f"{turret_list}"
         )
 
+    print(
+        "Next step: check weapon fire bindings, AI template links, and "
+        "run audit_scripts.py."
+    )
     return 0
 
 

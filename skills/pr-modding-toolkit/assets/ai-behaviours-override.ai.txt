@@ -1,0 +1,24 @@
+rem *** PR:BF2 AI Behaviour Modifier Template ***
+rem Lower numeric value = higher priority / examined more frequently.
+
+aiSettings.createBehaviourModifiers pr_ai_example_weights
+aiSettings.setBehaviourModifier Avoid 27.0
+aiSettings.setBehaviourModifier MoveTo 11.0
+aiSettings.setBehaviourModifier Idle 0.001
+aiSettings.setBehaviourModifier Fire 23.0
+aiSettings.setBehaviourModifier Special 17.0
+aiSettings.setBehaviourModifier TakeCover 5.0
+aiSettings.setBehaviourModifier Change 25.0
+aiSettings.setBehaviourModifier Revive 19.0
+aiSettings.setBehaviourModifier c4 21.0
+aiSettings.setBehaviourModifier Special2 15.0
+aiSettings.setBehaviourModifier Special3 13.0
+aiSettings.setBehaviourModifier Random 9.0
+aiSettings.setBehaviourModifier Triggerable 7.0
+
+rem *** Bot Defaults (override menu settings when uncommented) ***
+rem aiSettings.overrideMenuSettings 1
+rem aiSettings.setMaxNBots 96
+rem aiSettings.maxBotsIncludeHumans 0
+rem aiSettings.setBotSkill 0.9
+rem aiSettings.setInformationGridDimension 48

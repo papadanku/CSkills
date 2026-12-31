@@ -1,0 +1,42 @@
+ObjectTemplate.active pr_kit_example
+var v_exists
+ObjectTemplate.active -> v_exists
+if v_exists != "NoObjectTemplate"
+    return
+endIf
+
+ObjectTemplate.create Kit pr_kit_example
+ObjectTemplate.saveInSeparateFile 1
+ObjectTemplate.networkableInfo KitInfo
+ObjectTemplate.kitType Assault
+ObjectTemplate.aiTemplate pr_kit_example_ai
+ObjectTemplate.hasCollisionPhysics 1
+ObjectTemplate.setCollisionMesh kitcol
+ObjectTemplate.abilityRestoreRate 0.15
+ObjectTemplate.abilityInVehicleRadius 0
+ObjectTemplate.abilityInVehicleStrength 0.1
+ObjectTemplate.abilityInVehicleMaterial 73
+ObjectTemplate.cullRadiusScale 100000
+ObjectTemplate.timeToLiveAfterDeath 300
+
+rem -------------------------------------
+ObjectTemplate.addTemplate pr_rifle_example
+ObjectTemplate.addTemplate unarmed_melee
+ObjectTemplate.addTemplate surrender
+rem -------------------------------------
+
+ObjectTemplate.createComponent Ability
+
+ObjectTemplate.createComponent AbilityHud
+ObjectTemplate.abilityHud.ammoSound S_Resupply
+ObjectTemplate.abilityHud.healingSound S_Heal
+ObjectTemplate.abilityHud.repairingSound S_Repair
+
+ObjectTemplate.createComponent VehicleHud
+ObjectTemplate.vehicleHud.hudName         "HUD_TEXT_MENU_SPAWN_KIT_EXAMPLE"
+ObjectTemplate.vehicleHud.miniMapIcon     "Ingame\Kits\Icons\kit_Rifleman_outline.tga"
+ObjectTemplate.vehicleHud.vehicleIcon     "Ingame\Kits\Icons\kit_Rifleman.tga"
+ObjectTemplate.vehicleHud.spottedIcon     "Ingame\GeneralIcons\empty.tga"
+ObjectTemplate.vehicleHud.pantingSound    S_SprintBreath
+ObjectTemplate.vehicleHud.injurySound     S_Injury
+ObjectTemplate.vehicleHud.vehicleType     7

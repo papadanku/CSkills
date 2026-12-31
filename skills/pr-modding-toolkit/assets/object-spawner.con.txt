@@ -1,0 +1,14 @@
+rem *** ObjectSpawner Template (Level GamePlayObjects.con) ***
+ObjectTemplate.create ObjectSpawner pr_spawner_example
+ObjectTemplate.activeSafe ObjectSpawner pr_spawner_example
+ObjectTemplate.modifiedByUser "pr_modding_toolkit"
+ObjectTemplate.isNotSaveable 1
+ObjectTemplate.hasMobilePhysics 0
+ObjectTemplate.setObjectTemplate 1 pr_vehicle_example
+ObjectTemplate.setObjectTemplate 2 pr_vehicle_example
+ObjectTemplate.minSpawnDelay 180
+ObjectTemplate.maxSpawnDelay 180
+ObjectTemplate.TimeToLive 120
+ObjectTemplate.Distance 40
+ObjectTemplate.damageWhenLost 10
+ObjectTemplate.maxNrOfObjectSpawned 1

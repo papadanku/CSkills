@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Trace ObjectTemplate hierarchy and include/run execution chains."""
+"""
+Trace ``ObjectTemplate`` hierarchies and ``include``/``run`` execution chains.
+
+Follows relative paths and optional ``--mod-root`` lookups, reporting
+unresolved targets so agents and humans can catch broken references quickly.
+"""
 
 from __future__ import annotations
 
@@ -43,7 +48,9 @@ RUN_DIRECTIVE_PATTERN = re.compile(
 
 @dataclass
 class TemplateNode:
-    """Represents a traced ObjectTemplate and its properties/children."""
+    """
+    Represents a traced ``ObjectTemplate`` and its components/children.
+    """
 
     name: str
     template_class: str = "Unknown"
@@ -55,7 +62,9 @@ class TemplateNode:
 
 @dataclass
 class ExecutionStep:
-    """Represents an include or run directive encountered during tracing."""
+    """
+    Represents an ``include`` or ``run`` directive encountered while tracing.
+    """
 
     directive: str
     target: str
@@ -70,7 +79,15 @@ def resolve_script_path(
     current_file: Path,
     mod_root: Path | None,
 ) -> Path | None:
-    """Resolve an include/run path relative to current_file or mod_root."""
+    """
+    Resolve an ``include`` or ``run`` path relative to caller or mod root.
+
+    :param target_path_str: Raw target path token from the directive.
+    :param current_file: Script file containing the directive.
+    :param mod_root: Optional root directory of the unpacked mod repository.
+    :returns: Resolved ``Path`` if found on disk, otherwise ``None``.
+    """
+
     relative_path = Path(target_path_str.replace("\\", "/"))
     candidate_paths = [current_file.parent / relative_path]
 
@@ -94,16 +111,29 @@ def trace_script_file(
     execution_steps: list[ExecutionStep],
     visited_paths: set[Path],
 ) -> None:
-    """Recursively trace a PR:BF2 script file and follow include/run."""
+    """
+    Recursively trace a PR:BF2 script file and follow ``include``/``run``.
+
+    :param script_path: Path to the script file to inspect.
+    :param mod_root: Optional root directory for resolving cross-folder paths.
+    :param templates: Mapping accumulating discovered ``TemplateNode`` records.
+    :param execution_steps: List accumulating ``ExecutionStep`` records.
+    :param visited_paths: Set of already visited resolved file paths.
+    """
+
     resolved_path = script_path.resolve()
     if resolved_path in visited_paths:
         return
     visited_paths.add(resolved_path)
 
-    file_lines = script_path.read_text(
-        encoding="utf-8",
-        errors="replace",
-    ).splitlines()
+    try:
+        file_lines = script_path.read_text(
+            encoding="utf-8",
+            errors="replace",
+        ).splitlines()
+    except OSError:
+        return
+
     in_block_comment = False
     active_template_key: str | None = None
 
@@ -255,7 +285,12 @@ def trace_script_file(
 
 
 def parse_arguments() -> argparse.Namespace:
-    """Parse CLI arguments for the PR:BF2 template tracer."""
+    """
+    Parse command-line arguments for the PR:BF2 template tracer.
+
+    :returns: Parsed ``argparse.Namespace`` containing CLI options.
+    """
+
     parser = argparse.ArgumentParser(
         description=(
             "Trace ObjectTemplate hierarchy and include/run chains in "
@@ -272,24 +307,30 @@ def parse_arguments() -> argparse.Namespace:
         type=Path,
         default=None,
         help=(
-            "Optional extracted mod root for resolving include/run paths."
+            "Optional unpacked mod root (for example mods/pr_repo) for "
+            "resolving include/run paths."
         ),
     )
     parser.add_argument(
         "--json",
         action="store_true",
-        help="Emit JSON output.",
+        help="Emit structured JSON output for agent consumption.",
     )
     return parser.parse_args()
 
 
 def main() -> int:
-    """Entry point for tracing ObjectTemplate hierarchies."""
+    """
+    Run the PR:BF2 template hierarchy tracer CLI.
+
+    :returns: Exit code ``0`` on success or ``2`` if the entry file is missing.
+    """
+
     arguments = parse_arguments()
 
     if not arguments.entry_file.is_file():
         print(
-            f"File not found: {arguments.entry_file}",
+            f"Error: file not found: {arguments.entry_file}",
             file=sys.stderr,
         )
         return 2
@@ -304,6 +345,10 @@ def main() -> int:
         visited_paths=set(),
     )
 
+    unresolved_count = sum(
+        1 for step in execution_steps if not step.resolved
+    )
+
     if arguments.json:
         serialized_templates = {
             template_key: asdict(template_node)
@@ -312,6 +357,7 @@ def main() -> int:
         serialized_steps = [asdict(step) for step in execution_steps]
         payload = {
             "entry": str(arguments.entry_file),
+            "unresolved_count": unresolved_count,
             "execution_chain": serialized_steps,
             "templates": serialized_templates,
         }
@@ -342,6 +388,12 @@ def main() -> int:
             children_list = ", ".join(template_node.children)
             print(f"      children:   {children_list}")
         print(f"      properties: {len(template_node.properties)}")
+
+    if unresolved_count > 0:
+        print(
+            f"\nNote: {unresolved_count} include/run target(s) could not be "
+            "resolved. Pass --mod-root if targets live elsewhere."
+        )
 
     return 0
 

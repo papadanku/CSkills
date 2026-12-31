@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Scaffold PR:BF2 .con, .tweak, .inc, and .ai files from assets/."""
+"""
+Scaffold PR:BF2 .con, .tweak, .inc, and .ai files from ``assets/``.
+
+Supports ``--dry-run`` previewing and refuses to overwrite existing files
+unless ``--force`` is explicitly supplied (safe for agent + human review).
+"""
 
 from __future__ import annotations
 
@@ -24,6 +29,12 @@ TEMPLATE_MAPPINGS: dict[str, list[tuple[str, str]]] = {
         ("weapon-template.con.txt", "{name}.con"),
         ("weapon-template.tweak.txt", "{name}.tweak"),
     ],
+    "kit": [
+        ("kit-template.tweak.txt", "{name}.tweak"),
+    ],
+    "spawner": [
+        ("object-spawner.con.txt", "{name}.con"),
+    ],
     "animation1p": [
         ("animationsystem1p.inc.txt", "animationsystem1p.inc"),
     ],
@@ -32,6 +43,9 @@ TEMPLATE_MAPPINGS: dict[str, list[tuple[str, str]]] = {
     ],
     "ai": [
         ("weapon-and-vehicle.ai.txt", "{name}.ai"),
+    ],
+    "ai-behaviours": [
+        ("ai-behaviours-override.ai.txt", "{name}.ai"),
     ],
 }
 
@@ -43,7 +57,17 @@ def render_template_content(
     gui_index: int | None,
     ai_template_name: str | None,
 ) -> str:
-    """Substitute example identifiers in a bundled asset template."""
+    """
+    Substitute example identifiers in a bundled asset template.
+
+    :param raw_content: Unmodified template text loaded from ``assets/``.
+    :param template_kind: Template category key from ``TEMPLATE_MAPPINGS``.
+    :param template_name: Primary object or script identifier to inject.
+    :param gui_index: Optional HUD ``GuiIndex`` replacement value.
+    :param ai_template_name: Optional ``aiTemplate`` replacement identifier.
+    :returns: Rendered script content ready to preview or write.
+    """
+
     rendered_text = raw_content
 
     if template_kind == "static":
@@ -75,6 +99,21 @@ def render_template_content(
                 f"{template_name}_ai",
                 ai_template_name,
             )
+    elif template_kind == "kit":
+        rendered_text = rendered_text.replace(
+            "pr_kit_example",
+            template_name,
+        )
+        if ai_template_name is not None:
+            rendered_text = rendered_text.replace(
+                f"{template_name}_ai",
+                ai_template_name,
+            )
+    elif template_kind == "spawner":
+        rendered_text = rendered_text.replace(
+            "pr_spawner_example",
+            template_name,
+        )
     elif template_kind == "animation1p":
         rendered_text = rendered_text.replace(
             "pr_rifle_example",
@@ -98,6 +137,11 @@ def render_template_content(
             "pr_apc_example",
             template_name,
         )
+    elif template_kind == "ai-behaviours":
+        rendered_text = rendered_text.replace(
+            "pr_ai_example_weights",
+            f"{template_name}_weights",
+        )
 
     if gui_index is not None:
         rendered_text = rendered_text.replace("45100", str(gui_index))
@@ -110,7 +154,10 @@ def render_template_content(
 
 
 def print_available_templates() -> None:
-    """Print each template kind and its generated output filenames."""
+    """
+    Print each template kind and its generated output filenames.
+    """
+
     for template_kind, file_pairs in TEMPLATE_MAPPINGS.items():
         destination_names = [
             dest_pattern for _, dest_pattern in file_pairs
@@ -120,10 +167,16 @@ def print_available_templates() -> None:
 
 
 def parse_arguments() -> tuple[argparse.ArgumentParser, argparse.Namespace]:
-    """Build parser and parse CLI arguments for template scaffolding."""
+    """
+    Build parser and parse CLI arguments for template scaffolding.
+
+    :returns: Tuple of configured ``ArgumentParser`` and parsed arguments.
+    """
+
     parser = argparse.ArgumentParser(
         description=(
-            "Scaffold PR:BF2 scripts from bundled assets/ templates."
+            "Scaffold PR:BF2 scripts from bundled assets/ templates with "
+            "overwrite protection."
         )
     )
     parser.add_argument(
@@ -156,6 +209,16 @@ def parse_arguments() -> tuple[argparse.ArgumentParser, argparse.Namespace]:
         help="Override aiTemplate name.",
     )
     parser.add_argument(
+        "--dry-run",
+        action="store_true",
+        help="Preview rendered files without writing to disk.",
+    )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Allow overwriting existing destination files.",
+    )
+    parser.add_argument(
         "--list",
         action="store_true",
         help="List available template kinds and exit.",
@@ -164,7 +227,12 @@ def parse_arguments() -> tuple[argparse.ArgumentParser, argparse.Namespace]:
 
 
 def main() -> int:
-    """Entry point for scaffolding PR:BF2 script files."""
+    """
+    Run the PR:BF2 template scaffolding CLI.
+
+    :returns: Exit code ``0`` on success, ``1`` on overwrite refusal, ``2`` on error.
+    """
+
     parser, arguments = parse_arguments()
 
     if arguments.list:
@@ -176,22 +244,30 @@ def main() -> int:
             "Both `kind` and `name` are required unless --list is passed."
         )
 
-    arguments.out_dir.mkdir(parents=True, exist_ok=True)
+    planned_outputs: list[tuple[Path, str]] = []
     for source_filename, destination_pattern in TEMPLATE_MAPPINGS[
         arguments.kind
     ]:
         source_path = ASSETS_DIR / source_filename
         if not source_path.is_file():
             print(
-                f"Missing bundled asset: {source_path}",
+                f"Error: missing bundled asset: {source_path}",
                 file=sys.stderr,
             )
             return 2
 
-        raw_content = source_path.read_text(
-            encoding="utf-8",
-            errors="replace",
-        )
+        try:
+            raw_content = source_path.read_text(
+                encoding="utf-8",
+                errors="replace",
+            )
+        except OSError as os_error:
+            print(
+                f"Error: cannot read {source_path}: {os_error}",
+                file=sys.stderr,
+            )
+            return 2
+
         rendered_content = render_template_content(
             raw_content=raw_content,
             template_kind=arguments.kind,
@@ -201,9 +277,34 @@ def main() -> int:
         )
         destination_filename = destination_pattern.format(name=arguments.name)
         destination_path = arguments.out_dir / destination_filename
+        planned_outputs.append((destination_path, rendered_content))
+
+    if arguments.dry_run:
+        for destination_path, rendered_content in planned_outputs:
+            print(f"=== {destination_path} ===\n{rendered_content}")
+        return 0
+
+    existing_paths = [
+        path for path, _ in planned_outputs if path.exists()
+    ]
+    if existing_paths and not arguments.force:
+        for existing_path in existing_paths:
+            print(
+                f"Refusing to overwrite existing file: {existing_path}. "
+                "Re-run with --force after human review.",
+                file=sys.stderr,
+            )
+        return 1
+
+    arguments.out_dir.mkdir(parents=True, exist_ok=True)
+    for destination_path, rendered_content in planned_outputs:
         destination_path.write_text(rendered_content, encoding="utf-8")
         print(f"Wrote {destination_path}")
 
+    print(
+        "Next step: review placeholder names/paths and run audit_scripts.py "
+        "on the generated files."
+    )
     return 0
 
 

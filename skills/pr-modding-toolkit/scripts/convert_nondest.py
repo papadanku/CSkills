@@ -1,5 +1,10 @@
 #!/usr/bin/env python3
-"""Convert a destroyable PR:BF2 object into a _nondest SimpleObject variant."""
+"""
+Convert a destroyable PR:BF2 object into a ``_nondest`` SimpleObject variant.
+
+Supports ``--dry-run`` previewing and refuses to overwrite existing files
+unless ``--force`` is explicitly supplied.
+"""
 
 from __future__ import annotations
 
@@ -58,7 +63,14 @@ def starts_with_any_prefix(
     lowercase_line: str,
     prefixes: tuple[str, ...],
 ) -> bool:
-    """Return True if lowercase_line begins with any prefix in prefixes."""
+    """
+    Check whether a lowercase line begins with any given prefix.
+
+    :param lowercase_line: Stripped script line converted to lowercase.
+    :param prefixes: Tuple of lowercase prefixes to match against.
+    :returns: ``True`` if any prefix matches, otherwise ``False``.
+    """
+
     for prefix in prefixes:
         if lowercase_line.startswith(prefix):
             return True
@@ -70,7 +82,15 @@ def convert_con_text(
     original_name: str,
     new_name: str,
 ) -> str:
-    """Transform a .con file into a _nondest SimpleObject variant."""
+    """
+    Transform a ``.con`` script into a ``_nondest`` SimpleObject variant.
+
+    :param con_text: Raw contents of the source ``.con`` file.
+    :param original_name: Original primary template name.
+    :param new_name: Target ``<original>_nondest`` template name.
+    :returns: Converted ``.con`` text terminated by a newline.
+    """
+
     output_lines: list[str] = []
 
     for line in con_text.splitlines():
@@ -107,7 +127,14 @@ def convert_con_text(
 
 
 def convert_tweak_text(tweak_text: str, new_name: str) -> str:
-    """Transform a .tweak file by stripping destruction components."""
+    """
+    Transform a ``.tweak`` script by stripping destruction components.
+
+    :param tweak_text: Raw contents of the source ``.tweak`` file.
+    :param new_name: Target ``<original>_nondest`` template name.
+    :returns: Converted ``.tweak`` text terminated by a newline.
+    """
+
     output_lines: list[str] = []
     skip_component_block = False
 
@@ -156,7 +183,14 @@ def convert_tweak_text(tweak_text: str, new_name: str) -> str:
 
 
 def detect_template_name(con_text: str, fallback_name: str) -> str:
-    """Extract the primary ObjectTemplate name from .con text."""
+    """
+    Extract the primary ``ObjectTemplate`` name from ``.con`` text.
+
+    :param con_text: Raw contents of the source ``.con`` file.
+    :param fallback_name: Default name when no ``create`` directive is found.
+    :returns: Detected primary template name or ``fallback_name``.
+    """
+
     for line in con_text.splitlines():
         create_match = PRIMARY_CREATE_PATTERN.match(line)
         if create_match is not None:
@@ -165,7 +199,12 @@ def detect_template_name(con_text: str, fallback_name: str) -> str:
 
 
 def parse_arguments() -> argparse.Namespace:
-    """Parse CLI arguments for the _nondest converter."""
+    """
+    Parse command-line arguments for the ``_nondest`` converter.
+
+    :returns: Parsed ``argparse.Namespace`` containing CLI options.
+    """
+
     parser = argparse.ArgumentParser(
         description=(
             "Convert destroyable .con/.tweak scripts into _nondest "
@@ -197,21 +236,42 @@ def parse_arguments() -> argparse.Namespace:
         action="store_true",
         help="Print converted output without writing files.",
     )
+    parser.add_argument(
+        "--force",
+        action="store_true",
+        help="Allow overwriting existing destination files.",
+    )
     return parser.parse_args()
 
 
 def main() -> int:
-    """Entry point for converting destroyable objects to _nondest."""
+    """
+    Run the destroyable-to-``_nondest`` conversion CLI.
+
+    :returns: Exit code ``0`` on success, ``1`` on overwrite refusal, ``2`` on error.
+    """
+
     arguments = parse_arguments()
 
     if not arguments.con_file.is_file():
-        print(f"File not found: {arguments.con_file}", file=sys.stderr)
+        print(
+            f"Error: file not found: {arguments.con_file}",
+            file=sys.stderr,
+        )
         return 2
 
-    con_text = arguments.con_file.read_text(
-        encoding="utf-8",
-        errors="replace",
-    )
+    try:
+        con_text = arguments.con_file.read_text(
+            encoding="utf-8",
+            errors="replace",
+        )
+    except OSError as os_error:
+        print(
+            f"Error: cannot read {arguments.con_file}: {os_error}",
+            file=sys.stderr,
+        )
+        return 2
+
     original_name = detect_template_name(con_text, arguments.con_file.stem)
     new_name = f"{original_name}_nondest"
 
@@ -228,10 +288,17 @@ def main() -> int:
 
     new_tweak_text: str | None = None
     if tweak_path.is_file():
-        original_tweak_text = tweak_path.read_text(
-            encoding="utf-8",
-            errors="replace",
-        )
+        try:
+            original_tweak_text = tweak_path.read_text(
+                encoding="utf-8",
+                errors="replace",
+            )
+        except OSError as os_error:
+            print(
+                f"Error: cannot read {tweak_path}: {os_error}",
+                file=sys.stderr,
+            )
+            return 2
         new_tweak_text = convert_tweak_text(original_tweak_text, new_name)
 
     if arguments.out_dir is not None:
@@ -248,6 +315,21 @@ def main() -> int:
             print(f"=== {output_tweak_path} ===\n{new_tweak_text}")
         return 0
 
+    existing_paths = [
+        path
+        for path in (output_con_path, output_tweak_path)
+        if path.exists()
+        and (path == output_con_path or new_tweak_text is not None)
+    ]
+    if existing_paths and not arguments.force:
+        for existing_path in existing_paths:
+            print(
+                f"Refusing to overwrite existing file: {existing_path}. "
+                "Re-run with --force after human review.",
+                file=sys.stderr,
+            )
+        return 1
+
     output_directory.mkdir(parents=True, exist_ok=True)
     output_con_path.write_text(new_con_text, encoding="utf-8")
     print(f"Wrote {output_con_path}")
@@ -256,6 +338,10 @@ def main() -> int:
         output_tweak_path.write_text(new_tweak_text, encoding="utf-8")
         print(f"Wrote {output_tweak_path}")
 
+    print(
+        "Human review checklist: verify lightmap settings, collision mesh "
+        "references, and run audit_scripts.py before committing."
+    )
     return 0
 
 
